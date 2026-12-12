@@ -19,6 +19,7 @@ def read(path):
     return json.loads((ROOT / path).read_text())
 
 MEDIA = set(read('services/workers/media-presets.json')['models']) | {'musicvae'}
+NATIVE_MEDIA = MEDIA - {'cogvideo'}
 IMAGES = set(read('services/k8s/control/catalog.json')['models'])
 
 def files_for(name):
@@ -114,19 +115,74 @@ def transfer(entry,root,source=None,mirror=None,verify=False):
                 Path(pending.name).unlink(missing_ok=True)
     return size
 
-def prepare(name,home,source=None,mirror=None,verify=False,plan=False):
+def format_size(size):
+    if not size:
+        return '0 MiB'
+    if size < 2**20:
+        return f'{size/1024:.1f} KiB'
+    if size < 2**30:
+        return f'{size/2**20:.1f} MiB'
+    return f'{size/2**30:.2f} GiB'
+
+
+def storage_for(path):
+    # A new --home can be on a different volume from the source checkout.
+    while not path.exists():
+        path = path.parent
+    return path
+
+
+def download_plan(models, home, *, detail=False, mirror=None, source=None):
+    """Inspect names and sizes only. Downloads and verify always hash the actual files."""
+    seen = set()
+    total = remaining = manual = 0
+    disks = {}
+    problems = []
+    for model in sorted(models):
+        root = ROOT if model == 'musicvae' else home/'models'
+        entries = list(files_for(model))
+        if detail:
+            size = sum(e.get('bytes') or e['maximum_bytes'] for e in entries)
+            print(f'{model}: {len(entries)} files, up to {format_size(size)}')
+        for entry in entries:
+            key = entry['path']
+            dest = relative(root, key)
+            if dest in seen:
+                continue
+            seen.add(dest)
+            size = entry.get('bytes') or entry['maximum_bytes']
+            total += size
+            if dest.is_file():
+                actual = dest.stat().st_size
+                if actual > size or (entry.get('bytes') and actual != size):
+                    problems.append(f'Unexpected size for {key}. Run verify and move the bad file aside.')
+                continue
+            remaining += size
+            disk = storage_for(dest.parent)
+            device = disk.stat().st_dev
+            if device not in disks:
+                disks[device] = [0, shutil.disk_usage(disk).free]
+            disks[device][0] += size
+            if not source and not mirror and urlsplit(entry.get('url') or '').scheme != 'https':
+                manual += 1
+                if detail:
+                    print('  manual import:', key)
+    print(f'Model files: {len(seen)} unique, up to {format_size(total)}. Still needed: up to {format_size(remaining)}.')
+    if manual:
+        problems.append(f'{manual} missing files need manual import. See download --plan and use --from with an authorized copy.')
+    for needed, free in disks.values():
+        if needed > free:
+            problems.append(f'Allow {format_size(needed)} for missing files on a volume with {format_size(free)} free.')
+    return problems
+
+
+def prepare(name,home,source=None,mirror=None,verify=False):
     root=ROOT if name=='musicvae' else home/'models'
     entries=list(files_for(name))
     if not entries and name not in {'efros-leung','image-quilting'}:
         raise ValueError('No verified manifest for '+name)
-    if plan:
-        total=sum(e.get('bytes') or e.get('maximum_bytes') or 0 for e in entries)
-        print(f"{name}: {len(entries)} files, up to {total/2**30:.2f} GiB")
-        for e in entries:
-            if urlsplit(e.get('url') or '').scheme!='https': print('  manual import:',e['path'])
-        return
     needed=sum((e.get('bytes') or e['maximum_bytes']) for e in entries if not relative(root,e['path']).is_file())
-    if not verify and needed>shutil.disk_usage(home).free: raise ValueError('Not enough space for '+name)
+    if not verify and needed>shutil.disk_usage(storage_for(root)).free: raise ValueError('Not enough space for '+name)
     for e in entries:
         transfer(e,root,source,mirror,verify)
     print(f"{name}: verified {len(entries)} files")

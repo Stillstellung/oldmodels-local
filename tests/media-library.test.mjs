@@ -70,6 +70,22 @@ test('browser save validates notes, stays private, supports ranges, retries and 
   await sweep(db,objects);
   assert.equal((await db.query('SELECT * FROM media_cleanup')).rows.length,0);
 });
+test('one unavailable video worker leaves speech usable and can rejoin later',async t=>{
+  const {db,objects}=await setup(t);
+  const env={...local,OLD_MODELS_MEDIA_MODELS:'vits,cogvideo'};
+  const lib=mediaLibrary(db,objects,env);
+  const online=new Set(['vits','cogvideo']);
+  const runner=createMediaRunner({db,objects,env,execute:wavFixture,online:model=>online.has(model)});
+  await runner.ready();
+  online.delete('cogvideo');
+  await runner.ready();
+  assert.deepEqual((await lib.list('one')).models,['vits']);
+  await lib.submit('one',key,speech);
+  assert.equal(await runner.tick(),'completed');
+  online.add('cogvideo');
+  await runner.ready();
+  assert.deepEqual((await lib.list('one')).models,['vits','cogvideo']);
+});
 test('worker availability, one job per retry, verified WAV and one ledger settlement',async t=>{
   const {lib,runner,db}=await setup(t);
   await assert.rejects(lib.submit('one',key,speech),{code:'unavailable'});

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import styles from './local.module.css';
 
 const options = {
@@ -17,7 +17,7 @@ const options = {
   linux: {
     name: 'Linux + NVIDIA · Experimental',
     args: '--docker sd-1-4 vits',
-    note: 'This example selects Stable Diffusion 1.4 and VITS. Use a dedicated Linux machine with Python 3.10+, Docker Engine with Compose v2, NVIDIA drivers and the NVIDIA Container Toolkit. The image controller has privileged Docker access. This setup still needs hardware testing.',
+    note: 'This example selects Stable Diffusion 1.4 and VITS. Use a dedicated Linux machine with Python 3.10+, Docker Engine (API 1.45 or newer) with Compose v2, NVIDIA drivers and the NVIDIA Container Toolkit. The image controller has privileged Docker access. This setup still needs hardware testing.',
   },
 };
 
@@ -27,22 +27,15 @@ export function Setup() {
   const code = useRef<HTMLElement>(null);
   const { args, note } = options[platform];
   const docker = platform === 'linux';
-  const commands = [
-    './oldmodels doctor',
-    './oldmodels download ' + args,
-    './oldmodels install ' + args,
-    './oldmodels start ' + args,
-  ].join('\n');
+  const steps = ['doctor', 'download', 'install', 'start'];
 
   async function copy() {
+    if (!code.current?.textContent) return;
     try {
-      await navigator.clipboard.writeText(commands);
+      await navigator.clipboard.writeText(code.current.textContent);
       setFeedback('Commands copied');
     } catch {
-      if (code.current) {
-        const selection = window.getSelection();
-        selection?.selectAllChildren(code.current);
-      }
+      if (code.current) window.getSelection()?.selectAllChildren(code.current);
       setFeedback('Copy the selected text manually.');
     }
   }
@@ -59,9 +52,13 @@ export function Setup() {
           <option value={key} key={key}>{option.name}</option>)}
       </select>
       <p>{note}</p>
-      {!docker && <p>Install Node.js 22.23, npm, Python 3.10 or newer, uv, PostgreSQL 17 tools, FFmpeg with FFprobe and the Xcode Command Line Tools.</p>}
-      <p>Use a clean copy of the source without hosted settings. Run these commands from that folder in Terminal.</p>
-      <pre><code ref={code}>{commands}</code></pre>
+      {!docker && <p>Install Node.js 22.23, npm, Python 3.10 or newer, uv, PostgreSQL 17 tools and the Xcode Command Line Tools.{platform === 'mac' && ' Video also needs FFmpeg with libx264 and FFprobe.'}</p>}
+      <p>Use a clean copy of the source without hosted settings. Run these commands from that folder in Terminal. The first checks your setup and estimates disk space before downloading.</p>
+      <pre><code ref={code}>{steps.map((step, index) => (
+        <Fragment key={step}>
+          {index > 0 && '\n'}./oldmodels {step} <span>{args}{index < steps.length - 1 && ' &&'}</span>
+        </Fragment>
+      ))}</code></pre>
       <div className={styles.copy}>
         <button type="button" onClick={copy}>Copy commands</button>
         <span role="status">{feedback}</span>

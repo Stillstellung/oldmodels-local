@@ -3,7 +3,7 @@
 Use a clean checkout without hosted environment files. You need Node 22.23 or a newer 22.x release, npm, Python 3.10+, uv, PostgreSQL 17 tools, and the macOS command-line developer tools to compile the VITS alignment extension. The installer creates separate Python 3.10 environments for VITS and MusicGen. MusicVAE runs in the browser.
 
 ```sh
-./oldmodels doctor
+./oldmodels doctor --native musicvae vits musicgen
 ./oldmodels download musicvae vits musicgen --plan
 ./oldmodels download musicvae vits musicgen
 ./oldmodels verify musicvae vits musicgen

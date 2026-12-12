@@ -58,7 +58,9 @@ for (const engine of [chromium, webkit]) {
       await page.waitForFunction(value => document.querySelector('pre code').textContent.endsWith(value), last);
       await page.getByRole('button', { name: 'Copy commands' }).click();
       await page.waitForFunction(value => window.copied?.endsWith(value), last);
-      assert.equal(await page.evaluate(() => window.copied), await page.locator('pre code').textContent());
+      const commands = ['doctor', 'download', 'install', 'start'].map(step => './oldmodels ' + step + ' ' + args);
+      assert.equal(await page.evaluate(() => window.copied), commands.join(' &&\n'));
+      assert.equal(await page.locator('pre code').textContent(), commands.join(' &&\n'));
       await checkPage();
     }
     for (const [medium, model] of [['audio', 'vits'], ['video', 'modelscope']]) {

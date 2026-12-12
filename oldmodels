@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Old Models Local. Launch from a clean checkout with ./oldmodels doctor."""
 import argparse
-from pathlib import Path
-import shutil
 import subprocess
+from pathlib import Path
 import sys
 import os
 
+sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'tools/local'))
-from assets import IMAGES,MEDIA,prepare
-from native import binary,native,stop_native
+from assets import IMAGES,MEDIA,NATIVE_MEDIA,download_plan,prepare
+from native import native,stop_native
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -39,8 +39,8 @@ def main():
     if args.all and args.models: p.error('Choose individual models or --all.')
     models=set(args.models)
     if args.all:
-        models=MEDIA-{'cogvideo'} if args.native else IMAGES|MEDIA
-    if args.action=='install' and args.native and 'cogvideo' in models:
+        models=NATIVE_MEDIA if args.native else IMAGES|MEDIA
+    if args.action in ('install','start') and args.native and 'cogvideo' in models:
         p.error('Original CogVideo requires the dedicated CUDA container.')
     if (args.plan or args.source or args.mirror) and args.action!='download':
         p.error('Use --plan, --from or --mirror with download.')
@@ -50,27 +50,19 @@ def main():
         not args.experimental_gpu<={'disco-diffusion','laion400m','sdxl','dalle-mega'}):
         p.error('Select explicit Docker ports only from disco-diffusion,laion400m,sdxl,dalle-mega')
     if args.action=='doctor':
-        print('Browser models: Original VAE, DRAW, Efros–Leung, Image Quilting')
-        print('Image workers: '+', '.join(sorted(IMAGES)))
-        print('Media: '+', '.join(sorted(MEDIA)))
-        for name in ('node','npm','uv','ffmpeg','ffprobe','pg_ctl','initdb','docker','nvidia-smi'):
-            try: binary(name)
-            except ValueError: print(name+': unavailable')
-            else: print(name+': installed')
-        if sys.platform=='darwin':
-            memory=int(subprocess.check_output(['sysctl','-n','hw.memsize'],text=True))
-        elif hasattr(os,'sysconf') and 'SC_PHYS_PAGES' in os.sysconf_names:
-            memory=os.sysconf('SC_PHYS_PAGES')*os.sysconf('SC_PAGE_SIZE')
-        else: memory=None
-        if memory: print('System memory: %.1f GiB'%(memory/2**30))
-        print('Free disk: %.1f GiB'%(shutil.disk_usage(home if home.exists() else Path.home()).free/2**30))
+        from doctor import doctor
+        return doctor(args,home,models)
+    if args.plan:
+        if not models: p.error('Select one or more model IDs.')
+        for warning in download_plan(models,home,detail=True,source=args.source,mirror=args.mirror):
+            print('- '+warning)
         return
-    if not args.plan: home.mkdir(mode=0o700,parents=True,exist_ok=True)
+    home.mkdir(mode=0o700,parents=True,exist_ok=True)
     if args.action in ('download','verify'):
         if not models: p.error('Select one or more model IDs.')
         failed=[]
         for model in sorted(models):
-            try: prepare(model,home,args.source,args.mirror,verify=args.action=='verify',plan=args.plan)
+            try: prepare(model,home,args.source,args.mirror,verify=args.action=='verify')
             except (ValueError,OSError) as e:
                 failed.append(model)
                 reason=str(e) if isinstance(e,ValueError) else type(e).__name__

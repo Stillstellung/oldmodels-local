@@ -66,6 +66,17 @@ class LocalInstaller(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     transfer(dict(pin, path=name), dest, source=src)
 
+    def test_wait_for_tcp_and_image_control_but_not_every_media_worker(self):
+        services = compose({"dcgan", "vits", "cogvideo"})
+        self.assertIn("127.0.0.1", services["db"]["healthcheck"]["test"])
+        self.assertEqual(services["migrate"]["depends_on"]["db"]["condition"], "service_healthy")
+        self.assertIn("/healthz", services["control"]["healthcheck"]["test"][-1])
+        self.assertEqual(services["web"]["depends_on"]["control"]["condition"], "service_healthy")
+        self.assertEqual(set(services["queue"]["depends_on"]), {"prepare", "migrate"})
+        for model in ("vits", "cogvideo"):
+            self.assertIn("prepare", services["media-"+model]["depends_on"])
+            self.assertIn(f"/exchange/{model}/ready", services["prepare"]["command"][2])
+
     def test_isolated_services_and_one_loopback_port(self):
         services = compose(IMAGES | MEDIA)
         self.assertEqual(services["web"]["ports"], ["127.0.0.1:4338:3000"])

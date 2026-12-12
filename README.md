@@ -6,19 +6,19 @@ Old Models Local runs on loopback and needs no [Old Models](https://www.oldmodel
 
 ## Quick start on an Apple silicon Mac
 
-Install Git, Xcode Command Line Tools, Node.js 22.23.x with npm, Python 3.10+, uv, PostgreSQL 17 command line tools and FFmpeg with FFprobe. The launcher manages its own database. Run these commands from Terminal as your usual user.
+Install Git, Xcode Command Line Tools, Node.js 22.23.x with npm, Python 3.10+, uv and PostgreSQL 17 command line tools. Video also needs FFmpeg with libx264 and FFprobe. The launcher manages its own database. Run these commands from Terminal as your usual user.
 
 ```sh
 git clone https://github.com/dnlklr/oldmodels-local.git
 cd oldmodels-local
-./oldmodels doctor
 ```
 
 For a first try, install the four browser image models plus MusicVAE and VITS. The two audio models need about 160 MiB of model files. Allow additional space for the software, its caches and your library.
 
 ```sh
-./oldmodels download --native musicvae vits
-./oldmodels install --native musicvae vits
+./oldmodels doctor --native musicvae vits &&
+./oldmodels download --native musicvae vits &&
+./oldmodels install --native musicvae vits &&
 ./oldmodels start --native musicvae vits
 ```
 
@@ -34,13 +34,13 @@ The following 11 models have each completed a sample on a 64 GiB Apple silicon M
 | Audio | MusicVAE, VITS, Riffusion, AudioLDM, MusicGen Small |
 | Video | ModelScope, Text2Video-Zero |
 
-For all 11, use the following commands in the project folder. Stop any running instance first. The model files take about 15 GiB. The first command previews file sizes without downloading.
+For all 11, use the following commands in the project folder. Stop any running instance first. The model files take about 15 GiB. The first command checks the tools and estimates remaining space without downloading. Use `download --native --all --plan` for a breakdown by model.
 
 ```sh
-./oldmodels download --native --all --plan
-./oldmodels download --native --all
-./oldmodels install --native --all
-./oldmodels verify --native --all
+./oldmodels doctor --native --all &&
+./oldmodels download --native --all &&
+./oldmodels install --native --all &&
+./oldmodels verify --native --all &&
 ./oldmodels start --native --all
 ```
 

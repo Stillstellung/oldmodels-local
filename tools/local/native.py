@@ -9,7 +9,7 @@ import signal
 import socket
 import subprocess
 import sys
-from assets import MEDIA, ROOT, prepare
+from assets import MEDIA, NATIVE_MEDIA, ROOT, prepare
 
 def binary(name):
     found=shutil.which(name)
@@ -72,7 +72,7 @@ def native(args,home,models):
         return run_native(args,home,models,control)
 
 def run_native(args,home,models,control):
-    if models-MEDIA:
+    if models-NATIVE_MEDIA:
         raise ValueError('Use Docker for server-side image workers. Browser DRAW, VAE and textures are included by default.')
     if any(ROOT.glob('.env*')):
         raise ValueError('Native mode needs a clean checkout without hosted environment files.')

@@ -15,13 +15,15 @@ Open [Images](http://127.0.0.1:4338/), [Audio](http://127.0.0.1:4338/audio), [Vi
 For a new installation use a clean checkout without hosted environment files, Node 22.23.x, npm, Python 3.10+, uv, PostgreSQL 17 command line tools, FFmpeg with FFprobe, and the macOS developer command line tools. The launcher also runs with the stock Python 3.9 on the test Mac. Worker interpreters are isolated. The seven media checkpoints need about 15 GiB in total. Allow additional room for packages, caches, temporary files and saved output.
 
 ```sh
-./oldmodels doctor
+./oldmodels doctor --native --all
 ./oldmodels download --native --all --plan
 ./oldmodels download --native --all
 ./oldmodels install --native --all
 ./oldmodels verify --native --all
 ./oldmodels start --native --all
 ```
+
+Run `doctor` with the same model IDs you plan to install. Without any IDs it checks the browser-only setup. It inspects local tools and cached file sizes without reading the full model files. Use `verify` to check the hashes. Downloads count shared files once and store MusicVAE in the checkout. All other model files use the data folder. Leave extra space for software, caches and saved work.
 
 Replace `--all` with a space-separated list of models to run a smaller installation. For example, use `musicvae vits` at each step for melodies and speech. The four browser image models are included even when you specify no workers. An unavailable native worker is reported and disabled. The app does not send the job to a hosted provider. Use `--port` and `--db-port` to change the loopback ports from 4338 and 55438.
 
@@ -46,10 +48,10 @@ Local audio and video recipes report the actual device, dependencies and differe
 
 ## Linux and NVIDIA
 
-Use Docker Engine with Compose v2 supporting `gpus: all`, a local Unix socket at `/var/run/docker.sock`, and NVIDIA Container Toolkit for GPU jobs. Start with one worker family. Only the image controller receives the Docker socket, which gives it privileged access to the host. Use a trusted, dedicated machine. The web app has one loopback port. The database and queue are private. The generated configuration is passed to Compose on stdin.
+Use a local Docker Engine with Compose v2 supporting `gpus: all`, a local Unix socket at `/var/run/docker.sock`, and NVIDIA Container Toolkit for GPU jobs. Image workers need Docker Engine API 1.45 or newer. Start with one worker family. Only the image controller receives the Docker socket, which gives it privileged access to the host. Use a trusted, dedicated machine. The web app has one loopback port. The database and queue are private. The generated configuration is passed to Compose on stdin.
 
 ```sh
-./oldmodels doctor
+./oldmodels doctor --docker sd-1-4 vits
 ./oldmodels download --docker sd-1-4 vits --plan
 ./oldmodels download --docker sd-1-4 vits
 ./oldmodels install --docker sd-1-4 vits
@@ -66,6 +68,8 @@ Use Docker Engine with Compose v2 supporting `gpus: all`, a local Unix socket at
 | Additional GPU profiles | `laion400m`, `dalle-mega`, `disco-diffusion`, `sdxl` |
 
 The [catalog](../services/k8s/control/catalog.json) maps 20 image models to 36 presets. An explicit experimental GPU port is available for the last four models. Specify the same option at install and start, for example `--experimental-gpu disco-diffusion,laion400m`, along with the corresponding model IDs. Only Disco and LAION change CUDA build arguments. Test the pinned dependencies and memory on the target GPU. The image controller retains the historical checks on inputs and the SD 1.4 output checker.
+
+The queue checks readiness for each model independently. If one media worker fails during startup, other ready workers remain available. Use `docker compose ls` to identify the running project and `docker ps -a` to check container status.
 
 The eight media IDs are `musicvae`, `vits`, `riffusion`, `audioldm`, `musicgen`, `modelscope`, `text2video-zero` and `cogvideo`. Each server-side Docker media worker runs offline with a dedicated job inbox and read-only model mount. The trusted queue holds database access. These workers run one process per attempt. Media inference is serialized with active image work.
 
@@ -85,7 +89,7 @@ Use Node 22.23.x, npm and Python 3.10 or later in a clean checkout.
 npm ci
 npm run check
 npm run build
-python3 -B tests/test_local_installer.py
+python3 -B -m unittest discover -s tests -p 'test_*.py'
 ./oldmodels download --native --all --plan
 ./oldmodels download --docker --all --plan
 ```

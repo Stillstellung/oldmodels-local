@@ -31,22 +31,27 @@ RUN mkdir -p /opt/openai-clip && cd /opt/openai-clip && git init -q \
  && git remote add origin https://github.com/openai/CLIP.git \
  && timeout 300 git fetch --depth=1 origin $CLIP_CODE_REV && git checkout -q FETCH_HEAD \
  && pip install --no-deps .
-# kornia downloads this at import time. The hosted worker ran with
-# block_network=True, so it can never have fetched it there, and a worker that
-# reaches the internet mid-generation is both a policy hole and a fidelity
-# difference. Baked at build time with its size and hash checked, so inference
-# needs no network at all.
-ARG KORNIA_HARDNET_SHA256=cc74ba1e5e7bdc4c60e0f2b8b5e3f3d9d8f96e9d2e4e01e1c8b8e4c9b30bb44c
-RUN mkdir -p /opt/torch-cache/hub/checkpoints \
- && python - <<'PYEOF'
-import hashlib, urllib.request, pathlib
-url = "https://github.com/DagnyT/hardnet/raw/master/pretrained/train_liberty_with_aug/checkpoint_liberty_with_aug.pth"
-target = pathlib.Path("/opt/torch-cache/hub/checkpoints/checkpoint_liberty_with_aug.pth")
-data = urllib.request.urlopen(url, timeout=120).read()
-if not 1_000_000 < len(data) < 20_000_000:
-    raise SystemExit(f"unexpected size {len(data)}")
+# Kornia 0.6.0 requests this HardNet checkpoint by filename. Verify it before
+# populating the same offline torch.hub cache used by both SD 1.4 workers.
+ENV TORCH_HOME=/opt/torch-cache
+RUN python - <<'PYEOF'
+import hashlib
+import os
+from pathlib import Path
+from urllib.request import urlopen
+
+revision = "b1e9967299e36741bcc01d27c2312e91633d8443"
+expected_size = 5_345_580
+expected_sha256 = "1e9a41b19f1dc93c986e91df9aaf5696d1a777ac1d67498492856a65d6f49c16"
+name = "checkpoint_liberty_with_aug.pth"
+url = f"https://raw.githubusercontent.com/DagnyT/hardnet/{revision}/pretrained/train_liberty_with_aug/{name}"
+with urlopen(url, timeout=120) as response:
+    data = response.read(expected_size + 1)
+if len(data) != expected_size or hashlib.sha256(data).hexdigest() != expected_sha256:
+    raise SystemExit("HardNet checkpoint size or SHA-256 mismatch")
+target = Path(os.environ["TORCH_HOME"]) / "hub" / "checkpoints" / name
+target.parent.mkdir(parents=True, exist_ok=True)
 target.write_bytes(data)
-print("staged", target.name, len(data), "bytes", hashlib.sha256(data).hexdigest())
 PYEOF
 COPY services/workers/image_to_image /opt/image-to-image
 COPY config/image-to-image.json /opt/image-to-image/profiles.json

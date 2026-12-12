@@ -71,6 +71,7 @@
   white-space: pre-wrap;
   line-height: 1.65;
 }
+.setup pre span { white-space: nowrap; }
 .setup p:last-child { margin-bottom: 0; }
 .copy {
   display: flex;

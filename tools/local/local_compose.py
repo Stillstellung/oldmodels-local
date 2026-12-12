@@ -18,11 +18,17 @@ from services.k8s.control.registry import SPECS
 APP='oldmodels/app:local'
 CONTROL='oldmodels/control:local'
 TEMPLATES=read('services/k8s/control/docker-workers.json')
+GPU_MEDIA=MEDIA-{'musicvae','vits'}
 
 def templates_for(names):
     requested={SPECS[m].template for m in names & IMAGES}
     if 'mega' in requested: requested.add('mini')
     return sorted(requested,key=lambda k:(k in ('mega','laion400m'),k))
+
+def needs_gpu(models):
+    return bool(models & GPU_MEDIA) or any(
+        TEMPLATES[name]['gpu'] for name in templates_for(models))
+
 
 def stack(home,models,port,keys,gpu='',socket_gid=0):
     images=models & IMAGES
@@ -36,7 +42,7 @@ def stack(home,models,port,keys,gpu='',socket_gid=0):
                OLD_MODELS_MEDIA_EXCHANGE='/exchange')
     db={'image':'postgres:17-bookworm','environment':{'POSTGRES_USER':'oldmodels','POSTGRES_PASSWORD':keys['database']},
         'volumes':['db:/var/lib/postgresql/data'],
-        'healthcheck':{'test':['CMD','pg_isready','-U','oldmodels'],'interval':'3s','timeout':'3s','retries':30}}
+        'healthcheck':{'test':['CMD',"pg_isready","-h","127.0.0.1","-p","5432","-U","oldmodels","-d","oldmodels"],'interval':'3s','timeout':'3s','retries':30}}
     init={'image':APP,'user':'0:0','volumes':['private:/private'],'command':['chown','1000:1000','/private']}
     services={'db':db,'prepare':init,
         'migrate':{'image':APP,'environment':{'OLD_MODELS_DATABASE_URL':env['OLD_MODELS_DATABASE_URL']},
@@ -67,9 +73,13 @@ def stack(home,models,port,keys,gpu='',socket_gid=0):
                 'OLD_MODELS_TOKENIZER_DIR':'/opt/models/sd14/clip-vit-large-patch14',
                 'OLD_MODELS_MODELS_VOLUME':project+'-models','OLD_MODELS_RESULTS_VOLUME':project+'-results'},
             'volumes':['/var/run/docker.sock:/var/run/docker.sock','models:/opt/models:ro','results:/results']}
-        services['web']['depends_on']['control']={'condition':'service_started'}
+        services['control']['healthcheck']={
+            'test':['CMD','python','-c',"from urllib.request import urlopen; urlopen('http://127.0.0.1:8443/healthz',timeout=2).close()"],
+            'interval':'5s','timeout':'3s','retries':12,'start_period':'30s'}
+        services['web']['depends_on']['control']={'condition':'service_healthy'}
     queue={'image':APP,'command':['node','--experimental-strip-types','services/media/worker.mjs'],
         'environment':dict(env,OLD_MODELS_DISPATCH_SECRET=keys['dispatch']),'volumes':['private:/private'],'depends_on':deps.copy()}
+    # The queue checks each inbox heartbeat independently, so one failed worker cannot block the rest.
     services['queue']=queue
     for name in sorted(workers):
         inbox='inbox-'+name
@@ -77,7 +87,8 @@ def stack(home,models,port,keys,gpu='',socket_gid=0):
         init['volumes'].append(inbox+':/exchange/'+name)
         if init['command'][0]!='sh':
             init['command']=['sh','-ec','chown 1000:1000 /private']
-        init['command'][2]+=' && chown 1000:1000 /exchange/'+name
+        # A volume may survive a restart. Only a worker that completes preflight can announce readiness.
+        init['command'][2]+=f' && rm -f /exchange/{name}/ready && chown 1000:1000 /exchange/{name}'
         queue['volumes'].append(inbox+':/exchange/'+name)
         service={'image':'oldmodels/media-'+name+':local','network_mode':'none','user':'1000:1000',
             'entrypoint':['python3','/app/media_sidecar.py'],'working_dir':'/app',
@@ -86,9 +97,8 @@ def stack(home,models,port,keys,gpu='',socket_gid=0):
             'depends_on':{'prepare':deps['prepare']},'security_opt':['no-new-privileges:true'],'cap_drop':['ALL'],
             'healthcheck':{'test':['CMD','test','-f','/tmp/media-ready'],'start_period':'10m',
                            'interval':'5s','timeout':'3s','retries':3}}
-        if name!='vits': service['gpus']='all'
+        if name in GPU_MEDIA: service['gpus']='all'
         services['media-'+name]=service
-        queue['depends_on']['media-'+name]={'condition':'service_healthy'}
     return {'name':project,'services':services,'volumes':volumes,'networks':{'default':{'internal':True},'loopback':{}}}
 
 def docker(args,home,models):
@@ -118,7 +128,7 @@ def docker(args,home,models):
             os.chmod(ROOT/'public/audio/checkpoints/mel_2bar_small',0o755)
         if names:
             socket_gid=Path('/var/run/docker.sock').stat().st_gid
-        if any(TEMPLATES[name]['gpu'] for name in names) or models&MEDIA-{'musicvae','vits'}:
+        if needs_gpu(models):
             gpu=subprocess.check_output(['nvidia-smi','--query-gpu=name','--format=csv,noheader'],text=True).splitlines()[0].strip()
         for folder,_,_ in os.walk(home/'models'):
             os.chmod(folder,0o755)

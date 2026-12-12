@@ -23,9 +23,10 @@ def main():
     engine.add_argument('--docker',dest='native',action='store_false')
     p.set_defaults(native=sys.platform=='darwin')
     source=p.add_mutually_exclusive_group()
-    source.add_argument('--from',dest='source',type=Path)
+    source.add_argument('--from',dest='source',type=Path,help='Read missing files only from this local archive folder')
     source.add_argument('--mirror',help='Authorized HTTPS mirror rooted at the archive layout')
     p.add_argument('--plan',action='store_true',help='Show size and manual files without fetching')
+    p.add_argument('--manual-only',action='store_true',help='List or import only files without a direct HTTPS source')
     p.add_argument('--experimental-gpu',default='',help='Comma-separated local GPU ports to opt into at install and start')
     p.add_argument('--port',type=int,default=4338)
     p.add_argument('--db-port',type=int,default=55438)
@@ -44,6 +45,8 @@ def main():
         p.error('Original CogVideo requires the dedicated CUDA container.')
     if (args.plan or args.source or args.mirror) and args.action!='download':
         p.error('Use --plan, --from or --mirror with download.')
+    if args.manual_only and (args.action!='download' or args.mirror or not (args.plan or args.source)):
+        p.error('Use --manual-only with download and --plan or --from. Manual imports are offline.')
     if models-IMAGES-MEDIA: p.error('Unknown models: '+', '.join(sorted(models-IMAGES-MEDIA)))
     args.experimental_gpu=set(filter(None,args.experimental_gpu.split(',')))
     if args.experimental_gpu and (args.native or not args.experimental_gpu<=models or
@@ -52,17 +55,19 @@ def main():
     if args.action=='doctor':
         from doctor import doctor
         return doctor(args,home,models)
-    if args.plan:
-        if not models: p.error('Select one or more model IDs.')
-        for warning in download_plan(models,home,detail=True,source=args.source,mirror=args.mirror):
-            print('- '+warning)
-        return
+    if args.action in ('download','verify') and not models:
+        p.error('Select one or more model IDs.')
+    if args.action=='download':
+        issues=download_plan(models,home,detail=args.plan,source=args.source,mirror=args.mirror,manual_only=args.manual_only)
+        for issue in issues: print('- '+issue)
+        if issues and (not args.plan or args.source):
+            raise ValueError('Resolve the listed issues before copying or downloading any files.')
+        if args.plan: return
     home.mkdir(mode=0o700,parents=True,exist_ok=True)
     if args.action in ('download','verify'):
-        if not models: p.error('Select one or more model IDs.')
         failed=[]
         for model in sorted(models):
-            try: prepare(model,home,args.source,args.mirror,verify=args.action=='verify')
+            try: prepare(model,home,args.source,args.mirror,verify=args.action=='verify',manual_only=args.manual_only)
             except (ValueError,OSError) as e:
                 failed.append(model)
                 reason=str(e) if isinstance(e,ValueError) else type(e).__name__

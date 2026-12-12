@@ -73,13 +73,123 @@ The queue checks readiness for each model independently. If one media worker fai
 
 The eight media IDs are `musicvae`, `vits`, `riffusion`, `audioldm`, `musicgen`, `modelscope`, `text2video-zero` and `cogvideo`. Each server-side Docker media worker runs offline with a dedicated job inbox and read-only model mount. The trusted queue holds database access. These workers run one process per attempt. Media inference is serialized with active image work.
 
+## Manual imports
+
+The Mac set needs no manual imports. Four Docker workers need files from an authorized local copy. Preview the required paths and sizes without installing Docker or fetching any files.
+
+```sh
+./oldmodels download --docker --all --manual-only --plan
+```
+
+Choose only the workers you want. The paths below are relative to the folder passed to `--from`. Preserve the filenames and subfolders. The installer reads individual files and leaves the source archive untouched.
+
+| Worker | Folder | What to supply |
+| --- | --- | --- |
+| `draw` | `draw/` | One server decoder named `weights.npz`. The [exporter](../services/workers/draw/export_checkpoint.py) accepts the [original checkpoint](../services/workers/draw/artifact-lock.json). Browser DRAW works independently. |
+| `ganbreeder` | `ganbreeder/` | The four extracted [SavedModel files](../services/workers/ganbreeder/artifact-lock.json), including both files under `variables/`. |
+| `deepdream` | `deepdream/` | Eight Caffe files in the [original network layouts](../services/workers/deepdream/networks.py). A separate download supplies 13 more files over HTTPS. |
+| `cogvideo` | `media/cogvideo/` | The original `accession.json` and 11 [preserved files](../config/video-cogvideo-lock.json) for both stages, the upsampler and tokenizer. Allow about 44 GiB for this worker alone. |
+
+<details>
+<summary>All 25 paths relative to the archive folder</summary>
+
+```text
+draw/weights.npz
+
+ganbreeder/saved_model.pb
+ganbreeder/tfhub_module.pb
+ganbreeder/variables/variables.data-00000-of-00001
+ganbreeder/variables/variables.index
+
+deepdream/bvlc_googlenet.caffemodel
+deepdream/deploy.prototxt
+deepdream/bvlc-alexnet/bvlc_alexnet.caffemodel
+deepdream/places205-alexnet/places205CNN_iter_300000_upgraded.caffemodel
+deepdream/places205-alexnet/deploy.prototxt
+deepdream/places205-alexnet/places205CNN_mean.binaryproto
+deepdream/places365-alexnet/alexnet_places365.caffemodel
+deepdream/places365-googlenet/googlenet_places365.caffemodel
+
+media/cogvideo/accession.json
+media/cogvideo/cogvideo-stage1/latest
+media/cogvideo/cogvideo-stage1/model_config.json
+media/cogvideo/cogvideo-stage1/27000/mp_rank_00_model_states.pt
+media/cogvideo/cogvideo-stage2/latest
+media/cogvideo/cogvideo-stage2/model_config.json
+media/cogvideo/cogvideo-stage2/38000/mp_rank_00_model_states.pt
+media/cogvideo/cogview2-dsr/latest
+media/cogvideo/cogview2-dsr/model_config.json
+media/cogvideo/cogview2-dsr/20000/mp_rank_00_model_states.pt
+media/cogvideo/icetk/ice_text.model
+media/cogvideo/icetk/ice_image.pt
+```
+
+</details>
+
+For example, put the eight DeepDream files under `$HOME/model-archive/deepdream/`. Replace `deepdream` with another ID to import that worker instead.
+
+```sh
+archive="$HOME/model-archive"
+./oldmodels download --docker deepdream --manual-only --from "$archive" --plan &&
+./oldmodels download --docker deepdream --manual-only --from "$archive"
+```
+
+The first command checks all eight paths and reads the files to verify SHA-256 without copying. It prefers an existing cached file and reports any missing or invalid files together. Move a bad cached file aside before retrying. The second command copies only missing files, checking each one before saving. Both commands stay offline. Without `--manual-only`, `--from` expects a complete local source for every uncached file.
+
+Next run the usual setup for the same model. The download step uses HTTPS for any remaining files. DRAW, Ganbreeder and CogVideo already have their full sets after a successful manual import.
+
+```sh
+./oldmodels doctor --docker deepdream &&
+./oldmodels download --docker deepdream &&
+./oldmodels verify --docker deepdream &&
+./oldmodels install --docker deepdream &&
+./oldmodels start --docker deepdream
+```
+
+Check the relevant rights before redistributing any checkpoint. The installer never publishes model files.
+
 ## Files, backups and private storage
 
 - The default data folder is `~/.local/share/oldmodels`. Pass the same `--home` outside the checkout every time if you move it. The native database, service keys, model files, worker environments and private output live there. MusicVAE reads its five ignored shards under `public/audio/checkpoints/mel_2bar_small` in this checkout.
 - For an existing authorized copy, use `./oldmodels download vits --from /path/to/cache`. The example cache contains `media/vits/pretrained_ljs.pth`. A trusted HTTPS archive with the same layout can be used with `--mirror`. Files must match the expected size bounds and SHA-256 before installation. The importer refuses to overwrite a mismatched file. Move the bad copy aside first.
-- The server versions of DRAW, Ganbreeder and DeepDream need 13 manual files between them. Original CogVideo needs a separate accession and preserved files. The browser DRAW decoder works independently. Check the relevant rights before redistributing any checkpoint. The installer does not publish files.
-- Native backups should be taken after a clean shutdown. Preserve the private folder, database and local settings together. Restore to an empty home using the same PostgreSQL major version. Reinstall runtimes after moving to a different location. Docker persists the database and output in project-specific named volumes. Back up those volumes as well as the home. Never put local settings, backups or generated outputs into source control.
+- Docker persists the database and output in project-specific named volumes. Back up those volumes as well as the home. Never put local settings, backups or generated outputs into source control.
 - My media keeps up to 100 items and 256 MiB per owner, separately from the image allowance. In-flight server jobs reserve up to 16 MiB each. Results remain until removed or the account is deleted. Removing an item revokes access immediately and enqueues stored files for cleanup. A failed write is eligible for cleanup after one hour. The worker must be running to finish cleanup.
+
+### Move a native Mac library to a clean checkout
+
+Use the same Mac architecture, PostgreSQL 17 and [Apple silicon prerequisites](#apple-silicon) on the destination. Start with the same source revision. The example uses the starter set. For the full Mac set replace `musicvae vits` with `--all`. If you use a custom data folder, set `data` to that folder.
+
+Run this from the old checkout. The backup contains private media and credentials. Keep it outside Git, and use a new folder each time. The copy includes the stopped database, local settings, saved work and cached models. It excludes the worker environments, which can contain paths specific to the old installation.
+
+```sh
+data="$HOME/.local/share/oldmodels"
+backup="$HOME/oldmodels-backup"
+shards="public/audio/checkpoints/mel_2bar_small"
+test -f "$data/local.json" && grep -qx 17 "$data/postgres/PG_VERSION" &&
+./oldmodels stop --native --home "$data" &&
+./oldmodels verify --native musicvae vits --home "$data" &&
+mkdir -m 700 "$backup" &&
+rsync -a --exclude='/runtimes/' "$data/" "$backup/home/" &&
+mkdir -p "$backup/$shards" &&
+cp -p "$shards"/group1-shard[1-5]of5 "$backup/$shards/"
+```
+
+Move the backup to the destination if needed. From the fresh checkout, restore to a new data folder. The first `mkdir` stops the sequence if the target already exists. The local import restores all five MusicVAE shards into the checkout and checks them against the manifest. Installing dependencies can require internet access.
+
+```sh
+backup="$HOME/oldmodels-backup"
+target="$HOME/oldmodels-restored"
+test -f "$backup/home/local.json" && grep -qx 17 "$backup/home/postgres/PG_VERSION" &&
+mkdir -m 700 "$target" &&
+rsync -a "$backup/home/" "$target/" &&
+./oldmodels download --native musicvae --from "$backup" --home "$target" &&
+./oldmodels verify --native musicvae vits --home "$target" &&
+./oldmodels doctor --native musicvae vits --home "$target" &&
+./oldmodels install --native musicvae vits --home "$target" &&
+./oldmodels start --native musicvae vits --home "$target"
+```
+
+Open **My media** and play a saved item. Keep the original and backup until you have confirmed the restored library. Use the same `--home "$target"` on future starts and stops.
 
 ## Development checks
 

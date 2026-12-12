@@ -76,7 +76,8 @@ def transfer(entry,root,source=None,mirror=None,verify=False):
     limit=length or entry.get('maximum_bytes')
     if not limit or not entry.get('sha256'):
         raise ValueError('Missing artifact pin for '+key)
-    if dest.is_file():
+    present=dest.is_file()
+    if present:
         origin=dest.open('rb')
     elif verify:
         raise ValueError('Missing '+key)
@@ -88,11 +89,10 @@ def transfer(entry,root,source=None,mirror=None,verify=False):
             raise ValueError('Use --from with a verified copy of '+key)
         origin=urlopen(url,timeout=45)
     with origin:
-        present=dest.is_file()
-        dest.parent.mkdir(parents=True,exist_ok=True)
         pending=None
         try:
             if not present:
+                dest.parent.mkdir(parents=True,exist_ok=True)
                 pending=tempfile.NamedTemporaryFile(dir=dest.parent,delete=False)
             check=hashlib.sha256()
             size=0
@@ -132,18 +132,45 @@ def storage_for(path):
     return path
 
 
-def download_plan(models, home, *, detail=False, mirror=None, source=None):
-    """Inspect names and sizes only. Downloads and verify always hash the actual files."""
+def needs_import(entry):
+    return urlsplit(entry.get('url') or '').scheme != 'https'
+
+
+def selected_files(model, manual_only):
+    return [entry for entry in files_for(model) if not manual_only or needs_import(entry)]
+
+
+def check_local_file(entry, folder, location, check_hash):
+    key = entry['path']
+    path = relative(folder, key)
+    if not path.is_file():
+        return f'Missing file in {location}: {key}'
+    actual = path.stat().st_size
+    limit = entry.get('bytes') or entry['maximum_bytes']
+    if not actual or actual > limit or (entry.get('bytes') and actual != limit):
+        return f'Unexpected size for {key} in {location}. Check the file and move any bad copy aside.'
+    if check_hash:
+        try:
+            transfer(entry, folder, verify=True)
+        except (ValueError, OSError):
+            return f'Cannot verify {key} in {location}. Check readability and SHA-256.'
+
+
+def download_plan(models, home, *, detail=False, mirror=None, source=None, manual_only=False):
+    """Check paths and sizes before transfer. Explicit offline import previews also verify hashes."""
     seen = set()
     total = remaining = manual = 0
     disks = {}
     problems = []
     for model in sorted(models):
         root = ROOT if model == 'musicvae' else home/'models'
-        entries = list(files_for(model))
+        entries = selected_files(model, manual_only)
+        if manual_only and not entries:
+            continue
         if detail:
             size = sum(e.get('bytes') or e['maximum_bytes'] for e in entries)
-            print(f'{model}: {len(entries)} files, up to {format_size(size)}')
+            unit = 'file' if len(entries) == 1 else 'files'
+            print(f'{model}: {len(entries)} {unit}, up to {format_size(size)}')
         for entry in entries:
             key = entry['path']
             dest = relative(root, key)
@@ -152,37 +179,49 @@ def download_plan(models, home, *, detail=False, mirror=None, source=None):
             seen.add(dest)
             size = entry.get('bytes') or entry['maximum_bytes']
             total += size
-            if dest.is_file():
-                actual = dest.stat().st_size
-                if actual > size or (entry.get('bytes') and actual != size):
-                    problems.append(f'Unexpected size for {key}. Run verify and move the bad file aside.')
-                continue
+            cached = dest.exists()
+            if cached or source:
+                location = 'cache' if cached else 'source'
+                check_hash = detail and manual_only and source is not None
+                issue = check_local_file(entry, root if cached else source, location, check_hash)
+                if issue:
+                    problems.append(issue)
+                elif detail and (source or needs_import(entry)):
+                    status = 'SHA-256 verified' if check_hash else 'size checked'
+                    print(f'  {location} ({status}): {key}')
+                if cached:
+                    continue
             remaining += size
             disk = storage_for(dest.parent)
             device = disk.stat().st_dev
             if device not in disks:
                 disks[device] = [0, shutil.disk_usage(disk).free]
             disks[device][0] += size
-            if not source and not mirror and urlsplit(entry.get('url') or '').scheme != 'https':
+            if not source and not mirror and needs_import(entry):
                 manual += 1
                 if detail:
-                    print('  manual import:', key)
+                    print('  missing manual import:', key)
     print(f'Model files: {len(seen)} unique, up to {format_size(total)}. Still needed: up to {format_size(remaining)}.')
+    if manual_only and not seen:
+        raise ValueError('No manual files for this selection. Use --docker --all --manual-only --plan to list all four models.')
     if manual:
-        problems.append(f'{manual} missing files need manual import. See download --plan and use --from with an authorized copy.')
+        problems.append(f'Files needing manual import: {manual}. Use --manual-only --from with an authorized copy. See docs/old-models-local.md#manual-imports.')
     for needed, free in disks.values():
         if needed > free:
             problems.append(f'Allow {format_size(needed)} for missing files on a volume with {format_size(free)} free.')
     return problems
 
 
-def prepare(name,home,source=None,mirror=None,verify=False):
+def prepare(name,home,source=None,mirror=None,verify=False,manual_only=False):
     root=ROOT if name=='musicvae' else home/'models'
-    entries=list(files_for(name))
+    entries=selected_files(name, manual_only)
+    if manual_only and not entries: return
     if not entries and name not in {'efros-leung','image-quilting'}:
         raise ValueError('No verified manifest for '+name)
     needed=sum((e.get('bytes') or e['maximum_bytes']) for e in entries if not relative(root,e['path']).is_file())
     if not verify and needed>shutil.disk_usage(storage_for(root)).free: raise ValueError('Not enough space for '+name)
     for e in entries:
         transfer(e,root,source,mirror,verify)
-    print(f"{name}: verified {len(entries)} files")
+    unit = 'file' if len(entries) == 1 else 'files'
+    if manual_only: unit = 'manual ' + unit
+    print(f"{name}: verified {len(entries)} {unit}")

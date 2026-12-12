@@ -1,0 +1,25 @@
+{
+  "publisher": "Google DeepMind",
+  "model": "deepmind/biggan",
+  "instance": {
+    "hasBaseModelInstanceInformation": false,
+    "id": 179,
+    "slug": "256",
+    "framework": "tensorFlow1",
+    "fineTunable": false,
+    "overview": "BigGAN image generator trained on 256x256 ImageNet.",
+    "usage": "## Overview\n\nThis is the 256x256 *BigGAN* image generator described in [1], corresponding to\nRow 4 in Table 2 (res. 256).\n\n#### Example use\n```python\nimport tensorflow_hub as hub\n# Load BigGAN 256 module.\nmodule = hub.Module('${URL}')\n\n# Sample random noise (z) and ImageNet label (y) inputs.\nbatch_size = 8\ntruncation = 0.5  # scalar truncation value in [0.02, 1.0]\nz = truncation * tf.random.truncated_normal([batch_size, 140])  # noise sample\ny_index = tf.random.uniform([batch_size], maxval=1000, dtype=tf.int32)\ny = tf.one_hot(y_index, 1000)  # one-hot ImageNet label\n\n# Call BigGAN on a dict of the inputs to generate a batch of images with shape\n# [8, 256, 256, 3] and range [-1, 1].\nsamples = module(dict(y=y, z=z, truncation=truncation))\n```\n\n#### Note from the authors\n\nThis work was conducted to advance the state of the art in\ngenerative adversarial networks for image generation.\nWe are releasing the pre-trained generator to allow our work to be\nverified, which is standard practice in academia.\nIt does not include the discriminator to minimize the potential for\nexploitation.\n\n## Changelog\n\n#### Version 1\n\n  * Initial release.\n\n#### Version 2\n\n  * Fixed race condition causing batch statistics for previous truncation value\n    to be used on the first run call for a new truncation value.",
+    "downloadUrl": "/models/deepmind/biggan/TensorFlow1/256/2/download",
+    "versionId": 272,
+    "versionNumber": 2,
+    "trainingData": [
+      "imagenet-ilsvrc-2012-cls"
+    ],
+    "url": "https://www.kaggle.com/models/deepmind/biggan/TensorFlow1/256",
+    "licenseName": "Apache 2.0",
+    "modelInstanceType": "unspecified",
+    "externalBaseModelUrl": "",
+    "totalUncompressedBytes": 664825548
+  },
+  "checked_at": "2026-09-09"
+}

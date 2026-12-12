@@ -1,0 +1,57 @@
+:root { color-scheme: light; --paper:#fff; --ink:#111; --muted:#5a5a5a; --line:#d7d7d7; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 Arial,Helvetica,sans-serif; }
+main { width:min(68rem,100%); margin:auto; padding:4rem 2rem; }
+header { max-width:42rem; padding-bottom:3rem; }
+h1,h2,h3 { line-height:1.15; font-weight:500; }
+h1 { font-size:clamp(2.8rem,8vw,5rem); margin:1rem 0; letter-spacing:-.05em; }
+h2 { font-size:1.8rem; } h3 { font-size:1.6rem; margin:.5rem 0; }
+.intro { font-size:1.3rem; }
+.eyebrow,.year,.status,footer { font-family:inherit; font-size:.9rem; color:var(--muted); }
+.collection { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); }
+article { padding:1.6rem 2rem 1.8rem 0; border-bottom:1px solid var(--line); }
+article p { max-width:28rem; }
+a { color:inherit; text-underline-offset:.2em; } a:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+footer { max-width:48rem; margin-top:3rem; }
+.skip { position:absolute; top:-5rem; left:1rem; background:#fff; padding:.5rem; }.skip:focus { top:.5rem; }
+/* Compact, optional guidance preserves the timeline-first layout. */
+.betaGuidance { max-width: 76rem; margin: 1.5rem auto 0; padding: .75rem 0; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.betaGuidance summary { cursor: pointer; color: var(--ink); min-height: 44px; display: list-item; align-content: center; }
+.betaGuidance summary:focus-visible { outline: 2px solid #ffed00; outline-offset: 4px; }
+.betaGuidance p { max-width: 72ch; margin: .75rem 0; }
+.accountNav { position: absolute; top: 1rem; right: 1rem; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:.5rem .75rem; z-index:2; }
+.accountNav button, .accountNavAction { min-height:2.5rem; padding:.35rem .7rem; border:1px solid var(--ink); background:var(--paper); color:var(--ink); cursor:pointer; }
+.accountPage { max-width: 42rem; }
+.accountPage.accountHub { position:relative; width:min(1200px,100%); max-width:1200px; padding:0 40px 28px; }
+.accountHeader { padding:28px 0 40px; }
+.accountHeader a { position:relative; display:block; width:64px; height:34px; overflow:hidden; }
+.accountHeader img { position:absolute; display:block; width:90px; height:90px; max-width:none; left:-13px; top:-28px; }
+@media(max-width:1000px) { .accountPage.accountHub { padding:0 28px 25px; } }
+@media(max-width:700px) { .accountPage.accountHub { padding:0 20px 24px; } .accountHeader { padding:24px 0 32px; } }
+.accountSettingsSection { margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line); }
+.accountWelcome { max-width:42rem; padding:.7rem 1rem; border-left:4px solid #ffed00; background:#fffde0; }
+/* Auth uses the same corner mark and unadorned typography as the sandbox. */
+.authLayout { width:min(1200px,100%); margin-inline:auto; padding:0 40px 40px; }
+.authLayout .accountPage { padding:24px 0 48px; }
+.accountAuthPage { display:flex; flex-direction:column; align-items:center; max-width:26rem; }
+.accountAuthPage > h1 { width:100%; font-size:2rem; text-align:center; }
+.accountAuthPage .cl-rootBox, .accountAuthPage .cl-cardBox { width:100%; max-width:26rem; margin-inline:auto; }
+.accountAuthPage .cl-cardBox, .accountAuthPage .cl-card { box-shadow:none; border-radius:0; background:var(--paper); }
+.accountAuthPage .cl-card { padding:24px 0; border:0; }
+.accountAuthPage .cl-header { max-width:none; padding-bottom:0; }
+.accountAuthPage .cl-headerTitle { font:500 2rem/1.15 Arial,Helvetica,sans-serif; letter-spacing:-.04em; color:var(--ink); }
+.accountAuthPage .cl-headerSubtitle { color:var(--muted); font-size:.95rem; }
+.accountAuthPage .cl-formFieldInput, .accountAuthPage .cl-socialButtonsBlockButton, .accountAuthPage .cl-formButtonPrimary { border-radius:0; min-height:44px; box-shadow:none; }
+.accountAuthPage .cl-formFieldInput { border:1px solid var(--line); }
+.accountAuthPage .cl-formButtonPrimary { background:var(--ink); background-image:none; color:var(--paper); text-transform:none; }
+.accountAuthPage .cl-footer { background:var(--paper); border-radius:0; margin-top:0; max-width:none; }
+@media(max-width:1000px) { .authLayout { padding-inline:28px; } }
+@media(max-width:700px) { .authLayout { padding-inline:20px; } .authLayout .accountPage { padding-top:8px; } body:has(.authLayout) .accountNav { position:absolute; top:20px; right:20px; padding:0; font-size:.85rem; gap:.5rem; } }
+.accountSettingsPage { max-width: 68rem; min-width: 0; }
+.accountSettingsPage .cl-rootBox, .accountSettingsPage .cl-cardBox, .accountSettingsPage .cl-card, .accountSettingsPage .cl-pageScrollBox, .accountSettingsPage .cl-main { width: 100%; max-width: 100%; min-width: 0; }
+.accountSettingsPage .cl-navbar { max-width: 14rem; min-width: 0; }
+@media(max-width:48rem) {
+  .accountSettingsPage { padding-left:1rem; padding-right:1rem; }
+  .accountSettingsPage .cl-navbar { max-width: 100%; }
+}
+@media(max-width:40rem) { .accountNav { position:relative; top:auto; right:auto; padding:1rem 1.25rem 0; } }

@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "vits": {
+    "repository": "https://github.com/jaywalnut310/vits",
+    "revision": "2e561ba58618d021b5b8323d3765880f7e0ecfdb",
+    "weights": {
+      "url": "https://drive.usercontent.google.com/download?id=1q86w74Ygw2hNzYP9cWkeClGT5X25PvBT&export=download&confirm=t",
+      "bytes": 145599717,
+      "sha256": "c94fb49d08ba90c598de16e7d5dec8d26bf225c1cf193a4fba05eb2dbda5a561"
+    },
+    "code_license": "MIT",
+    "weight_terms": "Author distributes checkpoint; no separate weight license located."
+  },
+  "riffusion": {
+    "repository": "https://github.com/riffusion/riffusion-hobby",
+    "revision": "cae8a3892e03810444c8574179e7cd065bbcdb26",
+    "model_revision": "8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5",
+    "code_license": "MIT",
+    "weight_license": "CreativeML OpenRAIL-M",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/README.md",
+        "bytes": 4956,
+        "sha256": "c6306a2f46421bd444d50a93d4f6331307311cb2885164e707413bae0fb163be"
+      },
+      {
+        "path": "model_index.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/model_index.json",
+        "bytes": 541,
+        "sha256": "de136a4759b86eb79e5477f76b9bf5005c289a244288bacd118aa1176bda1ae2"
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/scheduler/scheduler_config.json",
+        "bytes": 284,
+        "sha256": "1b30bdf8db0ad4e6d53ea2d937cc60fb6fc198ae812b9be8a48a88ba38a26c83"
+      },
+      {
+        "path": "text_encoder/config.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/text_encoder/config.json",
+        "bytes": 612,
+        "sha256": "eb1d0ff4bbdfb3ae1ccdb94491df5728dacf0e9db59bdc5e139e3490774dae33"
+      },
+      {
+        "path": "text_encoder/pytorch_model.bin",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/text_encoder/pytorch_model.bin",
+        "bytes": 492307041,
+        "sha256": "98124f3d5663b2f14ff08d4c29db93800622b4fcfa3d952bb6f9112f5d6dadd7"
+      },
+      {
+        "path": "tokenizer/merges.txt",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/tokenizer/merges.txt",
+        "bytes": 524619,
+        "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+      },
+      {
+        "path": "tokenizer/special_tokens_map.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/tokenizer/special_tokens_map.json",
+        "bytes": 472,
+        "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+      },
+      {
+        "path": "tokenizer/tokenizer_config.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/tokenizer/tokenizer_config.json",
+        "bytes": 806,
+        "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882"
+      },
+      {
+        "path": "tokenizer/vocab.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/tokenizer/vocab.json",
+        "bytes": 1059962,
+        "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+      },
+      {
+        "path": "unet/config.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/unet/config.json",
+        "bytes": 743,
+        "sha256": "d8291fca9cd1948f05f3b33a24a12ec37abace172c2ed1aee0d471c85c482cd0"
+      },
+      {
+        "path": "unet/diffusion_pytorch_model.bin",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/unet/diffusion_pytorch_model.bin",
+        "bytes": 3438366373,
+        "sha256": "fffb37d3e7601f8483f11feacdb96f915ca8eb11d06a968440f3fcf9506cdeeb"
+      },
+      {
+        "path": "vae/config.json",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/vae/config.json",
+        "bytes": 547,
+        "sha256": "c1c6c7d54169eb9d1568406c28a19804f6ee465924c6516ffddbc0f0a597a6e3"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.bin",
+        "url": "https://huggingface.co/riffusion/riffusion-model-v1/resolve/8f2e752c74e8316c6eb4fdaa6598a46ce1d88af5/vae/diffusion_pytorch_model.bin",
+        "bytes": 334711857,
+        "sha256": "af27ea858349760ebe3311953e0bfe8d6fd257dc9537ae0b2b938c262132a2c6"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "path": "vendor/vits/models.py",
+      "sha256": "de1f89cfed83b5b345a6b90c3f987b8e390b95041f0ab466e5bf76cef94a0875",
+      "bytes": 19375
+    },
+    {
+      "path": "vendor/vits/commons.py",
+      "sha256": "f223dc1df791d2fb2953cfebd7014a7bc2a6ed614c05de6c17c7b44718a42cdd",
+      "bytes": 4778
+    },
+    {
+      "path": "vendor/vits/modules.py",
+      "sha256": "f6514eaf7fab47d866ee0f9da94ca6ab6e45ebaf246151408da20dd14f242a75",
+      "bytes": 13166
+    },
+    {
+      "path": "vendor/vits/attentions.py",
+      "sha256": "dc65085d0e5d67da9f7603c98efad1e27eaf42c572f632a58080a5cc0f577f92",
+      "bytes": 11780
+    },
+    {
+      "path": "vendor/vits/transforms.py",
+      "sha256": "9d95e518610c35581c4f1c3b4e8eeca91b7c3d6899e7f0ebb86a0387394d3046",
+      "bytes": 8490
+    },
+    {
+      "path": "vendor/vits/LICENSE",
+      "sha256": "3d8165162cef96f686f02146ac2e4ae80db5797296a99c658befa424ee64727b",
+      "bytes": 1069
+    },
+    {
+      "path": "vendor/vits/configs/ljs_base.json",
+      "sha256": "ae18673015c1346c82af442a73f05297216655a4d931dc8d8315a6cef429832e",
+      "bytes": 1307
+    },
+    {
+      "path": "vendor/vits/text/__init__.py",
+      "sha256": "7f88b1aae463edcb42e1dce6f5c4227b167b3f5a40853bc644c73db015c1e471",
+      "bytes": 1572
+    },
+    {
+      "path": "vendor/vits/text/symbols.py",
+      "sha256": "e8871acbc37bd79f61ed063a2b3aa20e20555ddec15c6b9f29e1ab05e7f8b776",
+      "bytes": 642
+    },
+    {
+      "path": "vendor/vits/text/cleaners.py",
+      "sha256": "11dc7325547290e529c597e620f3aaf8d0bd8a2a2987d48eb42d2289534e42d1",
+      "bytes": 2880
+    },
+    {
+      "path": "vendor/vits/monotonic_align/__init__.py",
+      "sha256": "cf3e56935f7e911e957e90ff3b032e5323de25f360d38ce119b9589c8e9745c1",
+      "bytes": 612
+    },
+    {
+      "path": "vendor/vits/monotonic_align/setup.py",
+      "sha256": "355ad001053c2f75895b94e0f19540b356b2cb7f13fcfb431f02700505f0a200",
+      "bytes": 195
+    },
+    {
+      "path": "vendor/vits/monotonic_align/core.pyx",
+      "sha256": "8640b303683823a4a1259179547ef476999b1cbb2e46ff656b970763cfbc1157",
+      "bytes": 1148
+    },
+    {
+      "path": "vendor/riffusion/riffusion/audio.py",
+      "sha256": "9f9d3e00e65457ac2b953736041ef726d7d1fa0fe824204ea17e7d12d7b58b86",
+      "bytes": 5431
+    },
+    {
+      "path": "vendor/riffusion/LICENSE",
+      "sha256": "4c2a7ef4f5dcddea9fc797e631ee14797ba681db52060196735fc8c7fc3dd300",
+      "bytes": 1071
+    }
+  ]
+}

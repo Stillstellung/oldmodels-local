@@ -1,0 +1,13 @@
+.controls { border:0; margin:18px 0 0; padding:0; min-width:0; color:#222; font-size:12px; }
+.controls label { display:block; margin-bottom:6px; }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.fields:first-child { grid-template-columns:1fr; margin-top:0; }
+.fields > div { min-width:0; }
+.controls select,.controls input:not([type=range]) { width:100%; min-width:0; height:38px; border:1px solid #bbb; border-radius:0; padding:8px; background:#fff; color:inherit; font:inherit; }
+.controls input:disabled,.controls select:disabled { opacity:.45; cursor:not-allowed; }
+.controls input:focus-visible,.controls select:focus-visible { outline:2px solid #111; outline-offset:2px; }
+.controls p { margin:7px 0 0; color:#666; font-size:11px; line-height:1.45; }
+.range { margin-top:15px; }
+.range label { display:flex; justify-content:space-between; gap:8px; }
+.range input { display:block; width:100%; height:20px; margin:0; accent-color:#333; }
+.controls .validation { min-height:32px; margin-top:12px; }

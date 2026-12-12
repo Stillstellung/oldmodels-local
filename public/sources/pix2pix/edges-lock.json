@@ -1,0 +1,46 @@
+{
+  "code_revision": "0f2174424356162920fc25067e63db2bcf19f4e7",
+  "model_revision": "68fd4e2cf7fbf42ea82a379d49045416ebb857ec",
+  "provenance": "Preserved unsigned Christopher Hesse 2017 Git history; original author repository no longer accessible. SHA256 values are independently measured, not publisher-signed digests.",
+  "source_files": {
+    "server/static/index.html": {
+      "sha256": "764597eb309d0bc36fd008c54828f3dc821f7c3b93f9b164ed6d8e2799c53c1c",
+      "bytes": 27901
+    },
+    "server/static/deeplearn-0.3.15.js": {
+      "sha256": "1f49c9de7aa71879dbd67348e5791dd3395a86ee450ad130759d6120a952e6ec",
+      "bytes": 585497
+    },
+    "server/tools/export-checkpoint.py": {
+      "sha256": "838ffa416898c553678c30de2827d959764dbc50c7b472ee27cf0b1d2e14ea58",
+      "bytes": 3399
+    },
+    "LICENSE.txt": {
+      "sha256": "a07af9ec0c769cdae425b2ac5d6dc58cf65d0310c758459cccef023ce57bd3e7",
+      "bytes": 1074
+    }
+  },
+  "models": {
+    "edges2cats-256-v1": {
+      "filename": "edges2cats_AtoB.pict",
+      "bytes": 54439118,
+      "git_blob_sha1": "274172b4ddf7eb0f5a0078de0df0a15d69350549",
+      "url": "https://raw.githubusercontent.com/matildepesce999/pix2pix-tensorflow-models/68fd4e2cf7fbf42ea82a379d49045416ebb857ec/edges2cats_AtoB.pict",
+      "sha256": "b3d2d8cd4bcbbf6c25c445a653ca73a4371e86890b6e0b2a24c7d31f7703f626"
+    },
+    "edges2shoes-256-v1": {
+      "filename": "edges2shoes_AtoB.pict",
+      "bytes": 54439118,
+      "git_blob_sha1": "0707637bd026cf90d2dc147edfbe39dabbb77b91",
+      "url": "https://raw.githubusercontent.com/matildepesce999/pix2pix-tensorflow-models/68fd4e2cf7fbf42ea82a379d49045416ebb857ec/edges2shoes_AtoB.pict",
+      "sha256": "46bb6ddee800b8568d5ebaf654f505f0bacd1beb5c6666b57405b04d837faba4"
+    },
+    "edges2handbags-256-v1": {
+      "filename": "edges2handbags_AtoB.pict",
+      "bytes": 54439118,
+      "git_blob_sha1": "511b94562f9cf1f5788a382cafb40ab72560c21e",
+      "url": "https://raw.githubusercontent.com/matildepesce999/pix2pix-tensorflow-models/68fd4e2cf7fbf42ea82a379d49045416ebb857ec/edges2handbags_AtoB.pict",
+      "sha256": "691ee77092430d5d35f712c883d6174fe4314219d383f2b21714fabea475d393"
+    }
+  }
+}

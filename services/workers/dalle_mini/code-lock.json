@@ -1,0 +1,6 @@
+{
+  "dalle_mini_version": "0.1.1",
+  "wheel_url": "https://files.pythonhosted.org/packages/4b/48/f70a9c85f337496bf0cf6bd7226e47825ad2e02aee796a24ce5ccb49f436/dalle_mini-0.1.1-py3-none-any.whl",
+  "wheel_sha256": "c16a5666c62bb65f842479bfacd91ffd0cd7e6bf864e69990a58e118972e7918",
+  "vqgan_jax_commit": "10ef240f8ace869e437f3c32d14898f61512db12"
+}

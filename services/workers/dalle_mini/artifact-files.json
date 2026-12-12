@@ -1,0 +1,67 @@
+{
+  "artifacts": [
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/config.json",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/config.json",
+      "bytes": 1329,
+      "sha256": "203a49dc01d45ec1f1313d5e55ce5fcd268a39bcfad0bf159f1ca0ddb98168ad",
+      "publisher_git_blob": "74cecc72791af5a502d5a1454147e40272e08841"
+    },
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/flax_model.msgpack",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/flax_model.msgpack",
+      "bytes": 1751336743,
+      "sha256": "df70127fbf804aaec7b9eeb54bc123283405ea74e5047bede4986638a384951a",
+      "hash_basis": "official immutable HF LFS SHA256"
+    },
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/merges.txt",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/merges.txt",
+      "bytes": 460767,
+      "sha256": "a77c1004f33c317f1323f8351a2210a94c105bda45fe8306344422282d4e53ba",
+      "publisher_git_blob": "8e94ac4f94f6269910bc7e29821145533b8a957f"
+    },
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/special_tokens_map.json",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/special_tokens_map.json",
+      "bytes": 239,
+      "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+      "publisher_git_blob": "2ea7ad0e45a9d1d1591782ba7e29a703d0758831"
+    },
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/tokenizer.json",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/tokenizer.json",
+      "bytes": 2118247,
+      "sha256": "3a6dc33f32240a78dfadcecae4dca845b5c6151c5f0598b5d181bb2f72e670ef",
+      "publisher_git_blob": "fae80df9a75450a3b524094abed9cba4cec5171c"
+    },
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/tokenizer_config.json",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/tokenizer_config.json",
+      "bytes": 497,
+      "sha256": "0ee670ebf00601b81b8d317baa2451352400ffa2d4e419d62261b6ac4098e728",
+      "publisher_git_blob": "631e72ed22fc726c01014d86c29d2afc6f1c8d3e"
+    },
+    {
+      "path": "dalle-mini/b379105618f722c8b215efb98c6b0b58e2cf9ea2/vocab.json",
+      "url": "https://huggingface.co/dalle-mini/dalle-mini/resolve/b379105618f722c8b215efb98c6b0b58e2cf9ea2/vocab.json",
+      "bytes": 801648,
+      "sha256": "e570c2e72c0524be34654fcbcd8cbcd5c2bf8d766e98fe26f106e226571e516d",
+      "publisher_git_blob": "f79e49ae3ac27949a1507ea52e8fe1c9be617b03"
+    },
+    {
+      "path": "vqgan/9f990ec03ea054204706013e2176bbb498ebc387/config.json",
+      "url": "https://huggingface.co/dalle-mini/vqgan_imagenet_f16_16384/resolve/9f990ec03ea054204706013e2176bbb498ebc387/config.json",
+      "bytes": 434,
+      "sha256": "727880ad9382cad02dfa5de472b936c8b899b349e4c9b5660cebf74a87f0b21b",
+      "publisher_git_blob": "1c31b74bea060be8198e64da79b79bbeb6a81be6"
+    },
+    {
+      "path": "vqgan/9f990ec03ea054204706013e2176bbb498ebc387/flax_model.msgpack",
+      "url": "https://huggingface.co/dalle-mini/vqgan_imagenet_f16_16384/resolve/9f990ec03ea054204706013e2176bbb498ebc387/flax_model.msgpack",
+      "bytes": 304306804,
+      "sha256": "5ef1a8f63877e450b2616169dcd1ab8f7b8a5eb95160549a1805e9e4511caa93",
+      "hash_basis": "official immutable HF LFS SHA256"
+    }
+  ]
+}

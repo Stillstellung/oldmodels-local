@@ -1,0 +1,26 @@
+{
+  "revision": "cb41f3a270d63d454d385fc2e4f571c487c253c5",
+  "artifacts": [
+    {
+      "path": "config.json",
+      "url": "https://huggingface.co/CompVis/stable-diffusion-safety-checker/resolve/cb41f3a270d63d454d385fc2e4f571c487c253c5/config.json",
+      "bytes": 4549,
+      "sha256": "c879a63ee73f528bc5ec148aaea487b2b165f6a785f9cb55b90e590ba7977e0e",
+      "publisher_git_blob": "aa454d222558d7e095fc9343266efd9512ad2f19"
+    },
+    {
+      "path": "preprocessor_config.json",
+      "url": "https://huggingface.co/CompVis/stable-diffusion-safety-checker/resolve/cb41f3a270d63d454d385fc2e4f571c487c253c5/preprocessor_config.json",
+      "bytes": 342,
+      "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+      "publisher_git_blob": "5294955ff7801083f720b34b55d0f1f51313c5c5"
+    },
+    {
+      "path": "pytorch_model.bin",
+      "url": "https://huggingface.co/CompVis/stable-diffusion-safety-checker/resolve/cb41f3a270d63d454d385fc2e4f571c487c253c5/pytorch_model.bin",
+      "bytes": 1216067303,
+      "sha256": "64b8393f1afd5a0c1ed2aa5f341fa7c08286839a48f3743162a76a2835c808bd",
+      "hash_basis": "official HF LFS SHA256 at immutable revision"
+    }
+  ]
+}

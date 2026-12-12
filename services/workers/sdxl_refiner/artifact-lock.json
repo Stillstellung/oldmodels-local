@@ -1,0 +1,70 @@
+{
+  "model_id": "sdxl",
+  "historical_date": "2023-07-26",
+  "fidelity": "reconstruction",
+  "repo": "stabilityai/stable-diffusion-xl-refiner-1.0",
+  "revision": "5d4cfe854c9a9a87939ff3653551c2b3c99a4356",
+  "checkpoint": "sd_xl_refiner_1.0.safetensors",
+  "files": [
+    {
+      "path": "LICENSE.md",
+      "sha256": "19b6998b569b53ac1fc2158a8a3202c8699a9a4605b47075715d9c96be7fb6d0",
+      "size": 14109
+    },
+    {
+      "path": "README.md",
+      "sha256": "5859612ff210d6acfb57c932c3693cddd0d58b91b9de70f1c156c958f9bbfe3d",
+      "size": 5542
+    },
+    {
+      "path": "model_index.json",
+      "sha256": "fd8505d561ba844819c270a183d383fcdb2737858f5a4d0a9ffa29b4ffe99170",
+      "size": 612
+    },
+    {
+      "path": "scheduler/scheduler_config.json",
+      "sha256": "af3e45a949aff8b8341ab8b811429ec03fee857a700a1d9477363e4fff9666e2",
+      "size": 479
+    },
+    {
+      "path": "sd_xl_refiner_1.0.safetensors",
+      "sha256": "7440042bbdc8a24813002c09b6b69b64dc90fded4472613437b7f55f9b7d9c5f",
+      "size": 6075981930
+    },
+    {
+      "path": "text_encoder_2/config.json",
+      "sha256": "a892d1c3a69a7e9247a24de2bc1d5891e3109a54696e53be20093af671072c34",
+      "size": 575
+    },
+    {
+      "path": "tokenizer_2/merges.txt",
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "size": 524619
+    },
+    {
+      "path": "tokenizer_2/special_tokens_map.json",
+      "sha256": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+      "size": 460
+    },
+    {
+      "path": "tokenizer_2/tokenizer_config.json",
+      "sha256": "c9d23941f76a41cbd50eda9290f57be7828f0a7a677939e9ef181f7e12bd1bdf",
+      "size": 725
+    },
+    {
+      "path": "tokenizer_2/vocab.json",
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "size": 1059962
+    },
+    {
+      "path": "unet/config.json",
+      "sha256": "223a875f1fdc4156ef56c2db6ffd37c7871998da8416e1d4dd1f59649acb58ac",
+      "size": 1709
+    },
+    {
+      "path": "vae/config.json",
+      "sha256": "0b331c8ac22ded5f9997a144a575c1d113d6169aff262c353f39015bd24a6264",
+      "size": 642
+    }
+  ]
+}

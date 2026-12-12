@@ -1,0 +1,20 @@
+# Reconstruction environment: direct pins, Python 3.10; not the original 3.8/torch1.7 environment.
+# Do not upgrade torch independently of torchvision. Full installed inventory goes in every receipt.
+numpy==1.23.5
+torch==1.11.0
+torchvision==0.12.0
+transformers==4.19.2
+tokenizers==0.12.1
+huggingface-hub==0.25.2
+pytorch-lightning==1.4.2
+torchmetrics==0.6.0
+omegaconf==2.1.1
+einops==0.3.0
+kornia==0.6.4
+Pillow==9.5.0
+scipy==1.10.1
+setuptools==69.5.1
+ftfy==6.1.1
+six==1.16.0
+tqdm==4.66.5
+requests==2.32.3

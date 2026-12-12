@@ -1,0 +1,23 @@
+{
+  "contract_version": "0.1.0",
+  "accession_id": "fixture-accession",
+  "model_id": "sd-1-4",
+  "acquired_at": "2026-09-05T18:00:00Z",
+  "artifacts": [
+    {
+      "component_id": "fixture-file",
+      "role": "configuration",
+      "relative_path": "fixture.txt",
+      "source_url": "https://example.invalid/fixture.txt",
+      "source_revision": "fixture-only",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "byte_size": 1,
+      "license_evidence": [
+        "https://example.invalid/license"
+      ]
+    }
+  ],
+  "rights_status": "unreviewed",
+  "rights_memo": null,
+  "notes": "Synthetic manifest. G06 must create its own tiny bytes and compute real hashes for its filesystem tests."
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "model_id": "sd-1-4",
+    "accession_id": "sd14-original-fe4efff1",
+    "runtime_id": "sd14-compvis-plms-t4-v1",
+    "preset_id": "sd14-plms-50-img2img-v1",
+    "base_preset_id": "sd14-plms-50",
+    "label": "Image + prompt · Original PLMS · 50 steps",
+    "source_size": 512,
+    "base_parameters": {
+      "model_id": "sd-1-4",
+      "width": 512,
+      "height": 512,
+      "image_count": 1,
+      "steps": 50,
+      "guidance_scale": 7.5,
+      "sampler": "plms"
+    },
+    "parameters": {
+      "model_id": "sd-1-4",
+      "width": 512,
+      "height": 512,
+      "image_count": 1,
+      "steps": 50,
+      "guidance_scale": 7.5,
+      "sampler": "ddim",
+      "image_mode": "init",
+      "denoising_strength": 0.6
+    }
+  },
+  {
+    "model_id": "laion400m",
+    "accession_id": "laion400m-original-7c95fc34",
+    "runtime_id": "laion400m-t4-fp32-v1",
+    "preset_id": "ddim-256-50-cfg5-img2img-v1",
+    "base_preset_id": "ddim-256-50-cfg5-v1",
+    "label": "Image + prompt · Original DDIM · 50 steps",
+    "source_size": 512,
+    "base_parameters": {
+      "model_id": "laion400m",
+      "width": 256,
+      "height": 256,
+      "image_count": 1,
+      "steps": 50,
+      "guidance_scale": 5,
+      "eta": 0
+    },
+    "parameters": {
+      "model_id": "laion400m",
+      "width": 256,
+      "height": 256,
+      "image_count": 1,
+      "steps": 50,
+      "guidance_scale": 5,
+      "eta": 0,
+      "image_mode": "init",
+      "denoising_strength": 0.6
+    }
+  },
+  {
+    "model_id": "disco-diffusion",
+    "accession_id": "disco-v54-9c111ab8",
+    "runtime_id": "disco-t4-fp32-v1",
+    "preset_id": "disco-v5.4.0-serving-cheap-t4-img2img-v1",
+    "base_preset_id": "disco-v5.4.0-serving-cheap-t4",
+    "label": "Image + prompt · 512 × 384 · 40 sampling steps",
+    "source_size": 512,
+    "base_parameters": {
+      "model_id": "disco-diffusion",
+      "width": 512,
+      "height": 384,
+      "image_count": 1,
+      "steps": 50,
+      "skip_steps": 10,
+      "cutn_batches": 1,
+      "eta": 0.8,
+      "clip_guidance_scale": 5000,
+      "use_secondary_model": true
+    },
+    "parameters": {
+      "model_id": "disco-diffusion",
+      "width": 512,
+      "height": 384,
+      "image_count": 1,
+      "steps": 50,
+      "skip_steps": 20,
+      "cutn_batches": 1,
+      "eta": 0.8,
+      "clip_guidance_scale": 5000,
+      "use_secondary_model": true,
+      "image_mode": "init",
+      "denoising_strength": 0.6,
+      "init_scale": 0
+    }
+  },
+  {
+    "model_id": "vqgan-clip",
+    "accession_id": "vqgan-imagenet-845a6880",
+    "runtime_id": "vqgan-clip-torch111-v1",
+    "preset_id": "vqgan-clip-imagenet-256-100-img2img-v1",
+    "base_preset_id": "vqgan-clip-imagenet-256-100-v1",
+    "label": "Image + prompt · CLIP guidance · 100 iterations",
+    "source_size": 512,
+    "base_parameters": {
+      "model_id": "vqgan-clip",
+      "width": 256,
+      "height": 256,
+      "image_count": 1,
+      "iterations": 100
+    },
+    "parameters": {
+      "model_id": "vqgan-clip",
+      "width": 256,
+      "height": 256,
+      "image_count": 1,
+      "iterations": 100,
+      "image_mode": "init"
+    }
+  },
+  {
+    "model_id": "sdxl",
+    "accession_id": "sdxl-base-1-0-31e35c80",
+    "runtime_id": "sdxl-diffusers-l4-v1",
+    "preset_id": "sdxl-base-1024-euler25-img2img-v1",
+    "base_preset_id": "sdxl-base-1024-euler25-v1",
+    "label": "Image + prompt · Original base · 1024px · Euler 25",
+    "source_size": 1024,
+    "base_parameters": {
+      "model_id": "sdxl",
+      "width": 1024,
+      "height": 1024,
+      "image_count": 1,
+      "steps": 25,
+      "guidance_scale": 7.5,
+      "sampler": "euler"
+    },
+    "parameters": {
+      "model_id": "sdxl",
+      "width": 1024,
+      "height": 1024,
+      "image_count": 1,
+      "steps": 25,
+      "guidance_scale": 7.5,
+      "sampler": "euler",
+      "image_mode": "init",
+      "denoising_strength": 0.6
+    }
+  },
+  {
+    "model_id": "sdxl",
+    "accession_id": "sdxl-base-1-0-31e35c80",
+    "runtime_id": "sdxl-diffusers-l4-v1",
+    "preset_id": "sdxl-base-refiner-1024-euler40-img2img-v1",
+    "base_preset_id": "sdxl-base-refiner-1024-euler40-v1",
+    "label": "Image + prompt · Base + refiner · 1024px · Euler 40",
+    "source_size": 1024,
+    "base_parameters": {
+      "model_id": "sdxl",
+      "width": 1024,
+      "height": 1024,
+      "image_count": 1,
+      "steps": 40,
+      "guidance_scale": 7.5,
+      "sampler": "euler",
+      "refiner": true,
+      "denoising_split": 0.8
+    },
+    "parameters": {
+      "model_id": "sdxl",
+      "width": 1024,
+      "height": 1024,
+      "image_count": 1,
+      "steps": 40,
+      "guidance_scale": 7.5,
+      "sampler": "euler",
+      "refiner": true,
+      "denoising_split": 0.8,
+      "image_mode": "init",
+      "denoising_strength": 0.6
+    }
+  }
+]

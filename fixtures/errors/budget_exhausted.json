@@ -1,0 +1,7 @@
+{
+  "code": "budget_exhausted",
+  "message": "Fixture: budget_exhausted",
+  "retryable": false,
+  "retry_after_seconds": null,
+  "field": null
+}

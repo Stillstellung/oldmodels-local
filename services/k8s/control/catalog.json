@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "models": {
+    "efros-leung": {
+      "accession_id": "efros-leung-1999",
+      "runtime_id": "texture-numpy-cpu-v1",
+      "input_kind": "image",
+      "presets": {
+        "efros-leung-128-v1": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "efros-leung",
+            "width": 128,
+            "height": 128,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "image-quilting": {
+      "accession_id": "image-quilting-2001",
+      "runtime_id": "texture-numpy-cpu-v1",
+      "input_kind": "image",
+      "presets": {
+        "image-quilting-128-v1": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "image-quilting",
+            "width": 128,
+            "height": 128,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "original-vae": {
+      "accession_id": "vae-kingma-2014",
+      "runtime_id": "vae-numpy-cpu-v1",
+      "input_kind": "latent",
+      "presets": {
+        "original-vae-mnist-28-v1": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "original-vae",
+            "width": 28,
+            "height": 28,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "draw": {
+      "accession_id": "draw-ericjang-2016",
+      "runtime_id": "draw-numpy-cpu-v1",
+      "input_kind": "latent",
+      "presets": {
+        "draw-mnist-28-v1": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "draw",
+            "width": 28,
+            "height": 28,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "deepdream": {
+      "accession_id": "deepdream-historical-networks-v2",
+      "runtime_id": "deepdream-caffe-cpu-v2",
+      "input_kind": "image",
+      "presets": {
+        "deepdream-controls-v2": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "deepdream",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "network_id": "bvlc-googlenet",
+            "iterations_per_octave": 10,
+            "octaves": 4,
+            "octave_scale": 1.4,
+            "step_size": 1.5,
+            "jitter": 32,
+            "end_layer": "inception_4c/output"
+          }
+        },
+        "deepdream-l2-4x10": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "deepdream",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "iterations_per_octave": 10,
+            "octaves": 4
+          }
+        }
+      }
+    },
+    "vqgan-clip": {
+      "accession_id": "vqgan-imagenet-845a6880",
+      "runtime_id": "vqgan-clip-torch111-v1",
+      "input_kind": "text",
+      "presets": {
+        "vqgan-clip-imagenet-256-100-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "vqgan-clip",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "iterations": 100
+          }
+        },
+        "vqgan-clip-imagenet-256-100-img2img-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "vqgan-clip",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "iterations": 100,
+            "image_mode": "init"
+          }
+        }
+      }
+    },
+    "dalle-mini": {
+      "accession_id": "dalle-mini-original-df70127f",
+      "runtime_id": "dalle-mini-jax0430-t4-fp32-v1",
+      "input_kind": "text",
+      "presets": {
+        "mini-256-cfg10-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "dalle-mini",
+            "width": 256,
+            "height": 256,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "sd-1-4": {
+      "accession_id": "sd14-original-fe4efff1",
+      "runtime_id": "sd14-compvis-plms-t4-v1",
+      "input_kind": "text",
+      "presets": {
+        "sd14-plms-50": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "sd-1-4",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "steps": 50,
+            "guidance_scale": 7.5,
+            "sampler": "plms"
+          }
+        },
+        "sd14-plms-50-img2img-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "sd-1-4",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "steps": 50,
+            "guidance_scale": 7.5,
+            "sampler": "ddim",
+            "image_mode": "init",
+            "denoising_strength": 0.6
+          }
+        }
+      }
+    },
+    "controlnet": {
+      "accession_id": "controlnet-v1-canny-sd15",
+      "runtime_id": "controlnet-diffusers-t4-v1",
+      "input_kind": "image_text",
+      "presets": {
+        "controlnet-canny-512-20-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "controlnet",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "steps": 20,
+            "guidance_scale": 7.5,
+            "control_strength": 1,
+            "canny_low_threshold": 100,
+            "canny_high_threshold": 200,
+            "sampler": "ddim"
+          }
+        },
+        "controlnet-qr-monster-512-20-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "controlnet",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "steps": 20,
+            "guidance_scale": 7.5,
+            "control_strength": 0.8,
+            "canny_low_threshold": 100,
+            "canny_high_threshold": 200,
+            "sampler": "ddim",
+            "control_mode": "qr-monster"
+          }
+        }
+      }
+    },
+    "dcgan": {
+      "accession_id": "dcgan-lsun-bedroom-64",
+      "runtime_id": "dcgan-pytorch-cpu-v1",
+      "input_kind": "latent",
+      "presets": {
+        "dcgan-bedroom-64-v1": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "dcgan",
+            "width": 64,
+            "height": 64,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "biggan": {
+      "accession_id": "biggan-deep-imagenet-512",
+      "runtime_id": "biggan-deep-512-torch-v1",
+      "input_kind": "latent",
+      "presets": {
+        "biggan-deep-512-v1": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "biggan",
+            "width": 512,
+            "height": 512,
+            "image_count": 1,
+            "class_id": 207,
+            "truncation": 0.4
+          }
+        }
+      }
+    },
+    "ganbreeder": {
+      "accession_id": "ganbreeder-biggan-256-v2",
+      "runtime_id": "ganbreeder-tf-cpu-v1",
+      "input_kind": "latent",
+      "presets": {
+        "ganbreeder-256-v1": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "ganbreeder",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "truncation": 0.5,
+            "latent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "class_weights": [
+              {
+                "class_id": 207,
+                "weight": 1
+              }
+            ],
+            "operation": "random",
+            "parent_ids": []
+          }
+        }
+      }
+    },
+    "sdxl": {
+      "accession_id": "sdxl-base-1-0-31e35c80",
+      "runtime_id": "sdxl-diffusers-l4-v1",
+      "input_kind": "text",
+      "presets": {
+        "sdxl-base-1024-euler25-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "sdxl",
+            "width": 1024,
+            "height": 1024,
+            "image_count": 1,
+            "steps": 25,
+            "guidance_scale": 7.5,
+            "sampler": "euler"
+          }
+        },
+        "sdxl-base-refiner-1024-euler40-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "sdxl",
+            "width": 1024,
+            "height": 1024,
+            "image_count": 1,
+            "steps": 40,
+            "guidance_scale": 7.5,
+            "sampler": "euler",
+            "refiner": true,
+            "denoising_split": 0.8
+          }
+        },
+        "sdxl-base-1024-euler25-img2img-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "sdxl",
+            "width": 1024,
+            "height": 1024,
+            "image_count": 1,
+            "steps": 25,
+            "guidance_scale": 7.5,
+            "sampler": "euler",
+            "image_mode": "init",
+            "denoising_strength": 0.6
+          }
+        },
+        "sdxl-base-refiner-1024-euler40-img2img-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "sdxl",
+            "width": 1024,
+            "height": 1024,
+            "image_count": 1,
+            "steps": 40,
+            "guidance_scale": 7.5,
+            "sampler": "euler",
+            "refiner": true,
+            "denoising_split": 0.8,
+            "image_mode": "init",
+            "denoising_strength": 0.6
+          }
+        }
+      }
+    },
+    "aligndraw": {
+      "accession_id": "aligndraw-museum-2a90430b",
+      "runtime_id": "museum-torch28-cpu-v1",
+      "input_kind": "text",
+      "presets": {
+        "aligndraw-coco-32-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "aligndraw",
+            "width": 32,
+            "height": 32,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "attngan-coco": {
+      "accession_id": "attngan-coco-museum-73270c10",
+      "runtime_id": "museum-torch28-cpu-v1",
+      "input_kind": "text",
+      "presets": {
+        "attngan-coco-coco-256-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "attngan-coco",
+            "width": 256,
+            "height": 256,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "dalle-mega": {
+      "accession_id": "dalle-mega-original-35a6c84b",
+      "runtime_id": "dalle-mega-jax0430-l4-fp32-v1",
+      "input_kind": "text",
+      "presets": {
+        "mega-256-cfg10-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "dalle-mega",
+            "width": 256,
+            "height": 256,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    "stylegan": {
+      "accession_id": "stylegan-historical-domains-v3",
+      "runtime_id": "stylegan-tf115-domains-v3",
+      "input_kind": "latent",
+      "presets": {
+        "ffhq-1024-controls-v2": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "stylegan",
+            "width": 1024,
+            "height": 1024,
+            "image_count": 1,
+            "truncation_psi": 0.7,
+            "truncation_cutoff": 8,
+            "randomize_noise": false,
+            "mode": "single",
+            "secondary_seed": 7,
+            "mix_scale": "middle",
+            "blend_amount": 0.5,
+            "noise_seed": null
+          }
+        },
+        "ffhq-1024-seeded-fixed-noise-v1": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "stylegan",
+            "width": 1024,
+            "height": 1024,
+            "image_count": 1,
+            "truncation_psi": 0.7,
+            "truncation_cutoff": 8,
+            "randomize_noise": false
+          }
+        },
+        "stylegan-bedrooms-controls-v3": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "stylegan",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "truncation_psi": 0.7,
+            "truncation_cutoff": 8,
+            "randomize_noise": false,
+            "mode": "single",
+            "secondary_seed": 7,
+            "mix_scale": "middle",
+            "blend_amount": 0.5,
+            "noise_seed": null,
+            "domain": "bedrooms"
+          }
+        },
+        "stylegan-cars-controls-v3": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "stylegan",
+            "width": 512,
+            "height": 384,
+            "image_count": 1,
+            "truncation_psi": 0.7,
+            "truncation_cutoff": 8,
+            "randomize_noise": false,
+            "mode": "single",
+            "secondary_seed": 7,
+            "mix_scale": "middle",
+            "blend_amount": 0.5,
+            "noise_seed": null,
+            "domain": "cars"
+          }
+        },
+        "stylegan-cats-controls-v3": {
+          "input_kind": "latent",
+          "parameters": {
+            "model_id": "stylegan",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "truncation_psi": 0.7,
+            "truncation_cutoff": 8,
+            "randomize_noise": false,
+            "mode": "single",
+            "secondary_seed": 7,
+            "mix_scale": "middle",
+            "blend_amount": 0.5,
+            "noise_seed": null,
+            "domain": "cats"
+          }
+        }
+      }
+    },
+    "laion400m": {
+      "accession_id": "laion400m-original-7c95fc34",
+      "runtime_id": "laion400m-t4-fp32-v1",
+      "input_kind": "text",
+      "presets": {
+        "ddim-256-50-cfg5-v1": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "laion400m",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "steps": 50,
+            "guidance_scale": 5,
+            "eta": 0
+          }
+        },
+        "ddim-256-50-cfg5-img2img-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "laion400m",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "steps": 50,
+            "guidance_scale": 5,
+            "eta": 0,
+            "image_mode": "init",
+            "denoising_strength": 0.6
+          }
+        }
+      }
+    },
+    "pix2pix": {
+      "accession_id": "pix2pix-historical-modes-v2",
+      "runtime_id": "pix2pix-cpu-modes-v2",
+      "input_kind": "image",
+      "presets": {
+        "facades-label2photo-256-eval-v1": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "pix2pix",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "direction": "BtoA",
+            "eval_mode": true
+          }
+        },
+        "edges2cats-256-v1": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "pix2pix",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "direction": "AtoB"
+          }
+        },
+        "edges2shoes-256-v1": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "pix2pix",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "direction": "AtoB"
+          }
+        },
+        "edges2handbags-256-v1": {
+          "input_kind": "image",
+          "parameters": {
+            "model_id": "pix2pix",
+            "width": 256,
+            "height": 256,
+            "image_count": 1,
+            "direction": "AtoB"
+          }
+        }
+      }
+    },
+    "disco-diffusion": {
+      "accession_id": "disco-v54-9c111ab8",
+      "runtime_id": "disco-t4-fp32-v1",
+      "input_kind": "text",
+      "presets": {
+        "disco-v5.4.0-serving-cheap-t4": {
+          "input_kind": "text",
+          "parameters": {
+            "model_id": "disco-diffusion",
+            "width": 512,
+            "height": 384,
+            "image_count": 1,
+            "steps": 50,
+            "skip_steps": 10,
+            "cutn_batches": 1,
+            "eta": 0.8,
+            "clip_guidance_scale": 5000,
+            "use_secondary_model": true
+          }
+        },
+        "disco-v5.4.0-serving-cheap-t4-img2img-v1": {
+          "input_kind": "image_text",
+          "parameters": {
+            "model_id": "disco-diffusion",
+            "width": 512,
+            "height": 384,
+            "image_count": 1,
+            "steps": 50,
+            "skip_steps": 20,
+            "cutn_batches": 1,
+            "eta": 0.8,
+            "clip_guidance_scale": 5000,
+            "use_secondary_model": true,
+            "image_mode": "init",
+            "denoising_strength": 0.6,
+            "init_scale": 0
+          }
+        }
+      }
+    }
+  }
+}

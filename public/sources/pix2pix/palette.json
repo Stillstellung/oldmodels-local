@@ -1,0 +1,19 @@
+{
+  "id": "facades-editor-v1",
+  "source": "https://github.com/affinelayer/pix2pix-tensorflow/blob/master/server/static/index.html",
+  "note": "Exact named colors from Christopher Hesse's original pix2pix facade editor. Original Berkeley label JPEGs have compression noise; these are editor colors, not a claim that every training pixel belongs to a discrete palette.",
+  "colors": [
+    {"id":"background","label":"Background","hex":"#0006d9","rgb":[0,6,217]},
+    {"id":"wall","label":"Wall","hex":"#0d3dfb","rgb":[13,61,251]},
+    {"id":"door","label":"Door","hex":"#a50000","rgb":[165,0,0]},
+    {"id":"window","label":"Window","hex":"#0075ff","rgb":[0,117,255]},
+    {"id":"sill","label":"Window sill","hex":"#68f898","rgb":[104,248,152]},
+    {"id":"head","label":"Window head","hex":"#1dffdd","rgb":[29,255,221]},
+    {"id":"shutter","label":"Shutter","hex":"#eeed28","rgb":[238,237,40]},
+    {"id":"balcony","label":"Balcony","hex":"#b8ff38","rgb":[184,255,56]},
+    {"id":"trim","label":"Trim","hex":"#ff9204","rgb":[255,146,4]},
+    {"id":"cornice","label":"Cornice","hex":"#ff4401","rgb":[255,68,1]},
+    {"id":"column","label":"Column","hex":"#f60001","rgb":[246,0,1]},
+    {"id":"entrance","label":"Entrance","hex":"#00c9ff","rgb":[0,201,255]}
+  ]
+}

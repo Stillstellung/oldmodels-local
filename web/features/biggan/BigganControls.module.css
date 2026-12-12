@@ -1,0 +1,10 @@
+.root { border:0; padding:0; margin:1rem 0; display:grid; gap:.6rem; min-width:0; }
+.root label { font-size:.875rem; display:flex; justify-content:space-between; gap:1rem; }
+.root input, .root select { width:100%; min-width:0; min-height:44px; font:inherit; color:#111; background:#fff; border:1px solid #aaa; padding:.6rem; border-radius:0; }
+.root input[type=range] { padding:0; accent-color:#111; }
+.root input:focus-visible, .root select:focus-visible { outline:2px solid #111; outline-offset:3px; }
+.root p { margin:0; font-size:.75rem; color:#666; }
+.root:disabled { opacity:.55; }
+
+.root .toggle { display:flex; justify-content:flex-start; align-items:center; gap:8px; min-height:44px; }
+.root .toggle input { width:18px; height:18px; min-height:18px; margin:0; accent-color:#333; }

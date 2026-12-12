@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/worker.schema.json",
+  "title": "WorkerJob",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "attempt_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "lease_token": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "request": {
+      "$ref": "request.schema.json"
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Seed"
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "deadline_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "output_prefix": {
+      "type": "string",
+      "pattern": "^runs/[a-z0-9._-]+/attempts/[a-z0-9._-]+/$"
+    }
+  },
+  "required": [
+    "contract_version",
+    "run_id",
+    "attempt_id",
+    "lease_token",
+    "request",
+    "seeds",
+    "deadline_at",
+    "output_prefix"
+  ]
+}

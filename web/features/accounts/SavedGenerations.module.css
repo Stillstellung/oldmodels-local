@@ -1,0 +1,19 @@
+.root { margin: 2rem 0; padding: 1.5rem 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+.root h2 { margin: 0 0 1rem; font-size: 1.45rem; font-weight: 500; }
+.root button, .root a { min-height: 44px; padding: .55rem .75rem; font: inherit; font-size: .875rem; color: #111; background: #fff; border: 1px solid #aaa; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
+.root button:hover, .root a:hover { background: #f3f3f3; }
+.root button:focus-visible, .root a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.root button:disabled { color: #777; cursor: wait; }
+.list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.item { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid #ddd; min-width: 0; }
+.item img { display: block; width: 160px; height: 160px; object-fit: cover; background: #f5f5f5; }
+.details { min-width: 0; }.details h3 { margin: 0 0 .3rem; font-size: 1rem; overflow-wrap: anywhere; }.meta { margin: 0 0 .65rem; color: #666; font-size: .75rem; }.prompt { margin: 0 0 .85rem; color: #444; font-size: .875rem; overflow-wrap: anywhere; }.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.confirm { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+@media(max-width:700px) { .list { grid-template-columns: 1fr; }.item { grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); }.item img { width: 100%; height: auto; aspect-ratio: 1; } }
+@media(prefers-reduced-motion:reduce) { .root button, .root a { transition: none; } }
+
+.toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-bottom:1rem; }
+.filter { display:flex; align-items:center; gap:.5rem; }.filter select, .filter input { min-height:44px; font:inherit; background:white; color:#111; padding:.5rem; border:1px solid #aaa; }
+.more { margin-top:1rem; }
+.root .thumbnail { padding:0; border:0; align-self:start; display:block; }.thumbnail img { object-fit:contain; }
+.preview { width:min(92vw,1000px); max-height:92dvh; padding:1rem; border:1px solid #999; }.preview::backdrop { background:rgb(0 0 0 / .75); }.preview img { display:block; width:100%; max-height:72dvh; object-fit:contain; margin-top:1rem; filter:none; }.preview p { overflow-wrap:anywhere; }

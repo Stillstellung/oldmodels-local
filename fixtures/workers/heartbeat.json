@@ -1,0 +1,8 @@
+{
+  "type": "heartbeat",
+  "run_id": "fixture-run-1",
+  "attempt_id": "fixture-attempt-1",
+  "lease_token": "fixture-lease-1",
+  "at": "2026-09-05T18:00:00Z",
+  "progress": null
+}

@@ -1,0 +1,60 @@
+{
+  "source": "https://github.com/NVlabs/stylegan",
+  "code_revision": "1e0d5c781384ef12b50ef20a62fee5d78b38e88f",
+  "domains": [
+    {
+      "domain": "bedrooms",
+      "weights_sha256": "c49c6b716e5b582142884cacb2a93e8e429113b29b55efee585417e94d81ff23",
+      "weights_bytes": 302550530,
+      "source_url": "https://drive.usercontent.google.com/download?id=1MOSKeGF0FJcivpBI7s63V9YHloUTORiF&export=download&confirm=t",
+      "publisher_sha256": null,
+      "preset_id": "stylegan-bedrooms-controls-v3",
+      "width": 256,
+      "height": 256,
+      "resolution": 256,
+      "layers": 14,
+      "crop": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "domain": "cars",
+      "weights_sha256": "24bdebf3476b557bcc07daaa94b3e957826c510b063c8d7f72bce2215c3c0e5e",
+      "weights_bytes": 307606824,
+      "source_url": "https://drive.usercontent.google.com/download?id=1MJ6iCfNtMIRicihwRorsM3b7mmtmK9c3&export=download&confirm=t",
+      "publisher_sha256": null,
+      "preset_id": "stylegan-cars-controls-v3",
+      "width": 512,
+      "height": 384,
+      "resolution": 512,
+      "layers": 16,
+      "crop": [
+        0,
+        64,
+        512,
+        448
+      ]
+    },
+    {
+      "domain": "cats",
+      "weights_sha256": "bf4699b2e588e3185c49de32fce84c80fa7c130086fda84dd1c5fd8340c31c58",
+      "weights_bytes": 302550530,
+      "source_url": "https://drive.usercontent.google.com/download?id=1MQywl0FNt6lHu8E_EUqnRbviagS7fbiJ&export=download&confirm=t",
+      "publisher_sha256": null,
+      "preset_id": "stylegan-cats-controls-v3",
+      "width": 256,
+      "height": 256,
+      "resolution": 256,
+      "layers": 14,
+      "crop": [
+        0,
+        0,
+        256,
+        256
+      ]
+    }
+  ]
+}

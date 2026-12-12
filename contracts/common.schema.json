@@ -1,0 +1,1896 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/common.schema.json",
+  "title": "Common",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "DateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "HttpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "Seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "ModelId": {
+      "type": "string",
+      "enum": [
+        "sd-1-4",
+        "dalle-mini",
+        "vqgan-clip",
+        "deepdream",
+        "stylegan",
+        "laion400m",
+        "pix2pix",
+        "disco-diffusion",
+        "controlnet",
+        "dcgan",
+        "dalle-mega",
+        "efros-leung",
+        "image-quilting",
+        "deep-belief-net",
+        "original-vae",
+        "original-gan",
+        "draw",
+        "biggan",
+        "ganbreeder",
+        "sdxl",
+        "aligndraw",
+        "attngan-coco"
+      ]
+    },
+    "Fidelity": {
+      "type": "string",
+      "enum": [
+        "reference-implementation",
+        "verified-port",
+        "reconstruction"
+      ]
+    },
+    "Parameters": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "sd-1-4",
+              "type": "string"
+            },
+            "width": {
+              "const": 512,
+              "type": "integer"
+            },
+            "height": {
+              "const": 512,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 50
+            },
+            "guidance_scale": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "sampler": {
+              "const": "plms",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "sampler"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "dalle-mini",
+              "type": "string"
+            },
+            "width": {
+              "const": 256,
+              "type": "integer"
+            },
+            "height": {
+              "const": 256,
+              "type": "integer"
+            },
+            "image_count": {
+              "type": "integer",
+              "enum": [
+                1,
+                4
+              ]
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "vqgan-clip",
+              "type": "string"
+            },
+            "width": {
+              "const": 256,
+              "type": "integer"
+            },
+            "height": {
+              "const": 256,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 400
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "iterations"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "deepdream"
+            },
+            "width": {
+              "type": "integer",
+              "const": 512
+            },
+            "height": {
+              "type": "integer",
+              "const": 512
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "iterations_per_octave": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 20
+            },
+            "octaves": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "iterations_per_octave",
+            "octaves"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "deepdream"
+            },
+            "width": {
+              "type": "integer",
+              "enum": [
+                512,
+                1024
+              ]
+            },
+            "height": {
+              "type": "integer",
+              "enum": [
+                512,
+                1024
+              ]
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "iterations_per_octave": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "octaves": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "network_id": {
+              "type": "string",
+              "enum": [
+                "bvlc-googlenet",
+                "places365-googlenet",
+                "places365-alexnet",
+                "bvlc-alexnet",
+                "places205-alexnet",
+                "imagenet-vgg16",
+                "imagenet-vgg19"
+              ]
+            },
+            "end_layer": {
+              "type": "string",
+              "enum": [
+                "inception_3b/output",
+                "inception_4c/output",
+                "inception_5a/output",
+                "conv3",
+                "conv4",
+                "conv5",
+                "conv3_3",
+                "conv4_3",
+                "conv5_3",
+                "conv3_4",
+                "conv4_4",
+                "conv5_4"
+              ]
+            },
+            "octave_scale": {
+              "type": "number",
+              "minimum": 1.1,
+              "maximum": 1.8
+            },
+            "step_size": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3
+            },
+            "jitter": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "iterations_per_octave",
+            "octaves",
+            "network_id",
+            "end_layer",
+            "octave_scale",
+            "step_size",
+            "jitter"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "width": {
+                    "const": 512
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "height": {
+                    "const": 512
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "width": {
+                    "const": 1024
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "height": {
+                    "const": 1024
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "network_id": {
+                    "enum": [
+                      "imagenet-vgg16",
+                      "imagenet-vgg19"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "width": {
+                    "const": 512
+                  },
+                  "height": {
+                    "const": 512
+                  },
+                  "iterations_per_octave": {
+                    "type": "integer",
+                    "maximum": 5
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "stylegan"
+            },
+            "width": {
+              "type": "integer",
+              "const": 1024
+            },
+            "height": {
+              "type": "integer",
+              "const": 1024
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "truncation_psi": {
+              "type": "number",
+              "const": 0.7
+            },
+            "truncation_cutoff": {
+              "type": "integer",
+              "const": 8
+            },
+            "randomize_noise": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "truncation_psi",
+            "truncation_cutoff",
+            "randomize_noise"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "dcgan"
+            },
+            "width": {
+              "type": "integer",
+              "const": 64
+            },
+            "height": {
+              "type": "integer",
+              "const": 64
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "laion400m"
+            },
+            "width": {
+              "type": "integer",
+              "const": 256
+            },
+            "height": {
+              "type": "integer",
+              "const": 256
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "steps": {
+              "type": "integer",
+              "const": 50
+            },
+            "guidance_scale": {
+              "type": "number",
+              "const": 5
+            },
+            "eta": {
+              "type": "number",
+              "const": 0
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "eta"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "pix2pix"
+            },
+            "width": {
+              "type": "integer",
+              "const": 256
+            },
+            "height": {
+              "type": "integer",
+              "const": 256
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "direction": {
+              "type": "string",
+              "const": "BtoA"
+            },
+            "eval_mode": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "direction",
+            "eval_mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "pix2pix"
+            },
+            "width": {
+              "type": "integer",
+              "const": 256
+            },
+            "height": {
+              "type": "integer",
+              "const": 256
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "direction": {
+              "type": "string",
+              "const": "AtoB"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "direction"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "controlnet"
+            },
+            "width": {
+              "type": "integer",
+              "const": 512
+            },
+            "height": {
+              "type": "integer",
+              "const": 512
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "steps": {
+              "type": "integer",
+              "const": 20
+            },
+            "guidance_scale": {
+              "type": "number",
+              "const": 7.5
+            },
+            "control_strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "canny_low_threshold": {
+              "type": "integer",
+              "const": 100
+            },
+            "canny_high_threshold": {
+              "type": "integer",
+              "const": 200
+            },
+            "sampler": {
+              "type": "string",
+              "const": "ddim"
+            },
+            "control_mode": {
+              "type": "string",
+              "enum": [
+                "canny",
+                "qr-monster"
+              ]
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "control_strength",
+            "canny_low_threshold",
+            "canny_high_threshold",
+            "sampler"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "disco-diffusion"
+            },
+            "width": {
+              "type": "integer",
+              "const": 512
+            },
+            "height": {
+              "type": "integer",
+              "const": 384
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "steps": {
+              "type": "integer",
+              "const": 50
+            },
+            "skip_steps": {
+              "type": "integer",
+              "const": 10
+            },
+            "cutn_batches": {
+              "type": "integer",
+              "const": 1
+            },
+            "eta": {
+              "type": "number",
+              "const": 0.8
+            },
+            "clip_guidance_scale": {
+              "type": "integer",
+              "const": 5000
+            },
+            "use_secondary_model": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "skip_steps",
+            "cutn_batches",
+            "eta",
+            "clip_guidance_scale",
+            "use_secondary_model"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "stylegan"
+            },
+            "width": {
+              "type": "integer",
+              "const": 1024
+            },
+            "height": {
+              "type": "integer",
+              "const": 1024
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "truncation_psi": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "truncation_cutoff": {
+              "type": "integer",
+              "const": 8
+            },
+            "randomize_noise": {
+              "type": "boolean",
+              "const": false
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "single",
+                "mix",
+                "blend"
+              ]
+            },
+            "secondary_seed": {
+              "$ref": "#/$defs/Seed"
+            },
+            "mix_scale": {
+              "type": "string",
+              "enum": [
+                "coarse",
+                "middle",
+                "fine"
+              ]
+            },
+            "blend_amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "noise_seed": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Seed"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "truncation_psi",
+            "truncation_cutoff",
+            "randomize_noise",
+            "mode",
+            "secondary_seed",
+            "mix_scale",
+            "blend_amount",
+            "noise_seed"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "stylegan"
+            },
+            "width": {
+              "type": "integer",
+              "enum": [
+                256,
+                512
+              ]
+            },
+            "height": {
+              "type": "integer",
+              "enum": [
+                256,
+                384
+              ]
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "truncation_psi": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "truncation_cutoff": {
+              "type": "integer",
+              "const": 8
+            },
+            "randomize_noise": {
+              "type": "boolean",
+              "const": false
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "single",
+                "mix",
+                "blend"
+              ]
+            },
+            "secondary_seed": {
+              "$ref": "#/$defs/Seed"
+            },
+            "mix_scale": {
+              "type": "string",
+              "enum": [
+                "coarse",
+                "middle",
+                "fine"
+              ]
+            },
+            "blend_amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "noise_seed": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Seed"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "domain": {
+              "type": "string",
+              "enum": [
+                "cats",
+                "bedrooms",
+                "cars"
+              ]
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "truncation_psi",
+            "truncation_cutoff",
+            "randomize_noise",
+            "mode",
+            "secondary_seed",
+            "mix_scale",
+            "blend_amount",
+            "noise_seed",
+            "domain"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "dalle-mega",
+              "type": "string"
+            },
+            "width": {
+              "const": 256,
+              "type": "integer"
+            },
+            "height": {
+              "const": 256,
+              "type": "integer"
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "efros-leung",
+              "type": "string"
+            },
+            "width": {
+              "const": 128,
+              "type": "integer"
+            },
+            "height": {
+              "const": 128,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "image-quilting",
+              "type": "string"
+            },
+            "width": {
+              "const": 128,
+              "type": "integer"
+            },
+            "height": {
+              "const": 128,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "draw",
+              "type": "string"
+            },
+            "width": {
+              "const": 28,
+              "type": "integer"
+            },
+            "height": {
+              "const": 28,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "original-vae",
+              "type": "string"
+            },
+            "width": {
+              "const": 28,
+              "type": "integer"
+            },
+            "height": {
+              "const": 28,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "biggan"
+            },
+            "width": {
+              "type": "integer",
+              "const": 512
+            },
+            "height": {
+              "type": "integer",
+              "const": 512
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "class_id": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "secondary_class_id": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "class_mix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "truncation": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1
+            },
+            "tertiary_class_id": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "tertiary_class_mix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "class_id",
+            "truncation"
+          ],
+          "dependentRequired": {
+            "secondary_class_id": [
+              "class_mix"
+            ],
+            "class_mix": [
+              "secondary_class_id"
+            ],
+            "tertiary_class_id": [
+              "tertiary_class_mix",
+              "secondary_class_id",
+              "class_mix"
+            ],
+            "tertiary_class_mix": [
+              "tertiary_class_id",
+              "secondary_class_id",
+              "class_mix"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "ganbreeder"
+            },
+            "width": {
+              "type": "integer",
+              "const": 256
+            },
+            "height": {
+              "type": "integer",
+              "const": 256
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "truncation": {
+              "type": "number",
+              "const": 0.5
+            },
+            "latent": {
+              "type": "array",
+              "minItems": 140,
+              "maxItems": 140,
+              "items": {
+                "type": "number",
+                "minimum": -2,
+                "maximum": 2
+              }
+            },
+            "class_weights": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "class_id": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999
+                  },
+                  "weight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "class_id",
+                  "weight"
+                ]
+              }
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "random",
+                "variation",
+                "mix",
+                "replay"
+              ]
+            },
+            "parent_ids": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "parent_weights": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "truncation",
+            "latent",
+            "class_weights",
+            "operation",
+            "parent_ids"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "sdxl"
+            },
+            "width": {
+              "type": "integer",
+              "const": 1024
+            },
+            "height": {
+              "type": "integer",
+              "const": 1024
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "steps": {
+              "type": "integer",
+              "const": 25
+            },
+            "guidance_scale": {
+              "type": "number",
+              "const": 7.5
+            },
+            "sampler": {
+              "type": "string",
+              "const": "euler"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "sampler"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "sdxl"
+            },
+            "width": {
+              "type": "integer",
+              "const": 1024
+            },
+            "height": {
+              "type": "integer",
+              "const": 1024
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            },
+            "steps": {
+              "type": "integer",
+              "const": 40
+            },
+            "guidance_scale": {
+              "type": "number",
+              "const": 7.5
+            },
+            "sampler": {
+              "type": "string",
+              "const": "euler"
+            },
+            "refiner": {
+              "type": "boolean",
+              "const": true
+            },
+            "denoising_split": {
+              "type": "number",
+              "const": 0.8
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "sampler",
+            "refiner",
+            "denoising_split"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "sd-1-4",
+              "type": "string"
+            },
+            "width": {
+              "const": 512,
+              "type": "integer"
+            },
+            "height": {
+              "const": 512,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "steps": {
+              "const": 50,
+              "type": "integer"
+            },
+            "guidance_scale": {
+              "const": 7.5,
+              "type": "number"
+            },
+            "sampler": {
+              "const": "ddim",
+              "type": "string"
+            },
+            "image_mode": {
+              "const": "init",
+              "type": "string"
+            },
+            "denoising_strength": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.9
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "sampler",
+            "image_mode",
+            "denoising_strength"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "laion400m",
+              "type": "string"
+            },
+            "width": {
+              "const": 256,
+              "type": "integer"
+            },
+            "height": {
+              "const": 256,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "steps": {
+              "const": 50,
+              "type": "integer"
+            },
+            "guidance_scale": {
+              "const": 5,
+              "type": "integer"
+            },
+            "eta": {
+              "const": 0,
+              "type": "integer"
+            },
+            "image_mode": {
+              "const": "init",
+              "type": "string"
+            },
+            "denoising_strength": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.9
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "eta",
+            "image_mode",
+            "denoising_strength"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "disco-diffusion",
+              "type": "string"
+            },
+            "width": {
+              "const": 512,
+              "type": "integer"
+            },
+            "height": {
+              "const": 384,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "steps": {
+              "const": 50,
+              "type": "integer"
+            },
+            "skip_steps": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 35
+            },
+            "cutn_batches": {
+              "const": 1,
+              "type": "integer"
+            },
+            "eta": {
+              "const": 0.8,
+              "type": "number"
+            },
+            "clip_guidance_scale": {
+              "const": 5000,
+              "type": "integer"
+            },
+            "use_secondary_model": {
+              "const": true,
+              "type": "boolean"
+            },
+            "image_mode": {
+              "const": "init",
+              "type": "string"
+            },
+            "denoising_strength": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.9
+            },
+            "init_scale": {
+              "const": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "skip_steps",
+            "cutn_batches",
+            "eta",
+            "clip_guidance_scale",
+            "use_secondary_model",
+            "image_mode",
+            "denoising_strength",
+            "init_scale"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "vqgan-clip",
+              "type": "string"
+            },
+            "width": {
+              "const": 256,
+              "type": "integer"
+            },
+            "height": {
+              "const": 256,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "iterations": {
+              "const": 100,
+              "type": "integer"
+            },
+            "image_mode": {
+              "const": "init",
+              "type": "string"
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "iterations",
+            "image_mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "sdxl",
+              "type": "string"
+            },
+            "width": {
+              "const": 1024,
+              "type": "integer"
+            },
+            "height": {
+              "const": 1024,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "steps": {
+              "const": 25,
+              "type": "integer"
+            },
+            "guidance_scale": {
+              "const": 7.5,
+              "type": "number"
+            },
+            "sampler": {
+              "const": "euler",
+              "type": "string"
+            },
+            "image_mode": {
+              "const": "init",
+              "type": "string"
+            },
+            "denoising_strength": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.9
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "sampler",
+            "image_mode",
+            "denoising_strength"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "const": "sdxl",
+              "type": "string"
+            },
+            "width": {
+              "const": 1024,
+              "type": "integer"
+            },
+            "height": {
+              "const": 1024,
+              "type": "integer"
+            },
+            "image_count": {
+              "const": 1,
+              "type": "integer"
+            },
+            "steps": {
+              "const": 40,
+              "type": "integer"
+            },
+            "guidance_scale": {
+              "const": 7.5,
+              "type": "number"
+            },
+            "sampler": {
+              "const": "euler",
+              "type": "string"
+            },
+            "refiner": {
+              "const": true,
+              "type": "boolean"
+            },
+            "denoising_split": {
+              "const": 0.8,
+              "type": "number"
+            },
+            "image_mode": {
+              "const": "init",
+              "type": "string"
+            },
+            "denoising_strength": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.9
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count",
+            "steps",
+            "guidance_scale",
+            "sampler",
+            "refiner",
+            "denoising_split",
+            "image_mode",
+            "denoising_strength"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "aligndraw"
+            },
+            "width": {
+              "type": "integer",
+              "const": 32
+            },
+            "height": {
+              "type": "integer",
+              "const": 32
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_id": {
+              "type": "string",
+              "const": "attngan-coco"
+            },
+            "width": {
+              "type": "integer",
+              "const": 256
+            },
+            "height": {
+              "type": "integer",
+              "const": 256
+            },
+            "image_count": {
+              "type": "integer",
+              "const": 1
+            }
+          },
+          "required": [
+            "model_id",
+            "width",
+            "height",
+            "image_count"
+          ]
+        }
+      ]
+    },
+    "Progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "steps",
+            "iterations",
+            "images"
+          ]
+        }
+      },
+      "required": [
+        "completed",
+        "total",
+        "unit"
+      ]
+    },
+    "Error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "invalid_request",
+            "prompt_too_long",
+            "unsupported_parameters",
+            "model_unavailable",
+            "quota_exceeded",
+            "budget_exhausted",
+            "queue_full",
+            "not_found",
+            "idempotency_conflict",
+            "policy_blocked",
+            "policy_unavailable",
+            "worker_failed",
+            "timed_out",
+            "cancelled",
+            "expired",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "retry_after_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "retry_after_seconds",
+        "field"
+      ]
+    },
+    "Artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "download_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(?:https://|http://(?:localhost|127\\.0\\.0\\.1|\\[::1\\])(?::[0-9]{1,5})?/api/runs/[a-z0-9._-]+/artifacts/[a-z0-9._-]+$)"
+        },
+        "url_expires_at": {
+          "$ref": "common.schema.json#/$defs/DateTime"
+        },
+        "media_type": {
+          "const": "image/png",
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "review_status": {
+          "const": "passed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "download_url",
+        "url_expires_at",
+        "media_type",
+        "width",
+        "height",
+        "sha256",
+        "byte_size",
+        "review_status"
+      ]
+    },
+    "Input": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "text"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "kind",
+            "prompt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "image"
+            },
+            "source_image_id": {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            "source_image_sha256": {
+              "$ref": "common.schema.json#/$defs/Sha256"
+            }
+          },
+          "required": [
+            "kind",
+            "source_image_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "image_text"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "source_image_id": {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            "source_image_sha256": {
+              "$ref": "common.schema.json#/$defs/Sha256"
+            }
+          },
+          "required": [
+            "kind",
+            "prompt",
+            "source_image_id",
+            "source_image_sha256"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "latent"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    }
+  }
+}

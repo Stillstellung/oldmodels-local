@@ -1,0 +1,216 @@
+{
+  "contract_version": "0.1.0",
+  "notice": "SYNTHETIC DEVELOPMENT FIXTURES. No historical checkpoint was downloaded or executed. Zero hashes and example.invalid URLs are not artifact evidence.",
+  "cases": [
+    {
+      "path": "fixtures/models/sd-1-4.json",
+      "schema": "model",
+      "valid": true
+    },
+    {
+      "path": "fixtures/models/dalle-mini.json",
+      "schema": "model",
+      "valid": true
+    },
+    {
+      "path": "fixtures/models/vqgan-clip.json",
+      "schema": "model",
+      "valid": true
+    },
+    {
+      "path": "fixtures/models/offline.json",
+      "schema": "model",
+      "valid": true
+    },
+    {
+      "path": "fixtures/models/documentation-only.json",
+      "schema": "model",
+      "valid": true
+    },
+    {
+      "path": "fixtures/requests/sd.json",
+      "schema": "request",
+      "valid": true
+    },
+    {
+      "path": "fixtures/requests/mini-contact-sheet.json",
+      "schema": "request",
+      "valid": true
+    },
+    {
+      "path": "fixtures/requests/comparison.json",
+      "schema": "comparison-request",
+      "valid": true
+    },
+    {
+      "path": "fixtures/recipes/sd.json",
+      "schema": "recipe",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/validating.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/queued.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/starting.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/running.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/reviewing.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/succeeded.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/rejected.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/failed.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/cancelled.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/expired.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/running-unknown-progress.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/running-reviewed-preview.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/cancel-requested.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/runs/verified-principal.json",
+      "schema": "run",
+      "valid": true
+    },
+    {
+      "path": "fixtures/comparisons/partial.json",
+      "schema": "comparison",
+      "valid": true
+    },
+    {
+      "path": "fixtures/workers/job.json",
+      "schema": "worker",
+      "valid": true
+    },
+    {
+      "path": "fixtures/workers/heartbeat.json",
+      "schema": "worker-event",
+      "valid": true
+    },
+    {
+      "path": "fixtures/workers/completed.json",
+      "schema": "worker-event",
+      "valid": true
+    },
+    {
+      "path": "fixtures/workers/failed.json",
+      "schema": "worker-event",
+      "valid": true
+    },
+    {
+      "path": "fixtures/accessions/synthetic.json",
+      "schema": "accession",
+      "valid": true
+    },
+    {
+      "path": "fixtures/benchmarks/synthetic.json",
+      "schema": "benchmark",
+      "valid": true
+    },
+    {
+      "path": "fixtures/errors/model_unavailable.json",
+      "schema": "common#/$defs/Error",
+      "valid": true
+    },
+    {
+      "path": "fixtures/errors/budget_exhausted.json",
+      "schema": "common#/$defs/Error",
+      "valid": true
+    },
+    {
+      "path": "fixtures/errors/queue_full.json",
+      "schema": "common#/$defs/Error",
+      "valid": true
+    },
+    {
+      "path": "fixtures/errors/prompt_too_long.json",
+      "schema": "common#/$defs/Error",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/arbitrary-model-url.json",
+      "schema": "request",
+      "valid": false
+    },
+    {
+      "path": "fixtures/invalid/too-many-images.json",
+      "schema": "request",
+      "valid": false
+    },
+    {
+      "path": "fixtures/invalid/prompt-too-long.json",
+      "schema": "request",
+      "valid": false
+    },
+    {
+      "path": "fixtures/invalid/unreviewed-output.json",
+      "schema": "run",
+      "valid": false
+    },
+    {
+      "path": "fixtures/invalid/succeeded-without-output.json",
+      "schema": "run",
+      "valid": false
+    },
+    {
+      "path": "fixtures/models/deepdream.json",
+      "schema": "model",
+      "valid": true
+    },
+    {
+      "path": "fixtures/requests/deepdream.json",
+      "schema": "request",
+      "valid": true
+    },
+    {
+      "path": "fixtures/recipes/deepdream.json",
+      "schema": "recipe",
+      "valid": true
+    }
+  ]
+}

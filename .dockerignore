@@ -1,0 +1,26 @@
+# Build context hygiene. Keep services/workers: the worker images need it.
+node_modules
+.next
+.next-*
+.git
+.vercel
+reports
+docs
+# The artifact fetcher reads its pins from here.
+!docs/archive
+coordination
+tests
+**/__pycache__
+**/.stage
+**/.venv
+**/.cache
+.env*
+.cleanup-backups
+.codex
+.agents
+output
+private
+tmp
+**/.env*
+
+public/audio/checkpoints/mel_2bar_small/group1-shard*

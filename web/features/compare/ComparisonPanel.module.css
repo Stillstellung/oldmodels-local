@@ -1,0 +1,115 @@
+.root {
+  max-width: 36rem;
+  color: #111;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.55;
+}
+
+.header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #d7d7d7;
+}
+
+.title {
+  margin: 0 0 0.4rem;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.meta {
+  margin: 0.2rem 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  color: #5a5a5a;
+}
+
+.status {
+  color: #111;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.childList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.childItem {
+  min-width: 0;
+  padding: 0.85rem 0 1rem;
+  border-bottom: 1px solid #d7d7d7;
+}
+
+.childItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.childHeader {
+  margin-bottom: 0.75rem;
+}
+
+.childTitle {
+  margin: 0 0 0.25rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111;
+  word-break: break-word;
+}
+
+.childRunId {
+  font-weight: 400;
+  color: #5a5a5a;
+}
+
+.childPanel {
+  min-width: 0;
+}
+
+.childActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.secondary {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.secondary:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0.65rem 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  color: #111;
+}
+
+@media (max-width: 40rem) {
+  .root {
+    max-width: 100%;
+  }
+}

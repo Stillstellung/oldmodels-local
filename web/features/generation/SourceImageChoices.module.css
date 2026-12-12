@@ -1,0 +1,13 @@
+.fieldset { margin:0; min-width:0; border:0; padding:0; color:#111; font-family:inherit; line-height:1.45; }
+.legend { padding:0; margin-bottom:14px; font-size:14px; }
+.list { display:grid; gap:18px; }
+.option { display:grid; grid-template-columns:auto 72px minmax(0,1fr); gap:10px; align-items:center; font-size:14px; cursor:pointer; }
+.option input { margin:0; accent-color:#555; width:15px; height:15px; }
+.option input:focus-visible { outline:2px solid #111; outline-offset:4px; }
+.thumb { display:block; width:72px; height:72px; object-fit:cover; border:1px solid #ddd; background:#f3f3f3; }
+.copy { display:grid; gap:5px; min-width:0; }
+.label { display:block; color:#111; }
+.rights,.empty { display:block; margin:0; font-size:11px; line-height:1.5; color:#666; }
+.fieldset:disabled .option { cursor:not-allowed; }
+.fieldset:disabled .label,.fieldset:disabled .rights,.fieldset:disabled .empty { color:#888; }
+@media(max-width:400px) { .option { grid-template-columns:auto 64px minmax(0,1fr); gap:8px; }.thumb { width:64px; height:64px; } }

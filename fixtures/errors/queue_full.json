@@ -1,0 +1,7 @@
+{
+  "code": "queue_full",
+  "message": "Fixture: queue_full",
+  "retryable": false,
+  "retry_after_seconds": null,
+  "field": null
+}

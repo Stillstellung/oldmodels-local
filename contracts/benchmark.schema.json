@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/benchmark.schema.json",
+  "title": "BenchmarkRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "sample_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "attempt_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "model_id": {
+      "$ref": "common.schema.json#/$defs/ModelId"
+    },
+    "runtime_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "preset_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "gpu_type": {
+      "type": "string"
+    },
+    "container_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "start_kind": {
+      "type": "string",
+      "enum": [
+        "cold",
+        "warm"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "succeeded",
+        "failed",
+        "cancelled",
+        "rejected"
+      ]
+    },
+    "image_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "timing_seconds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "queue": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "container_start": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_load": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compile": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inference": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_wall": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "billed_gpu": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "queue",
+        "container_start",
+        "model_load",
+        "compile",
+        "inference",
+        "review",
+        "total_wall",
+        "billed_gpu"
+      ]
+    },
+    "peak_vram_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "billed_cost_usd": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "measurement_kind": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "fixture"
+      ]
+    }
+  },
+  "required": [
+    "contract_version",
+    "sample_id",
+    "run_id",
+    "attempt_id",
+    "model_id",
+    "runtime_id",
+    "preset_id",
+    "gpu_type",
+    "container_digest",
+    "start_kind",
+    "outcome",
+    "image_count",
+    "created_at",
+    "timing_seconds",
+    "peak_vram_bytes",
+    "billed_cost_usd",
+    "error_code",
+    "measurement_kind"
+  ]
+}

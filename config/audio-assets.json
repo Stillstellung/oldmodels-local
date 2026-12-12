@@ -1,0 +1,75 @@
+{
+  "model_id": "musicvae-mel-2bar-small",
+  "publisher": "Magenta / Google",
+  "format": "Publisher TensorFlow.js conversion",
+  "retrieved_at": "2026-09-10",
+  "license_note": "Code packages declare Apache-2.0; publisher license notices retained at immutable source revisions. Separate checkpoint terms not stated in publisher table; unresolved. No soundfonts used.",
+  "files": [
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/config.json",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/config.json",
+      "bytes": 168,
+      "sha256": "9d61c1182d4fd99726762bf1bb137ea44fbe224835063818355e5c69180aaf50"
+    },
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/group1-shard1of5",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/group1-shard1of5",
+      "bytes": 4194304,
+      "sha256": "2ff2d2da62470f9c9e0c8069e5705f4f70400962a771a8d613b0581f72a5985b"
+    },
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/group1-shard2of5",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/group1-shard2of5",
+      "bytes": 4194304,
+      "sha256": "b692831ad0b72919b36dad17e0740e535c47a3c7c49c6310b0708bf091447d8b"
+    },
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/group1-shard3of5",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/group1-shard3of5",
+      "bytes": 4194304,
+      "sha256": "c8cc4377fe87301c8246d7d931b408e66529a18d61781782ce9513ad3ee05051"
+    },
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/group1-shard4of5",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/group1-shard4of5",
+      "bytes": 4194304,
+      "sha256": "cb5a830db4dc46ee32a40cbf44cdf87faad99b345c0bb18b29b57af038db0556"
+    },
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/group1-shard5of5",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/group1-shard5of5",
+      "bytes": 917864,
+      "sha256": "7f32a9ac0ec69bc980defa41073ac4c2e311cc99d37d98e75d94535dff7cfc59"
+    },
+    {
+      "path": "public/audio/checkpoints/mel_2bar_small/weights_manifest.json",
+      "url": "https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/mel_2bar_small/weights_manifest.json",
+      "bytes": 1644,
+      "sha256": "8520ed17fd2406215ac558c34871d184cf651ecffcfc03dff0eb381c3124cb1a"
+    },
+    {
+      "path": "public/audio/vendor/magenta-LICENSE",
+      "url": "https://raw.githubusercontent.com/magenta/magenta-js/9a405f49a784672fdb6db314a72e7467e3c615b7/LICENSE",
+      "bytes": 11410,
+      "sha256": "8e4e2fda4e9654695dee6f4932e7f3265ea707bdc07505704e5497c534863995"
+    },
+    {
+      "path": "public/audio/vendor/music-vae-1.23.1.js",
+      "url": "https://cdn.jsdelivr.net/npm/@magenta/music@1.23.1/es6/music_vae.js",
+      "bytes": 168429,
+      "sha256": "eb954854bebc70c0245552a2fe90c23a847a5a7b5bdd6ff38d97291598a8470b"
+    },
+    {
+      "path": "public/audio/vendor/tensorflow-LICENSE",
+      "url": "https://raw.githubusercontent.com/tensorflow/tfjs/da47ac6a3d052aee9ece6e1b16cee12ba5763cee/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "public/audio/vendor/tf-2.7.0.min.js",
+      "url": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.7.0/dist/tf.min.js",
+      "bytes": 1132229,
+      "sha256": "f04b77578a276dbcdcd8921c48a61a6090a3ada9de54d8cd848691a608f287d3"
+    }
+  ]
+}

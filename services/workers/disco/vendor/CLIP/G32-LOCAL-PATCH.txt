@@ -1,0 +1,1 @@
+CLIP packaging.version shim applied for Py3.13 test env; see deviations.md

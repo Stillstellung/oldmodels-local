@@ -1,0 +1,18 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "dalle-mini",
+  "accession_id": "fixture-dalle-mini-accession",
+  "runtime_id": "fixture-dalle-mini-runtime",
+  "preset_id": "fixture-dalle-mini-default",
+  "seed": 42,
+  "parameters": {
+    "model_id": "dalle-mini",
+    "width": 256,
+    "height": 256,
+    "image_count": 4
+  },
+  "input": {
+    "kind": "text",
+    "prompt": "A red chair in an empty room"
+  }
+}

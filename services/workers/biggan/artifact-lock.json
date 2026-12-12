@@ -1,0 +1,26 @@
+{
+  "model_id": "biggan",
+  "accession_id": "biggan-deep-imagenet-512",
+  "runtime_id": "biggan-deep-512-torch-v1",
+  "source_repository": "https://github.com/huggingface/pytorch-pretrained-BigGAN",
+  "source_commit": "1e18aed2dff75db51428f13b940c38b923eb4a3d",
+  "source_url": "https://s3.amazonaws.com/models.huggingface.co/biggan/biggan-deep-512-pytorch_model.bin",
+  "source_sha256": "152f4fb1419ce0bafb8a1416a1a4692dd0f476f46f45f5efae91ffeb1f83ddb1",
+  "source_bytes": 235773527,
+  "config_url": "https://s3.amazonaws.com/models.huggingface.co/biggan/biggan-deep-512-config.json",
+  "config_sha256": "c7690e92becc60cd70cb9931b63996d463f1b538be65ab6c12285ccda37a6821",
+  "original_model_url": "https://tfhub.dev/deepmind/biggan-deep-512/1",
+  "code_license": "MIT",
+  "weights_provenance": "Hugging Face published conversion of DeepMind BigGAN-deep-512 TF Hub generator; no retraining",
+  "architecture": "biggan-deep-512",
+  "latent_size": 128,
+  "classes": 1000,
+  "precision": "float32",
+  "fidelity": "reconstruction",
+  "upstream_files_sha256": {
+    "model.py": "a94aaed9a3d5ad3144722d8a3bee3d92a0e6140f3cb2995b0217ea2372ec9d9b",
+    "config.py": "cd35c6923d63b3e00bda3abc65c16e3b2455ad7521a3cf87b80a3ad1a2bcfd36",
+    "utils.py": "b5892c1a9e333cd05c621c482757c4c94af7b92f1ba16a51e331c00656b18dc0",
+    "LICENSE": "8e6c2473452f914412e2064d550422dd19b740e4d9f6b21704834451aa376316"
+  }
+}

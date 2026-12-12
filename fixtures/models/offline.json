@@ -1,0 +1,41 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "sd-1-4",
+  "name": "Stable Diffusion 1.4",
+  "project_year": 2022,
+  "checkpoint_date": null,
+  "summary": "Development fixture for the selected historical model; not evidence of a runnable accession.",
+  "availability": "offline",
+  "availability_reason": "Fixture: maintenance",
+  "accession_id": "fixture-sd-1-4-accession",
+  "runtime_id": "fixture-sd-1-4-runtime",
+  "fidelity": "reconstruction",
+  "sources": [
+    "https://huggingface.co/CompVis/stable-diffusion-v-1-4-original"
+  ],
+  "prompt_limits": {
+    "max_characters": 500,
+    "max_tokens": null,
+    "tokenizer_id": null,
+    "truncation": "reject"
+  },
+  "wait_estimate_seconds": null,
+  "presets": [
+    {
+      "preset_id": "fixture-sd-1-4-default",
+      "label": "Development fixture",
+      "parameters": {
+        "model_id": "sd-1-4",
+        "width": 512,
+        "height": 512,
+        "image_count": 1,
+        "steps": 50,
+        "guidance_scale": 7.5,
+        "sampler": "plms"
+      },
+      "credit_cost": null
+    }
+  ],
+  "input_kind": "text",
+  "source_images": []
+}

@@ -1,0 +1,26 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "vqgan-clip",
+  "name": "VQGAN+CLIP",
+  "project_year": 2021,
+  "checkpoint_date": null,
+  "summary": "Development fixture for the selected historical model; not evidence of a runnable accession.",
+  "availability": "documentation-only",
+  "availability_reason": "Artifact review pending",
+  "accession_id": null,
+  "runtime_id": null,
+  "fidelity": null,
+  "sources": [
+    "https://github.com/nerdyrodent/VQGAN-CLIP"
+  ],
+  "prompt_limits": {
+    "max_characters": 500,
+    "max_tokens": null,
+    "tokenizer_id": null,
+    "truncation": "reject"
+  },
+  "wait_estimate_seconds": null,
+  "presets": [],
+  "input_kind": "text",
+  "source_images": []
+}

@@ -1,0 +1,156 @@
+.root {
+  max-width: 36rem;
+  color: #111;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.55;
+}
+
+.header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #d7d7d7;
+}
+
+.title {
+  margin: 0 0 0.4rem;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.meta,
+.help,
+.fixedNote,
+.notice {
+  margin: 0.2rem 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  color: #5a5a5a;
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d7d7d7;
+}
+
+.field,
+.fieldset {
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+
+.fieldset {
+  border: 1px solid #d7d7d7;
+  padding: 0.75rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  color: #111;
+}
+
+.textarea,
+.input,
+.select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #d7d7d7;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font: inherit;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible,
+.submit:focus-visible,
+.sourceOption input:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.paramGrid {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.sourceList {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sourceOption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+}
+
+.sourceLabel {
+  display: block;
+  color: #111;
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  color: #111;
+}
+
+.actions {
+  margin-top: 1.25rem;
+}
+
+.submit {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 40rem) {
+  .root {
+    max-width: 100%;
+  }
+
+  .paramGrid {
+    grid-template-columns: 1fr;
+  }
+}

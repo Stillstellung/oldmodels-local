@@ -1,0 +1,16 @@
+{
+  "model_id": "vae",
+  "source_repository": "https://github.com/dpkingma/nips14-ssl",
+  "source_revision": "1fc7aec899ca429ff26a1d10f747e5ad6bcd17b2",
+  "checkpoint_path": "models/mnist_z_x_50-500-500_longrun/w_best.ndict.tar.gz",
+  "url": "https://raw.githubusercontent.com/dpkingma/nips14-ssl/1fc7aec899ca429ff26a1d10f747e5ad6bcd17b2/models/mnist_z_x_50-500-500_longrun/w_best.ndict.tar.gz",
+  "bytes": 2411703,
+  "sha256": "bf4405f9f4c4f38e3ddc643ca23aa17b477987ac0821bd9abcfb6937559efbdd",
+  "architecture_year": 2013,
+  "checkpoint_year": 2014,
+  "fidelity": "reconstruction",
+  "decoder_activation": "softplus",
+  "output_distribution": "bernoulli",
+  "display": "decoder mean, matching author sample visualization",
+  "configuration_evidence": "gpulearn_z_x.py MNIST branch sets nonlinear=softplus and type_px=bernoulli; lines 254-256 pass these to GPUVAE_Z_X. run_gpulearn_z_x.py sets n_z=50 and hidden=(500,500)."
+}

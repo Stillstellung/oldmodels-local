@@ -1,0 +1,571 @@
+openapi: 3.1.1
+info:
+  title: Old Models API
+  version: 0.1.0
+  description: Contract-first foundation. Only GET /api/models is implemented in
+    C0; all other operations describe C1+ behavior. No production service or
+    model availability is implied.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+paths:
+  /api/models:
+    get:
+      operationId: listModels
+      security: []
+      responses:
+        "200":
+          description: Collection including documentation-only models.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ./model.schema.json
+  /api/runs:
+    post:
+      operationId: createRun
+      security:
+        - SessionCookie: []
+      responses:
+        "202":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: ./run.schema.json
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+      description: Atomically reserve quota/budget, persist a run and return it.
+        Idempotency key is scoped to the session/principal and operation;
+        compare validated payloads. A null seed is resolved once on first
+        acceptance. Retries with the same key return the same run. No network
+        dispatch inside the transaction.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./request.schema.json
+  /api/runs/{runId}:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    get:
+      operationId: getRun
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: ./run.schema.json
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+    delete:
+      operationId: deleteRun
+      security:
+        - SessionCookie: []
+      responses:
+        "204":
+          description: Successful response.
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+      description: Immediately revoke owner access, fence late completions and
+        schedule object deletion. Repeated owner requests are idempotent.
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+  /api/runs/{runId}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    post:
+      operationId: cancelRun
+      security:
+        - SessionCookie: []
+      responses:
+        "202":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: ./run.schema.json
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      description: Idempotent cancellation request. Running work may terminate
+        asynchronously; do not claim immediate GPU cancellation.
+  /api/comparisons:
+    post:
+      operationId: createComparison
+      security:
+        - SessionCookie: []
+      responses:
+        "202":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: ./comparison.schema.json
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./comparison-request.schema.json
+      description: Two or three distinct text-input models with identical prompt
+        bytes. Reserve the full comparison atomically. DeepDream uses a
+        different input modality and is not eligible for same-prompt comparison.
+  /api/comparisons/{comparisonId}:
+    parameters:
+      - $ref: "#/components/parameters/ComparisonId"
+    get:
+      operationId: getComparison
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: ./comparison.schema.json
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+  /api/comparisons/{comparisonId}/retry:
+    parameters:
+      - $ref: "#/components/parameters/ComparisonId"
+    post:
+      operationId: retryComparisonChild
+      security:
+        - SessionCookie: []
+      responses:
+        "202":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: ./comparison.schema.json
+        "400":
+          description: Malformed request.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "401":
+          description: Missing or expired session.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "403":
+          description: Invalid origin or CSRF token.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "404":
+          description: Absent or not owned; do not distinguish.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "409":
+          description: Idempotency key reused with a different canonical payload.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "422":
+          description: Unsupported input or preset; prompt was not silently truncated.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+        "429":
+          description: Quota, queue or budget limit; no new job admitted.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+        "503":
+          description: Model or service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: ./common.schema.json#/$defs/Error
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - run_id
+              properties:
+                run_id:
+                  $ref: ./common.schema.json#/$defs/Id
+      description: Retry one failed owned child under a new run/attempt, reserving its
+        cost only. Preserve original child history; other successful children
+        remain unchanged.
+components:
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-om-session
+      description: Server-issued Secure, HttpOnly, SameSite session cookie; never
+        supplied as a principal_id body field. Mutation handlers validate Origin
+        and a session-bound CSRF token. Production always requires HTTPS.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+        pattern: ^[A-Za-z0-9_-]+$
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 256
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema:
+        $ref: ./common.schema.json#/$defs/Id
+    ComparisonId:
+      name: comparisonId
+      in: path
+      required: true
+      schema:
+        $ref: ./common.schema.json#/$defs/Id

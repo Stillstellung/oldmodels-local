@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/comparison.schema.json",
+  "title": "Comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "comparison_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "succeeded",
+        "partial",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "run.schema.json"
+      },
+      "minItems": 2,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "contract_version",
+    "comparison_id",
+    "created_at",
+    "status",
+    "runs"
+  ]
+}

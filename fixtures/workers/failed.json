@@ -1,0 +1,15 @@
+{
+  "type": "failed",
+  "run_id": "fixture-run-1",
+  "attempt_id": "fixture-attempt-1",
+  "lease_token": "fixture-lease-1",
+  "at": "2026-09-05T18:00:00Z",
+  "error": {
+    "code": "worker_failed",
+    "message": "Fixture: worker_failed",
+    "retryable": true,
+    "retry_after_seconds": null,
+    "field": null
+  },
+  "gpu_seconds": 2
+}

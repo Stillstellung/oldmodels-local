@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/recipe.schema.json",
+  "title": "Recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "model_id": {
+      "$ref": "common.schema.json#/$defs/ModelId"
+    },
+    "accession_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "runtime_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "preset_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Seed"
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "parameters": {
+      "$ref": "common.schema.json#/$defs/Parameters"
+    },
+    "fidelity": {
+      "$ref": "common.schema.json#/$defs/Fidelity"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "policy_version": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "profile": { "$ref": "common.schema.json#/$defs/Id" },
+            "tier": { "type": "string", "enum": ["verified-profile", "local-port"] },
+            "deviations": {
+              "type": "array",
+              "maxItems": 32,
+              "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+            }
+          },
+          "required": ["profile", "tier", "deviations"]
+        },
+        "container_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "description": "OCI digest when available; null when the provider exposes only an immutable image ID, which is recorded in framework_versions."
+        },
+        "gpu_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "framework_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "precision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "container_digest",
+        "gpu_type",
+        "framework_versions",
+        "precision"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "component_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "generator",
+              "decoder",
+              "text-encoder",
+              "tokenizer",
+              "configuration",
+              "runtime"
+            ]
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/Sha256"
+          }
+        },
+        "required": [
+          "component_id",
+          "role",
+          "sha256"
+        ]
+      },
+      "minItems": 1
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/Sha256"
+          },
+          "seed": {
+            "$ref": "common.schema.json#/$defs/Seed"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "sha256",
+          "seed",
+          "width",
+          "height"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "input": {
+      "$ref": "common.schema.json#/$defs/Input"
+    },
+    "source_image_sha256": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "contract_version",
+    "run_id",
+    "model_id",
+    "accession_id",
+    "runtime_id",
+    "preset_id",
+    "input",
+    "seeds",
+    "parameters",
+    "fidelity",
+    "created_at",
+    "policy_version",
+    "environment",
+    "components",
+    "outputs",
+    "source_image_sha256"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "model_id": {
+            "const": "controlnet"
+          }
+        },
+        "required": [
+          "model_id"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "properties": {
+              "kind": {
+                "const": "image_text"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          "source_image_sha256": {
+            "$ref": "common.schema.json#/$defs/Sha256"
+          }
+        },
+        "type": "object"
+      },
+      "type": "object"
+    },
+    {
+      "if": {
+        "properties": {
+          "model_id": {
+            "enum": [
+              "deepdream",
+              "pix2pix",
+              "controlnet",
+              "efros-leung",
+              "image-quilting"
+            ]
+          }
+        },
+        "required": [
+          "model_id"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "image",
+                  "image_text"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "source_image_sha256": {
+            "$ref": "common.schema.json#/$defs/Sha256"
+          }
+        },
+        "type": "object"
+      },
+      "else": {
+        "if": {
+          "type": "object",
+          "properties": {
+            "model_id": {
+              "enum": [
+                "stylegan",
+                "dcgan",
+                "draw",
+                "original-vae",
+                "biggan",
+                "ganbreeder"
+              ]
+            }
+          },
+          "required": [
+            "model_id"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "latent"
+                }
+              }
+            },
+            "source_image_sha256": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "if": {
+            "type": "object",
+            "properties": {
+              "model_id": {
+                "enum": [
+                  "sd-1-4",
+                  "sdxl",
+                  "laion400m",
+                  "disco-diffusion",
+                  "vqgan-clip"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "image_text"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            "required": [
+              "model_id",
+              "input"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "source_image_sha256": {
+                "$ref": "common.schema.json#/$defs/Sha256"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "input": {
+                "properties": {
+                  "kind": {
+                    "const": "text"
+                  }
+                },
+                "type": "object"
+              },
+              "source_image_sha256": {
+                "type": "null"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

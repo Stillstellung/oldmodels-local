@@ -1,0 +1,88 @@
+{
+  "numpy-cpu": {
+    "image": "oldmodels/worker-numpy-cpu:local",
+    "gpu": false,
+    "memoryGiB": 2
+  },
+  "cpu-torch310": {
+    "image": "oldmodels/worker-cpu-torch310:local",
+    "gpu": false,
+    "memoryGiB": 3
+  },
+  "cpu-torch311": {
+    "image": "oldmodels/worker-cpu-torch311:local",
+    "gpu": false,
+    "memoryGiB": 4
+  },
+  "sd14": {
+    "image": "oldmodels/worker-sd14:local",
+    "gpu": true,
+    "memoryGiB": 16,
+    "modelsRoot": "/opt/archive"
+  },
+  "deepdream": {
+    "image": "oldmodels/worker-deepdream:local",
+    "gpu": false,
+    "memoryGiB": 4
+  },
+  "stylegan": {
+    "image": "oldmodels/worker-stylegan:local",
+    "gpu": true,
+    "memoryGiB": 16
+  },
+  "vqgan": {
+    "image": "oldmodels/worker-vqgan:local",
+    "gpu": true,
+    "memoryGiB": 12,
+    "mounts": {
+      "/opt/vqgan/checkpoints": "vqgan/checkpoints",
+      "/opt/vqgan/clip_weights": "vqgan/clip_weights"
+    },
+    "env": {
+      "OLD_MODELS_RUNTIME_ID": "vqgan-clip-torch111-ampere-v1"
+    }
+  },
+  "mini": {
+    "image": "oldmodels/worker-mini:local",
+    "gpu": true,
+    "memoryGiB": 16,
+    "env": {
+      "OLD_MODELS_RUNTIME_ID": "dalle-mini-jax0430-ampere-fp32-v1"
+    }
+  },
+  "disco": {
+    "image": "oldmodels/worker-disco:local",
+    "gpu": true,
+    "memoryGiB": 20
+  },
+  "ganbreeder": {
+    "image": "oldmodels/worker-ganbreeder:local",
+    "gpu": false,
+    "memoryGiB": 5
+  },
+  "museum": {
+    "image": "oldmodels/worker-museum:local",
+    "gpu": false,
+    "memoryGiB": 8
+  },
+  "mega": {
+    "image": "oldmodels/worker-mega:local",
+    "gpu": true,
+    "memoryGiB": 24
+  },
+  "sdxl": {
+    "image": "oldmodels/worker-sdxl:local",
+    "gpu": true,
+    "memoryGiB": 32
+  },
+  "controlnet": {
+    "image": "oldmodels/worker-controlnet:local",
+    "gpu": true,
+    "memoryGiB": 16
+  },
+  "laion400m": {
+    "image": "oldmodels/worker-laion400m:local",
+    "gpu": true,
+    "memoryGiB": 32
+  }
+}

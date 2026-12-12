@@ -1,0 +1,43 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "deepdream",
+  "name": "DeepDream",
+  "project_year": 2015,
+  "checkpoint_date": null,
+  "summary": "Development fixture for the selected historical model; not evidence of a runnable accession.",
+  "availability": "runnable",
+  "availability_reason": null,
+  "accession_id": "fixture-deepdream-accession",
+  "runtime_id": "fixture-deepdream-runtime",
+  "fidelity": "reconstruction",
+  "sources": [
+    "https://github.com/google/deepdream"
+  ],
+  "prompt_limits": null,
+  "wait_estimate_seconds": null,
+  "presets": [
+    {
+      "preset_id": "fixture-deepdream-default",
+      "label": "Development fixture",
+      "parameters": {
+        "model_id": "deepdream",
+        "width": 512,
+        "height": 512,
+        "image_count": 1,
+        "iterations_per_octave": 10,
+        "octaves": 4
+      },
+      "credit_cost": null
+    }
+  ],
+  "input_kind": "image",
+  "source_images": [
+    {
+      "source_image_id": "fixture-source-sky",
+      "label": "Synthetic source fixture",
+      "thumbnail_url": "https://example.invalid/source.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rights_note": "Fixture only; no real source image supplied."
+    }
+  ]
+}

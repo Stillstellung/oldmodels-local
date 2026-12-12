@@ -1,0 +1,22 @@
+# G42 DALL·E Mini serving — CPU-validated pins (G37) + Linux CUDA plugin pins.
+# Python 3.11. Local Mac CPU work uses jax/jaxlib CPU wheels from the same versions.
+# Linux GPU image MUST install the CUDA plugin set (see modal_image.PIP_PINS_CUDA).
+
+jax==0.4.30
+jaxlib==0.4.30
+flax==0.8.5
+transformers==4.25.1
+numpy==1.26.4
+Pillow==9.5.0
+dalle-mini==0.1.1
+
+# Linux CUDA (Modal T4 image only — not installed on Mac CPU path):
+#   jax-cuda12-plugin[with_cuda]==0.4.30
+#   jax-cuda12-pjrt==0.4.30
+# Official source: PyPI jax 0.4.30 extra "cuda12".
+
+# Pin vqgan-jax explicitly (NOT mutable HEAD):
+#   pip install git+https://github.com/patil-suraj/vqgan-jax.git@10ef240f8ace869e437f3c32d14898f61512db12
+#
+# Import-only shims in compat.py (DeviceArray, PartitionSpec, FlaxSampleOutput).
+# Serving path requires CUDA plugin wheels + JAX_PLATFORMS=cuda (no CPU fallback).

@@ -1,0 +1,20 @@
+{
+  "contract_version": "0.1.0",
+  "run_id": "fixture-run-1",
+  "principal_kind": "anonymous",
+  "model_id": "sd-1-4",
+  "accession_id": "fixture-sd-1-4-accession",
+  "runtime_id": "fixture-sd-1-4-runtime",
+  "preset_id": "fixture-sd-1-4-default",
+  "status": "running",
+  "created_at": "2026-09-05T18:00:00Z",
+  "updated_at": "2026-09-05T18:00:00Z",
+  "expires_at": "2026-09-12T18:00:00Z",
+  "cancel_requested": false,
+  "progress": null,
+  "wait_estimate_seconds": null,
+  "artifacts": [],
+  "preview": null,
+  "recipe": null,
+  "error": null
+}

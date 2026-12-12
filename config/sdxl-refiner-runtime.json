@@ -1,0 +1,32 @@
+{
+  "model_id": "sdxl",
+  "accession_id": "sdxl-base-1-0-31e35c80",
+  "runtime_id": "sdxl-diffusers-l4-v1",
+  "preset_id": "sdxl-base-refiner-1024-euler40-v1",
+  "policy_version": "sdxl-input-v1",
+  "parameters": {
+    "model_id": "sdxl",
+    "width": 1024,
+    "height": 1024,
+    "image_count": 1,
+    "steps": 40,
+    "guidance_scale": 7.5,
+    "sampler": "euler",
+    "refiner": true,
+    "denoising_split": 0.8
+  },
+  "weights_revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "checkpoint_sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+  "artifact_lock_sha256": "de8ea3a8172b2f5b07a53165ed27d4905dab0dd47f91a073a2ec04fc55c352c2",
+  "runtime_source_sha256": "a1a60453e7136c1a6d25a88ef18a6a6fe81bb7abe8c786cebf019e56ab2ae77b",
+  "versions": {
+    "torch": "2.8.0",
+    "diffusers": "0.35.1",
+    "transformers": "4.49.0",
+    "safetensors": "0.6.2"
+  },
+  "base_runtime_source_sha256": "13746ac52026a2a0f438a08ef6ef29022708f24d99e572ee4d56b7de0750af89",
+  "refiner_weights_revision": "5d4cfe854c9a9a87939ff3653551c2b3c99a4356",
+  "refiner_checkpoint_sha256": "7440042bbdc8a24813002c09b6b69b64dc90fded4472613437b7f55f9b7d9c5f",
+  "refiner_artifact_lock_sha256": "ec3addd935ee98e8582309875302b791ebef152e60476767b426d9776c8f5963"
+}

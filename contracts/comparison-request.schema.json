@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/comparison-request.schema.json",
+  "title": "ComparisonRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "$ref": "request.schema.json"
+      },
+      "minItems": 2,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "contract_version",
+    "requests"
+  ]
+}

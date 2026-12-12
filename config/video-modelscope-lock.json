@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "model": "modelscope",
+  "method_date": "2023-03-18",
+  "source": "https://huggingface.co/ali-vilab/text-to-video-ms-1.7b",
+  "implementation": "diffusers==0.33.1",
+  "base": {
+    "repo": "ali-vilab/text-to-video-ms-1.7b",
+    "revision": "8227dddca75a8561bf858d604cc5dae52b954d01",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 6862,
+        "sha256": "8a72b307557792fc6175e1c8a0b7692175d10a8868ea799fc2f1e82dbe894c59"
+      },
+      {
+        "path": "model_index.json",
+        "size": 384,
+        "sha256": "3b800626383c7f9794d5c97ccac5ff006a523806550162279b2b76455872dd47"
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "size": 465,
+        "sha256": "35442fb22160d0123e0d2f8ee345c5afe08c2601ab6ca7dff870f8befc228e0d"
+      },
+      {
+        "path": "text_encoder/config.json",
+        "size": 644,
+        "sha256": "57fb3a8ed312c54cdea7fa3598ff4ef8b5777b0b5bc8ba07b3ddf17ad30aacbe"
+      },
+      {
+        "path": "text_encoder/model.fp16.safetensors",
+        "size": 680821102,
+        "sha256": "6ab158327d06ce861b5c78843672c78433ea82fcf03f142097ba204b81251cd2"
+      },
+      {
+        "path": "tokenizer/merges.txt",
+        "size": 524619,
+        "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+      },
+      {
+        "path": "tokenizer/special_tokens_map.json",
+        "size": 460,
+        "sha256": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6"
+      },
+      {
+        "path": "tokenizer/tokenizer_config.json",
+        "size": 755,
+        "sha256": "fdd524218f0554acb77cdecf36807c01f4d1ad2574fd6345d0bdef48873c3d14"
+      },
+      {
+        "path": "tokenizer/vocab.json",
+        "size": 1059962,
+        "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+      },
+      {
+        "path": "unet/config.json",
+        "size": 787,
+        "sha256": "baf717dc4b75250d12e2b60df5af8339b3373b16760ae687e35fc388c3aa9329"
+      },
+      {
+        "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+        "size": 2822650226,
+        "sha256": "f972e78d39735baa09aab1cf60dd19f213e32f1c5a89382385e1a7f647b2e537"
+      },
+      {
+        "path": "vae/config.json",
+        "size": 657,
+        "sha256": "28e3c55b3265fdb5138e6330b71b372a499a91afe836bfdb5b58e2e2a43ca15a"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+        "size": 167335350,
+        "sha256": "c8b011e5a18c53888d51a81aa28223ddec87b450c14dc9650d9c3ebbcd17624e"
+      }
+    ]
+  },
+  "license": "Publisher card metadata says CC-BY-NC-4.0; Model Details links CC-BY-NC-ND-4.0. This inconsistency is unresolved and is not a rights approval.",
+  "fidelity": "Publisher fp16 safetensors and matching tokenizer/configuration, executed through the Diffusers TextToVideoSDPipeline port; no interpolation or upscaling"
+}

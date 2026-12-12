@@ -1,0 +1,9 @@
+fastapi==0.115.12
+uvicorn==0.34.0
+kubernetes==31.0.0
+# Pinned to the version the reference runtime used, so the tokenizer that gates
+# admission is the same implementation that gated it on Modal.
+transformers==4.19.2
+tokenizers==0.12.1
+numpy==1.23.5
+ftfy==6.1.1

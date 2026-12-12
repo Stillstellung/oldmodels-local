@@ -1,0 +1,38 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "dalle-mini",
+  "name": "DALL·E Mini",
+  "project_year": 2021,
+  "checkpoint_date": null,
+  "summary": "Development fixture for the selected historical model; not evidence of a runnable accession.",
+  "availability": "runnable",
+  "availability_reason": null,
+  "accession_id": "fixture-dalle-mini-accession",
+  "runtime_id": "fixture-dalle-mini-runtime",
+  "fidelity": "reconstruction",
+  "sources": [
+    "https://huggingface.co/dalle-mini/dalle-mini"
+  ],
+  "prompt_limits": {
+    "max_characters": 500,
+    "max_tokens": null,
+    "tokenizer_id": null,
+    "truncation": "reject"
+  },
+  "wait_estimate_seconds": null,
+  "presets": [
+    {
+      "preset_id": "fixture-dalle-mini-default",
+      "label": "Development fixture",
+      "parameters": {
+        "model_id": "dalle-mini",
+        "width": 256,
+        "height": 256,
+        "image_count": 1
+      },
+      "credit_cost": null
+    }
+  ],
+  "input_kind": "text",
+  "source_images": []
+}

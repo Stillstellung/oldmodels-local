@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "audioldm": {
+    "revision": "4054cb418ba3d947d94f6ad302f1d6a320e2313c",
+    "checkpoint": "audioldm-s-full",
+    "implementation": "Publisher AudioLDM source with strict parameter coverage and offline paths"
+  },
+  "musicgen": {
+    "revision": "896ec7c47f5e5d1e5aa1e4b260c4405328bf009d",
+    "checkpoint": "facebook/musicgen-small",
+    "implementation": "Publisher AudioCraft source; original state dict and EnCodec decoder"
+  },
+  "files": [
+    {
+      "path": "audioldm/source.tar.gz",
+      "url": "https://api.github.com/repos/haoheliu/AudioLDM/tarball/4054cb418ba3d947d94f6ad302f1d6a320e2313c",
+      "bytes": 1593208,
+      "sha256": "acf974408d6a00e5f5f4735112069caddad6491094150e05b1e4fd0a56ad4290"
+    },
+    {
+      "path": "musicgen/source.tar.gz",
+      "url": "https://api.github.com/repos/facebookresearch/audiocraft/tarball/896ec7c47f5e5d1e5aa1e4b260c4405328bf009d",
+      "bytes": 8020139,
+      "sha256": "8ec5cee723a8ffcd97a32eb408fa17fb40b5eed5e4f7665dc6930ea9317626f0"
+    },
+    {
+      "path": "audioldm/audioldm-s-full.ckpt",
+      "url": "https://zenodo.org/api/records/7600541/files/audioldm-s-full/content",
+      "bytes": 2558947469,
+      "sha256": "8f8d1923410622be823279b61967d27a2df3fd03ddd764afb298e7c20ef8877d"
+    },
+    {
+      "path": "musicgen/README.md",
+      "url": "https://huggingface.co/facebook/musicgen-small/resolve/4c8334b02c6ec4e8664a91979669a501ec497792/README.md",
+      "bytes": 12309,
+      "sha256": "fd82bcd1695c15550d5a047b911980038fc776f3bf417450c4596c6486d0cd2d"
+    },
+    {
+      "path": "musicgen/compression_state_dict.bin",
+      "url": "https://huggingface.co/facebook/musicgen-small/resolve/4c8334b02c6ec4e8664a91979669a501ec497792/compression_state_dict.bin",
+      "bytes": 236001935,
+      "sha256": "37d256b525d4117f8bbf790ab448a8e9f4746cd401900fe1ae72e154b1513a30"
+    },
+    {
+      "path": "musicgen/state_dict.bin",
+      "url": "https://huggingface.co/facebook/musicgen-small/resolve/4c8334b02c6ec4e8664a91979669a501ec497792/state_dict.bin",
+      "bytes": 840843863,
+      "sha256": "830fe5771e2835cbd305f3ffdda22d3ff38718fbbe8274bd19dc203265de7244"
+    },
+    {
+      "path": "t5-base/README.md",
+      "url": "https://huggingface.co/google-t5/t5-base/resolve/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/README.md",
+      "bytes": 8477,
+      "sha256": "c43c23f205b6839a6adb10f0757265f76c1c6f96b7793a4e53582d3a61cbfb23"
+    },
+    {
+      "path": "t5-base/config.json",
+      "url": "https://huggingface.co/google-t5/t5-base/resolve/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/config.json",
+      "bytes": 1208,
+      "sha256": "46dd7cb62d29c81fb551e0ef1ea274c24a46ba441eeb948897706252933df033"
+    },
+    {
+      "path": "t5-base/pytorch_model.bin",
+      "url": "https://huggingface.co/google-t5/t5-base/resolve/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/pytorch_model.bin",
+      "bytes": 891691430,
+      "sha256": "ab97165968edc4aacd30554d18d7beca7f18b3a83e1a47abbad29792d984651f"
+    },
+    {
+      "path": "t5-base/spiece.model",
+      "url": "https://huggingface.co/google-t5/t5-base/resolve/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/spiece.model",
+      "bytes": 791656,
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+    },
+    {
+      "path": "t5-base/tokenizer.json",
+      "url": "https://huggingface.co/google-t5/t5-base/resolve/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/tokenizer.json",
+      "bytes": 1389353,
+      "sha256": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066"
+    },
+    {
+      "path": "roberta-base/README.md",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/README.md",
+      "bytes": 9079,
+      "sha256": "139c5c5c8d734a8841928308cf7f083018aa5cc49f903c5199e3f1563b3ded51"
+    },
+    {
+      "path": "roberta-base/config.json",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/config.json",
+      "bytes": 481,
+      "sha256": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9"
+    },
+    {
+      "path": "roberta-base/merges.txt",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/merges.txt",
+      "bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    {
+      "path": "roberta-base/pytorch_model.bin",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/pytorch_model.bin",
+      "bytes": 501200538,
+      "sha256": "278b7a95739c4392fae9b818bb5343dde20be1b89318f37a6d939e1e1b9e461b"
+    },
+    {
+      "path": "roberta-base/tokenizer.json",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/tokenizer.json",
+      "bytes": 1355863,
+      "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e"
+    },
+    {
+      "path": "roberta-base/tokenizer_config.json",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/tokenizer_config.json",
+      "bytes": 25,
+      "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+    },
+    {
+      "path": "roberta-base/vocab.json",
+      "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/vocab.json",
+      "bytes": 898823,
+      "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+    }
+  ]
+}

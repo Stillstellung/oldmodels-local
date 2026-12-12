@@ -1,0 +1,391 @@
+{
+  "checked_at": "2026-09-14",
+  "source": "https://huggingface.co/organizations/mediasynthesismuseum/activity/all",
+  "scope": "All public model and Space repositories owned by mediasynthesismuseum; duplicate activity events are not additional models.",
+  "repository_count": 21,
+  "repositories": [
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/stable-diffusion-xl-base-1.0",
+      "revision": "1936f3bcf3dfbd272c48270560dda81173b40e53",
+      "files": 4,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-xl-base-1.0"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/modelscope-text-to-video",
+      "revision": "8f16458031c69968653f61dd48335da98ce37401",
+      "files": 5,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/modelscope-text-to-video"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/latentdiffusion",
+      "revision": "3e97d80f776b276f5431480185c161d05dd9d67f",
+      "files": 824,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/latentdiffusion"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/stable-video-diffusion",
+      "revision": "168a5cb381d1b2f7913209e07f34b4139c3019d2",
+      "files": 14,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/stable-video-diffusion"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/stable-diffusion-v1-5",
+      "revision": "4148701122ff807042453eb5c2f205c2a2df1be4",
+      "files": 4,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-v1-5"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/stable-diffusion-2-1",
+      "revision": "d191aa7d1126b2614fa671030fd854296515065b",
+      "files": 4,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/stable-diffusion-2-1"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/IF",
+      "revision": "3095d1ada26b844ddbbd3a67028e18ea3cda6a5e",
+      "files": 4,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/IF"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/karlo",
+      "revision": "fe5e2243ff481266e68566fb533520cf3e67fa62",
+      "files": 4,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/karlo"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/dalle-mini",
+      "revision": "549bcd858ea895b82c3e8b86dc8c992eedeba8a8",
+      "files": 4,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/dalle-mini"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/vqgan-clip",
+      "revision": "ff789fe614ecba3d91119787e1e588d8d092201d",
+      "files": 46,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/vqgan-clip"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/clip-guided-diffusion",
+      "revision": "e86c51a8ce57626a301162d505c3bec9c8cbe5b6",
+      "files": 59,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/clip-guided-diffusion"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/ganbreeder",
+      "revision": "9e8ac2d51e953c1229bc1e3f5283d306a4c526b8",
+      "files": 11,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/ganbreeder"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/deepdream",
+      "revision": "f510b801e8e30e5d9c4d5db71088add762e40aeb",
+      "files": 11,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/deepdream"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/aligndraw",
+      "revision": "4885364e88d7062aef0c23b92d62979a6d65dba8",
+      "files": 5,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/aligndraw"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/attngan-coco-demo",
+      "revision": "8066c21301d651ba78b2d98e7f64c63ec008bf37",
+      "files": 10,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/attngan-coco-demo"
+    },
+    {
+      "kind": "space",
+      "id": "mediasynthesismuseum/big-sleep",
+      "revision": "39a3c72a50da749ab154871dd9a86f4d3d97c4ee",
+      "files": 12,
+      "url": "https://huggingface.co/spaces/mediasynthesismuseum/big-sleep"
+    },
+    {
+      "kind": "model",
+      "id": "mediasynthesismuseum/deepdream-googlenet",
+      "revision": "166f49c48f458e3bebbcb718dd3cc3f06cbdba86",
+      "files": 8,
+      "url": "https://huggingface.co/mediasynthesismuseum/deepdream-googlenet"
+    },
+    {
+      "kind": "model",
+      "id": "mediasynthesismuseum/pix2pix",
+      "revision": "c8cf47d4bd12d7dac96f67f337dbd0a58ca487f8",
+      "files": 9,
+      "url": "https://huggingface.co/mediasynthesismuseum/pix2pix"
+    },
+    {
+      "kind": "model",
+      "id": "mediasynthesismuseum/aligndraw",
+      "revision": "2a90430bcef9b0ff29aa721518635e034813869e",
+      "files": 5,
+      "url": "https://huggingface.co/mediasynthesismuseum/aligndraw"
+    },
+    {
+      "kind": "model",
+      "id": "mediasynthesismuseum/attngan-coco",
+      "revision": "73270c10303818b4674a0ba0086e4c83096235cb",
+      "files": 7,
+      "url": "https://huggingface.co/mediasynthesismuseum/attngan-coco"
+    },
+    {
+      "kind": "model",
+      "id": "mediasynthesismuseum/big-sleep-aoti",
+      "revision": "c315441a5af34ebc70cbfcf87b425c69ca1e8d58",
+      "files": 19,
+      "url": "https://huggingface.co/mediasynthesismuseum/big-sleep-aoti"
+    }
+  ],
+  "entries": [
+    {
+      "id": "deepdream",
+      "name": "DeepDream",
+      "date": "2015-06",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/deepdream",
+      "checkpoint_repo": "mediasynthesismuseum/deepdream-googlenet",
+      "chapter_id": "deepdream",
+      "source": "https://github.com/google/deepdream",
+      "note": "The museum mirrors GoogLeNet ImageNet and Places365 weights. Existing sandbox already offers both and additional networks.",
+      "next_step": "Compare mirror hashes with our preserved conversions; retain current controls."
+    },
+    {
+      "id": "aligndraw",
+      "name": "AlignDRAW",
+      "date": "2015-11",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/aligndraw",
+      "checkpoint_repo": "mediasynthesismuseum/aligndraw",
+      "chapter_id": "aligndraw",
+      "source": "https://arxiv.org/abs/1511.02793",
+      "note": "The museum trained new PyTorch weights on COCO captions. This is a retrained reconstruction, not a recovered 2015 checkpoint.",
+      "next_step": "Production queue adapter and native result checks complete; preserve checkpoint provenance in the archive and saved recipes."
+    },
+    {
+      "id": "pix2pix",
+      "name": "pix2pix",
+      "date": "2016-11",
+      "modality": "image",
+      "status": "existing",
+      "space": null,
+      "checkpoint_repo": "mediasynthesismuseum/pix2pix",
+      "chapter_id": "pix2pix",
+      "source": "https://phillipi.github.io/pix2pix/",
+      "note": "Existing facades, cats, shoes and handbags overlap. The museum also preserves map-to-satellite and day-to-night checkpoints.",
+      "next_step": "Add paired input upload modes for map2sat and day2night after matching direction, normalization and checkpoint architecture."
+    },
+    {
+      "id": "attngan-coco",
+      "name": "AttnGAN",
+      "date": "2017-11",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/attngan-coco-demo",
+      "checkpoint_repo": "mediasynthesismuseum/attngan-coco",
+      "chapter_id": "attngan-coco",
+      "source": "https://arxiv.org/abs/1711.10485",
+      "note": "The museum identifies these as the original COCO generator and DAMSM encoder. Mirror hashes are verified; comparison with the author-hosted files remains outstanding.",
+      "next_step": "Production queue adapter and native result checks complete; preserve checkpoint provenance in the archive and saved recipes."
+    },
+    {
+      "id": "ganbreeder",
+      "name": "Ganbreeder",
+      "date": "2018-11",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/ganbreeder",
+      "checkpoint_repo": null,
+      "chapter_id": "ganbreeder",
+      "source": "https://www.joelsimon.net/ganbreeder",
+      "note": "Our sandbox uses the original BigGAN-256 v2 weights and reconstructed breeding controls.",
+      "next_step": "Keep the existing implementation; compare class, latent and mutation conventions with the museum demo."
+    },
+    {
+      "id": "big-sleep",
+      "name": "Big Sleep",
+      "date": "2021-01",
+      "modality": "image",
+      "status": "planned",
+      "space": "mediasynthesismuseum/big-sleep",
+      "checkpoint_repo": "mediasynthesismuseum/big-sleep-aoti",
+      "chapter_id": "big-sleep",
+      "source": "https://huggingface.co/spaces/mediasynthesismuseum/big-sleep",
+      "note": "BigGAN plus CLIP latent optimization. Start with original 512px BigGAN-deep and CLIP ViT-B/32; newer perceptors are later variants.",
+      "next_step": "Preserve big_sleep.py and CLIP source; reuse original component weights. Run eager first. Museum AOTI packages are hardware- and PyTorch-specific, not portable checkpoints."
+    },
+    {
+      "id": "vqgan-clip",
+      "name": "VQGAN + CLIP",
+      "date": "2021-04",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/vqgan-clip",
+      "checkpoint_repo": null,
+      "chapter_id": "vqgan-clip",
+      "source": "https://github.com/CompVis/taming-transformers",
+      "note": "Existing VQGAN and CLIP workflow overlaps. The museum also exposes later guidance backbones.",
+      "next_step": "Keep the existing original pairing. Compare optimization defaults separately from later SigLIP/CLIP alternatives."
+    },
+    {
+      "id": "clip-guided-diffusion",
+      "name": "CLIP-guided diffusion",
+      "date": "2021",
+      "modality": "image",
+      "status": "planned",
+      "space": "mediasynthesismuseum/clip-guided-diffusion",
+      "checkpoint_repo": null,
+      "chapter_id": "clip-guided-diffusion",
+      "source": "https://colab.research.google.com/drive/1QBsaDAZv8np29FPbvjffbE1eytoJcsgA",
+      "note": "A CLIP-guided diffusion workflow distinct from Disco Diffusion. The museum uses the 512px unconditional ImageNet fine-tune and optional newer guidance encoders.",
+      "next_step": "Create a separate adapter; reuse compatible preserved diffusion and CLIP files only after hash comparison. Preserve schedule and cutouts; avoid ZeroGPU-specific compiled artifacts."
+    },
+    {
+      "id": "dalle-mini",
+      "name": "DALL\u00b7E Mini",
+      "date": "2021-07",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/dalle-mini",
+      "checkpoint_repo": null,
+      "chapter_id": "dalle-mini",
+      "source": "https://github.com/borisdayma/dalle-mini",
+      "note": "The museum Space exposes Mini and Mega through min-dalle; its default initializes Mega. Preserve them as separate checkpoints.",
+      "next_step": "Link to the existing Mini sandbox; verify names map to is_mega=False."
+    },
+    {
+      "id": "laion400m-ldm",
+      "name": "LAION-400M LDM",
+      "date": "2022-04",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/latentdiffusion",
+      "checkpoint_repo": null,
+      "chapter_id": "laion400m-ldm",
+      "source": "https://github.com/CompVis/latent-diffusion",
+      "note": "Museum source downloads CompVis txt2img-f8-large.ckpt from multimodalart/compvis-latent-diffusion-text2img-large.",
+      "next_step": "Reuse the existing BERT-conditioned LDM adapter and compare the mirror hash, rather than treating it as Stable Diffusion."
+    },
+    {
+      "id": "dalle-mega",
+      "name": "DALL\u00b7E Mega",
+      "date": "2022-06",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/dalle-mini",
+      "checkpoint_repo": null,
+      "chapter_id": "dalle-mega",
+      "source": "https://huggingface.co/dalle-mini/dalle-mega",
+      "note": "Larger original public DALL\u00b7E Mini/Craiyon checkpoint, separate from Mini and current proprietary Craiyon.",
+      "next_step": "Link to the existing Mega sandbox; preserve the decoder as part of the model bundle."
+    },
+    {
+      "id": "sd-1-5",
+      "name": "Stable Diffusion 1.5",
+      "date": "2022-10",
+      "modality": "image",
+      "status": "planned",
+      "space": "mediasynthesismuseum/stable-diffusion-v1-5",
+      "checkpoint_repo": null,
+      "chapter_id": "sd-1-4",
+      "source": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "note": "Already preserved as a component of ControlNet and Text2Video-Zero; direct text-to-image mode remains to be wired.",
+      "next_step": "Reuse the pinned SD 1.5 bundle. Add a version choice within the existing Stable Diffusion entry, with a version-specific recipe."
+    },
+    {
+      "id": "karlo",
+      "name": "Karlo v1 alpha",
+      "date": "2022-12",
+      "modality": "image",
+      "status": "planned",
+      "space": "mediasynthesismuseum/karlo",
+      "checkpoint_repo": null,
+      "chapter_id": "karlo",
+      "source": "https://huggingface.co/kakaobrain/karlo-v1-alpha",
+      "note": "KakaoBrain open unCLIP model; this is not OpenAI DALL\u00b7E 2. Prior, decoder, super-resolution and text encoder must be preserved together.",
+      "next_step": "Pinned Diffusers UnCLIPPipeline; retrieve only inference components, then verify native 256px on an L4 before enabling."
+    },
+    {
+      "id": "sd-2-1",
+      "name": "Stable Diffusion 2.1",
+      "date": "2022-12",
+      "modality": "image",
+      "status": "planned",
+      "space": "mediasynthesismuseum/stable-diffusion-2-1",
+      "checkpoint_repo": null,
+      "chapter_id": "sd-1-4",
+      "source": "https://huggingface.co/sd2-community/stable-diffusion-2-1",
+      "note": "The museum uses the community mirror of the 768px v-prediction checkpoint, not the separate 512px base model.",
+      "next_step": "Pin all fp16 components and preserve scheduler prediction_type. Add a version choice alongside SD 1.4/1.5 with native 768px."
+    },
+    {
+      "id": "modelscope",
+      "name": "ModelScope text-to-video",
+      "date": "2023-03",
+      "modality": "video",
+      "status": "av",
+      "space": "mediasynthesismuseum/modelscope-text-to-video",
+      "checkpoint_repo": null,
+      "chapter_id": "modelscope",
+      "source": "https://huggingface.co/ali-vilab/text-to-video-ms-1.7b",
+      "note": "Existing AV branch has a preserved, verified native 256px, 16-frame worker.",
+      "next_step": "Retain existing AV adapter and link from the collection; compare exact repo variant before claiming demo parity."
+    },
+    {
+      "id": "deepfloyd-if",
+      "name": "DeepFloyd IF",
+      "date": "2023-04",
+      "modality": "image",
+      "status": "gated",
+      "space": "mediasynthesismuseum/IF",
+      "checkpoint_repo": null,
+      "chapter_id": "deepfloyd-if",
+      "source": "https://huggingface.co/DeepFloyd/IF-I-XL-v1.0",
+      "note": "Three-stage pipeline: IF-I-XL, IF-II-L and Stable Diffusion x4 upscaler. IF stages require accepted gated terms.",
+      "next_step": "Obtain authorized Hugging Face access, pin selected fp16 inference files, preserve T5/tokenizers, benchmark stage I/II/III with CPU offload. Start with 64px and 256px outputs."
+    },
+    {
+      "id": "sdxl",
+      "name": "Stable Diffusion XL",
+      "date": "2023-07",
+      "modality": "image",
+      "status": "existing",
+      "space": "mediasynthesismuseum/stable-diffusion-xl-base-1.0",
+      "checkpoint_repo": null,
+      "chapter_id": "sdxl",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "note": "Museum uses the SDXL 1.0 base model. Existing sandbox already serves SDXL base and optional refiner.",
+      "next_step": "Retain existing verified adapter and checkpoint pins; no duplicate serving stack."
+    },
+    {
+      "id": "svd",
+      "name": "Stable Video Diffusion",
+      "date": "2023-11",
+      "modality": "video",
+      "status": "blocked",
+      "space": "mediasynthesismuseum/stable-video-diffusion",
+      "checkpoint_repo": null,
+      "chapter_id": "svd",
+      "source": "https://arxiv.org/abs/2311.15127",
+      "note": "Space title says 1.1, while code requests multimodalart/stable-video-diffusion and fixes 25 frames. That mirror returns HTTP 401. Exact XT/XT-1.1 identity is unverified.",
+      "next_step": "Recover an authorized publisher checkpoint and explicitly record original 14-frame, XT or XT-1.1 identity. Add image upload, motion bucket, noise augmentation and fps after a verified run."
+    }
+  ]
+}

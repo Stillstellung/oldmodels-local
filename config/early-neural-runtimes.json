@@ -1,0 +1,12 @@
+{
+  "draw": {
+    "source_checkpoint_sha256": "c8df272e79817c0308a6cd615bb205aa16c1c32f2cd93c8247f1f3ceedbd0f07",
+    "weights_sha256": "b49720f8efe94c6b8b5fe03feeae777760ac7756621dc83ea73c8c940fabba82",
+    "runtime_sha256": "da6eccb5e066ba86540865637b3bdab57cd172e3a72faaf63f3b838f364e8913"
+  },
+  "original-vae": {
+    "source_checkpoint_sha256": "bf4405f9f4c4f38e3ddc643ca23aa17b477987ac0821bd9abcfb6937559efbdd",
+    "weights_sha256": "bf4405f9f4c4f38e3ddc643ca23aa17b477987ac0821bd9abcfb6937559efbdd",
+    "runtime_sha256": "c99328655a9ce45cd11c127635c85d32f767e45f74c5df0dd162216b9dc7f721"
+  }
+}

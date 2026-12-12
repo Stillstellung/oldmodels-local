@@ -1,0 +1,46 @@
+{
+  "disco_revision": "c8704249481926a126f93741100facbd5471f32b",
+  "disco_py_sha256_verified": "481999e7abb9a688c71d241b636f6082c2dc2eceae1fa5cf6cda5b4eb852f404",
+  "artifacts": [
+    {
+      "id": "crowson-512",
+      "filename": "512x512_diffusion_uncond_finetune_008100.pt",
+      "expected_sha256": "9c111ab89e214862b76e1fa6a1b3f1d329b1a88281885943d2cdbe357ad57648",
+      "bytes": 2232025447,
+      "hash_basis": "publisher_metadata_in_disco.py",
+      "url": "https://huggingface.co/lowlevelware/512x512_diffusion_unconditional_ImageNet/resolve/main/512x512_diffusion_uncond_finetune_008100.pt"
+    },
+    {
+      "id": "secondary-imagenet-2",
+      "filename": "secondary_model_imagenet_2.pth",
+      "expected_sha256": "983e3de6f95c88c81b2ca7ebb2c217933be1973b1ff058776b970f901584613a",
+      "bytes": 55380626,
+      "hash_basis": "publisher_metadata_in_disco.py",
+      "url": "https://clip-as-service.s3.us-east-2.amazonaws.com/discoart/secondary_model_imagenet_2.pth"
+    },
+    {
+      "id": "clip-vit-b-32",
+      "filename": "ViT-B-32.pt",
+      "expected_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "bytes": 353976522,
+      "hash_basis": "openai/CLIP clip.py URL path @ b46f5ac7",
+      "url": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt"
+    },
+    {
+      "id": "clip-vit-b-16",
+      "filename": "ViT-B-16.pt",
+      "expected_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+      "bytes": 350837078,
+      "hash_basis": "openai/CLIP clip.py URL path @ b46f5ac7",
+      "url": "https://openaipublic.azureedge.net/clip/models/5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f/ViT-B-16.pt"
+    },
+    {
+      "id": "clip-rn50",
+      "filename": "RN50.pt",
+      "expected_sha256": "afeb0e10f9e5a86da6080e35cf09123aca3b358a0c3e3b6c78a7b63bc04b6762",
+      "bytes": 255827503,
+      "hash_basis": "openai/CLIP clip.py URL path @ b46f5ac7",
+      "url": "https://openaipublic.azureedge.net/clip/models/afeb0e10f9e5a86da6080e35cf09123aca3b358a0c3e3b6c78a7b63bc04b6762/RN50.pt"
+    }
+  ]
+}

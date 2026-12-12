@@ -1,0 +1,11 @@
+{
+  "model": "dcgan-bedrooms-64-original",
+  "source_url": "https://github.com/soumith/lfs/raw/master/dcgan.torch/bedrooms_4_net_G.t7",
+  "source_repository": "https://github.com/soumith/lfs",
+  "source_commit": "296780f3fa9a6426489d3a2380054190eb8020ae",
+  "source_bytes": 14328096,
+  "source_sha256": "b1950fd39a6a9f311e25072a742e8e04a3fe3ad478e510d749afdcc23db23419",
+  "architecture": {"latent_dim": 100, "width": 64, "height": 64, "channels": 3},
+  "fidelity": "original Torch7 generator converted to PyTorch; output rounding may differ",
+  "status": "converted privately; public runtime disabled until conversion receipt and smoke evidence are reviewed"
+}

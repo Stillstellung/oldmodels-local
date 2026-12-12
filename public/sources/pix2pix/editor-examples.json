@@ -1,0 +1,53 @@
+{
+  "dataset_sha256": "2f6b361ffb980763db3a7462bbe271c3a0f2ce6d8643f8534024e56681cf2f2a",
+  "examples": [
+    {
+      "id": "pix2pix-facades-testb-1",
+      "label": "Columns",
+      "url": "/sources/pix2pix/pix2pix-facades-testb-1.png",
+      "sha256": "bb008b2e9d1a9a57e47be87512a693b100d6167c8d054dd6a64b31f1e999f55d",
+      "byte_size": 70229,
+      "width": 256,
+      "height": 256,
+      "archive_member": "facades/test/1.jpg",
+      "member_sha256": "f098b4a8d14db7df2a306513083786859ee6bcf29b2114f673fee59f3181d3ae",
+      "rgb_sha256": "dd0af660f832c390ec963e5e302295906b9add460bb716eeb2c743237c2226f6"
+    },
+    {
+      "id": "pix2pix-facades-testb-36",
+      "label": "Window grid",
+      "url": "/sources/pix2pix/pix2pix-facades-testb-36.png",
+      "sha256": "81bcde7166ec02ad2054de3d15535e6817002f0bdcbf61498fc56119081aad54",
+      "byte_size": 69444,
+      "width": 256,
+      "height": 256,
+      "archive_member": "facades/test/36.jpg",
+      "member_sha256": "2ec782693033b7b9badc91cd7f44716b71e351a094c62ce484a1e13958280f41",
+      "rgb_sha256": "3720eab73b08552a1ff347bd3da0254b7eea2fd4dbc3cb458289c3908c3a3ceb"
+    },
+    {
+      "id": "pix2pix-facades-testb-50",
+      "label": "Balconies",
+      "url": "/sources/pix2pix/pix2pix-facades-testb-50.png",
+      "sha256": "0bd11e2eaab4eeb63e9fbf77fbbc6d254d7414793304d1e0296b009123c6dee6",
+      "byte_size": 59337,
+      "width": 256,
+      "height": 256,
+      "archive_member": "facades/test/50.jpg",
+      "member_sha256": "8a2bab9a20fd26c4f8c0bcc0ee576bdc61526ede52d70c8b500a9f6c8dc18f2b",
+      "rgb_sha256": "e46507f6e0f0475d49b6789c7b0b484b08ec663c42301d654902ede53048ea42"
+    },
+    {
+      "id": "pix2pix-facades-testb-10",
+      "label": "Shopfront",
+      "url": "/sources/pix2pix/pix2pix-facades-testb-10.png",
+      "sha256": "249a2a3cf265543d4f56637b40ee861f621ccecbbd9a5602279c4dee3ef2cccc",
+      "byte_size": 82039,
+      "width": 256,
+      "height": 256,
+      "archive_member": "facades/test/10.jpg",
+      "member_sha256": "dac1145daacebe15e54c03401c673e65672852209320b8ecca21526e1224b1b2",
+      "rgb_sha256": "65d365b1105038a8af4c64c18bbc7727b8b4237e078ef4538be0ccd3fe241918"
+    }
+  ]
+}

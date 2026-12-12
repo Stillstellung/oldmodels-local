@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "default_parameters": {
+    "model_id": "deepdream",
+    "width": 512,
+    "height": 512,
+    "image_count": 1,
+    "network_id": "bvlc-googlenet",
+    "iterations_per_octave": 10,
+    "octaves": 4,
+    "octave_scale": 1.4,
+    "step_size": 1.5,
+    "jitter": 32,
+    "end_layer": "inception_4c/output"
+  },
+  "networks": [
+    {
+      "network_id": "bvlc-googlenet",
+      "label": "Original GoogLeNet (ImageNet)",
+      "year": 2015,
+      "layers": [
+        "inception_3b/output",
+        "inception_4c/output",
+        "inception_5a/output"
+      ],
+      "default_layer": "inception_4c/output",
+      "checkpoint_sha256": "6f7101e3a2183738a7125a0c5021ba82a1feb4228c5ca0924d991b6daf6f6fad",
+      "checkpoint_bytes": 53533754,
+      "prototxt_sha256": "fa36cd4112a3240a29600a5aa35333f31bec33daa1a6085b0af308a9f50f0c50",
+      "mean_bgr": [
+        104,
+        116,
+        122
+      ],
+      "source_url": "http://dl.caffe.berkeleyvision.org/bvlc_googlenet.caffemodel",
+      "checkpoint_sha1": "405fc5acd08a3bb12de8ee5e23a96bec22f08204",
+      "prototxt_git_blob": "50b54a9f3c17a38bb399b818e9b4acd3d95c19c6",
+      "credit": "BVLC GoogLeNet; Google DeepDream notebook",
+      "reference_url": "https://github.com/google/deepdream/tree/bbc2ddf9e7632cc3f4d3e70211e85ae7169f366f"
+    },
+    {
+      "network_id": "places365-googlenet",
+      "label": "Places365 GoogLeNet",
+      "year": 2016,
+      "layers": [
+        "inception_3b/output",
+        "inception_4c/output",
+        "inception_5a/output"
+      ],
+      "default_layer": "inception_4c/output",
+      "checkpoint_sha256": "be626c872e5e755d62049df0fff77a3b9709f839b75b1c6945cfc11d96df668e",
+      "checkpoint_bytes": 45725281,
+      "prototxt_sha256": "4d116282e2e8a6ef32e32a7453505c041d58c30368eaaff3663fab5d6e5e5b4e",
+      "mean_bgr": [
+        104.0510072177276,
+        112.51448910834733,
+        116.67603893449996
+      ],
+      "mean_sha256": "b14536a69d62eb63c11f175205060b1cbb601b64bc5c6730222554b2e28f6fd7",
+      "network_code_revision": "8a953ed56438726dc98bdef3796d042e7f1f171e",
+      "source_url": "http://places2.csail.mit.edu/models_places365/googlenet_places365.caffemodel",
+      "credit": "Bolei Zhou et al., MIT Places365; pretrained models CC BY",
+      "reference_url": "https://github.com/CSAILVision/places365/tree/8a953ed56438726dc98bdef3796d042e7f1f171e"
+    },
+    {
+      "network_id": "places365-alexnet",
+      "label": "Places365 AlexNet",
+      "year": 2016,
+      "layers": [
+        "conv3",
+        "conv4",
+        "conv5"
+      ],
+      "default_layer": "conv4",
+      "checkpoint_sha256": "e87ab1ecd28d9f5c4080b58cff04844fb5ecd755420cc473d82c4d8da6977612",
+      "checkpoint_bytes": 233456450,
+      "prototxt_sha256": "55e81deff3ec786e91e81e23001c18685ee919d392873670e501b484b88d0d04",
+      "mean_bgr": [
+        104.0510072177276,
+        112.51448910834733,
+        116.67603893449996
+      ],
+      "mean_sha256": "b14536a69d62eb63c11f175205060b1cbb601b64bc5c6730222554b2e28f6fd7",
+      "network_code_revision": "8a953ed56438726dc98bdef3796d042e7f1f171e",
+      "source_url": "http://places2.csail.mit.edu/models_places365/alexnet_places365.caffemodel",
+      "credit": "Bolei Zhou et al., MIT Places365; pretrained models CC BY",
+      "reference_url": "https://github.com/CSAILVision/places365/tree/8a953ed56438726dc98bdef3796d042e7f1f171e"
+    },
+    {
+      "network_id": "bvlc-alexnet",
+      "label": "AlexNet (ImageNet)",
+      "year": 2012,
+      "layers": [
+        "conv3",
+        "conv4",
+        "conv5"
+      ],
+      "default_layer": "conv5",
+      "checkpoint_sha256": "4bff209a9837298157915ef50a4831a59636a6ca1a6b8ebacd990c3a5f3053e0",
+      "checkpoint_bytes": 243862414,
+      "prototxt_sha256": "b564ba76416b4ac1e062c6621cbd80d9c19304ba152d9d791c75870f3182c4fa",
+      "mean_bgr": [
+        104.0069879317889,
+        116.66876761696767,
+        122.6789143406786
+      ],
+      "mean_sha256": "97eefba7e046ee097121ad18564329636d2f9c153b748c7313653cae8594a149",
+      "source_url": "http://dl.caffe.berkeleyvision.org/bvlc_alexnet.caffemodel",
+      "network_code_revision": "9b891540183ddc834a02b2bd81b31afae71b2153",
+      "credit": "BVLC AlexNet replication by Evan Shelhamer; unrestricted publisher release",
+      "reference_url": "https://github.com/BVLC/caffe/tree/9b891540183ddc834a02b2bd81b31afae71b2153/models/bvlc_alexnet"
+    },
+    {
+      "network_id": "places205-alexnet",
+      "label": "Places205 AlexNet",
+      "year": 2014,
+      "layers": [
+        "conv3",
+        "conv4",
+        "conv5"
+      ],
+      "default_layer": "conv5",
+      "checkpoint_sha256": "d68692063de250d6a4f07780656179e818d32f5ec42bc614b5e42a321de80070",
+      "checkpoint_bytes": 230833938,
+      "prototxt_sha256": "cd13486e5afab09ab2b421a201bee61595f01a983dccb06e5f13e3e6fd08cb68",
+      "mean_bgr": [
+        104.92972906422801,
+        113.25471068604384,
+        116.20969209889881
+      ],
+      "mean_sha256": "ea10f1467a760b2ed8a729c3273f2fe31923fb8c506e9c00f1503cc462046048",
+      "source_url": "http://places.csail.mit.edu/model/placesCNN_upgraded.tar.gz",
+      "network_code_revision": "author-published placesCNN_upgraded bundle; local SHA256 accession",
+      "credit": "Bolei Zhou et al., MIT Places205; publisher pretrained Caffe release",
+      "reference_url": "http://places.csail.mit.edu/downloadCNN.html"
+    },
+    {
+      "network_id": "imagenet-vgg16",
+      "label": "VGG16 (ImageNet)",
+      "year": 2014,
+      "layers": [
+        "conv3_3",
+        "conv4_3",
+        "conv5_3"
+      ],
+      "default_layer": "conv4_3",
+      "checkpoint_sha256": "a6196bc498e45ea4cb2637114ae8db9410cf1556fd60a55ae93272371beba197",
+      "checkpoint_bytes": 553432081,
+      "prototxt_sha256": "9fdb04e3f5b9224af473e82441b05b76368dfa6dc841e80655303823e9770962",
+      "mean_bgr": [
+        103.939,
+        116.779,
+        123.68
+      ],
+      "mean_sha256": "d3c8d096c60cd757a5e2da88c6efabca9aaa0b329124b6f13eb00762b3f79c01",
+      "source_url": "http://www.robots.ox.ac.uk/~vgg/software/very_deep/caffe/VGG_ILSVRC_16_layers.caffemodel",
+      "supported_sizes": [
+        512
+      ],
+      "network_code_revision": "0067c9b32f60362c74f4c445a080beed06b07eb3",
+      "credit": "Karen Simonyan and Andrew Zisserman / Oxford VGG; CC BY",
+      "reference_url": "https://gist.github.com/ksimonyan/211839e770f7b538e2d8",
+      "mean_source_url": "https://gist.githubusercontent.com/ksimonyan/211839e770f7b538e2d8/raw/48b3bf517bb5685d45e81a66f66cc48873bf5204/readme.md",
+      "mean_source_revision": "48b3bf517bb5685d45e81a66f66cc48873bf5204",
+      "max_iterations": 5,
+      "default_iterations": 5
+    },
+    {
+      "network_id": "imagenet-vgg19",
+      "label": "VGG19 (ImageNet)",
+      "year": 2014,
+      "layers": [
+        "conv3_4",
+        "conv4_4",
+        "conv5_4"
+      ],
+      "default_layer": "conv4_4",
+      "checkpoint_sha256": "31b4c627c40c6ee151325f079b7ac557fddbd1f79af932888796127a4f4f6954",
+      "checkpoint_bytes": 574671192,
+      "prototxt_sha256": "e7c9da46d837dd91049ddab46a57933a488e3d8a42162cdef51ab1edeff99725",
+      "mean_bgr": [
+        103.939,
+        116.779,
+        123.68
+      ],
+      "mean_sha256": "524dfc537f179aaaaaffb02802a23762e2ec9439f34dd7e9bf41edea606997db",
+      "source_url": "http://www.robots.ox.ac.uk/~vgg/software/very_deep/caffe/VGG_ILSVRC_19_layers.caffemodel",
+      "supported_sizes": [
+        512
+      ],
+      "network_code_revision": "f02f8769e64494bcd3d7e97d5d747ac275825721",
+      "credit": "Karen Simonyan and Andrew Zisserman / Oxford VGG; CC BY",
+      "reference_url": "https://gist.github.com/ksimonyan/3785162f95cd2d5fee77",
+      "mean_source_url": "https://gist.githubusercontent.com/ksimonyan/3785162f95cd2d5fee77/raw/c84fb636d35d5372870057a519e1d1e58e99e13e/readme.md",
+      "mean_source_revision": "c84fb636d35d5372870057a519e1d1e58e99e13e",
+      "max_iterations": 5,
+      "default_iterations": 5
+    }
+  ]
+}

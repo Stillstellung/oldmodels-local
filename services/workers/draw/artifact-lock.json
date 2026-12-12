@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "model_id": "draw",
+  "architecture_date": "2015-02-16",
+  "artifact_date": "2016-02-22",
+  "implementation": "Eric Jang DRAW (2016 reconstruction)",
+  "license": "Apache-2.0",
+  "upstream_repository": "https://github.com/ericjang/draw",
+  "source_commit": "d5f8200c82b51c86deb0d1ee54578918be45e812",
+  "retrieval_commit": "56bb9404bc3d01da1e1ed2930660221f8c39f7b0",
+  "source_checkpoint": {
+    "url": "https://media.githubusercontent.com/media/ericjang/draw/56bb9404bc3d01da1e1ed2930660221f8c39f7b0/data/drawmodel_attn.ckpt",
+    "sha256": "c8df272e79817c0308a6cd615bb205aa16c1c32f2cd93c8247f1f3ceedbd0f07",
+    "bytes": 10372718
+  },
+  "decoder": {
+    "filename": "decoder.npz",
+    "sha256": "b49720f8efe94c6b8b5fe03feeae777760ac7756621dc83ea73c8c940fabba82",
+    "bytes": 1125982
+  },
+  "runtime": {
+    "python": "3.11",
+    "numpy": "2.0.2",
+    "pillow": "11.3.0"
+  },
+  "extraction": {
+    "tensorflow": "2.16.2"
+  },
+  "sampling": {
+    "steps": 10,
+    "latent_dimensions": 10,
+    "shared_noise_across_steps": true,
+    "attention_arithmetic": "Python 2 integer division, checkpoint-era code"
+  },
+  "limitations": [
+    "Not original DeepMind weights",
+    "Prior samples tend to similar loop-like digits",
+    "Exact historical training Python version not recorded by upstream; Python 2 semantics retained from checkpoint-era environment"
+  ],
+  "training_performed": false,
+  "runtime_source_sha256": "da6eccb5e066ba86540865637b3bdab57cd172e3a72faaf63f3b838f364e8913",
+  "checkpoint_era_source_sha256": "a4cfc67b17dc703506563687d08b918a8d9ddb75255588ef20c29699d4413032"
+}

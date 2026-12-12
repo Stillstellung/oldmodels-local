@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/model.schema.json",
+  "title": "Model",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "model_id": {
+      "$ref": "common.schema.json#/$defs/ModelId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_year": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "checkpoint_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "runnable",
+        "offline",
+        "documentation-only"
+      ]
+    },
+    "availability_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 300
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "accession_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "runtime_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fidelity": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Fidelity"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/HttpsUrl"
+      },
+      "minItems": 1
+    },
+    "prompt_limits": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_characters": {
+              "type": "integer",
+              "enum": [
+                300,
+                500
+              ]
+            },
+            "max_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tokenizer_id": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "truncation": {
+              "const": "reject",
+              "type": "string"
+            }
+          },
+          "required": [
+            "max_characters",
+            "max_tokens",
+            "tokenizer_id",
+            "truncation"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "wait_estimate_seconds": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "preset_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "label": {
+            "type": "string"
+          },
+          "parameters": {
+            "$ref": "common.schema.json#/$defs/Parameters"
+          },
+          "credit_cost": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "input_kind": {
+            "type": "string",
+            "const": "image_text"
+          }
+        },
+        "required": [
+          "preset_id",
+          "label",
+          "parameters",
+          "credit_cost"
+        ]
+      }
+    },
+    "input_kind": {
+      "type": "string",
+      "enum": [
+        "text",
+        "image",
+        "latent",
+        "image_text"
+      ]
+    },
+    "source_images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_image_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "label": {
+            "type": "string"
+          },
+          "thumbnail_url": {
+            "$ref": "common.schema.json#/$defs/HttpsUrl"
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/Sha256"
+          },
+          "rights_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_image_id",
+          "label",
+          "thumbnail_url",
+          "sha256",
+          "rights_note"
+        ]
+      }
+    }
+  },
+  "required": [
+    "contract_version",
+    "model_id",
+    "name",
+    "project_year",
+    "checkpoint_date",
+    "summary",
+    "availability",
+    "availability_reason",
+    "accession_id",
+    "runtime_id",
+    "fidelity",
+    "sources",
+    "prompt_limits",
+    "wait_estimate_seconds",
+    "presets",
+    "input_kind",
+    "source_images"
+  ]
+}

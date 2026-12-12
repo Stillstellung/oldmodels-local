@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/run.schema.json",
+  "title": "Run",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "principal_kind": {
+      "type": "string",
+      "enum": [
+        "anonymous",
+        "verified"
+      ]
+    },
+    "model_id": {
+      "$ref": "common.schema.json#/$defs/ModelId"
+    },
+    "accession_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "runtime_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "preset_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "validating",
+        "queued",
+        "starting",
+        "running",
+        "reviewing",
+        "succeeded",
+        "rejected",
+        "failed",
+        "cancelled",
+        "expired"
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "progress": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Progress"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "wait_estimate_seconds": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Artifact"
+      },
+      "maxItems": 4
+    },
+    "preview": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recipe": {
+      "anyOf": [
+        {
+          "$ref": "recipe.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "contract_version",
+    "run_id",
+    "principal_kind",
+    "model_id",
+    "accession_id",
+    "runtime_id",
+    "preset_id",
+    "status",
+    "created_at",
+    "updated_at",
+    "expires_at",
+    "cancel_requested",
+    "progress",
+    "wait_estimate_seconds",
+    "artifacts",
+    "preview",
+    "recipe",
+    "error"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "succeeded"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "recipe": {
+            "$ref": "recipe.schema.json"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "type": "object"
+      },
+      "else": {
+        "properties": {
+          "artifacts": {
+            "maxItems": 0,
+            "type": "array"
+          },
+          "recipe": {
+            "type": "null"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "rejected",
+              "failed",
+              "cancelled",
+              "expired"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "$ref": "common.schema.json#/$defs/Error"
+          },
+          "preview": {
+            "type": "null"
+          }
+        },
+        "type": "object"
+      },
+      "else": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "validating",
+              "queued",
+              "starting"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "preview": {
+            "type": "null"
+          },
+          "progress": {
+            "type": "null"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

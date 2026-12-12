@@ -1,0 +1,393 @@
+[
+  {
+    "contract_version": "0.1.0",
+    "model_id": "efros-leung",
+    "name": "Efros–Leung texture synthesis",
+    "project_year": 1999,
+    "checkpoint_date": null,
+    "summary": "Grows a texture from a sample image by matching pixel neighborhoods. Published in September 1999. This is a non-neural synthesis algorithm.",
+    "availability": "documentation-only",
+    "availability_reason": "Planned. Runtime recovery and verification are pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://graphics.cs.cmu.edu/people/efros/research/EfrosLeung.html"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "image",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "image-quilting",
+    "name": "Image quilting",
+    "project_year": 2001,
+    "checkpoint_date": null,
+    "summary": "Synthesizes textures by joining overlapping patches from a source image. The 2001 method also supports texture transfer. It does not use pretrained neural weights.",
+    "availability": "documentation-only",
+    "availability_reason": "Planned. Runtime recovery and verification are pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://graphics.cs.cmu.edu/people/efros/research/quilting.html"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "image",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "deep-belief-net",
+    "name": "Deep Belief Network",
+    "project_year": 2006,
+    "checkpoint_date": null,
+    "summary": "The 2006 deep belief network models handwritten digits using layers of stochastic units. A recovered or explicitly retrained digit model is planned.",
+    "availability": "documentation-only",
+    "availability_reason": "Planned. Runtime recovery and verification are pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://www.cs.toronto.edu/~hinton/absps/fastnc.pdf"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "original-vae",
+    "name": "Variational Autoencoder",
+    "project_year": 2013,
+    "checkpoint_date": null,
+    "summary": "Variational autoencoders were introduced in December 2013. This sandbox uses Kingma’s author-published 2014 MNIST weights in a NumPy reconstruction, producing 28 × 28 handwritten digits without retraining.",
+    "availability": "documentation-only",
+    "availability_reason": "Planned. Runtime recovery and verification are pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://arxiv.org/abs/1312.6114",
+      "https://github.com/dpkingma/nips14-ssl"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "original-gan",
+    "name": "Original GAN",
+    "project_year": 2014,
+    "checkpoint_date": null,
+    "summary": "The June 2014 generative adversarial network trains a generator against a discriminator. The original experiments included digits, faces and small color images.",
+    "availability": "documentation-only",
+    "availability_reason": "Planned. Runtime recovery and verification are pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://github.com/goodfeli/adversarial"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "draw",
+    "name": "DRAW",
+    "project_year": 2015,
+    "checkpoint_date": null,
+    "summary": "Introduced in February 2015, DRAW generates images through successive canvas updates. This sandbox uses Eric Jang’s pretrained 2016 MNIST implementation in a NumPy reconstruction, distinct from the original DeepMind weights. This checkpoint produces mostly loop-shaped digits.",
+    "availability": "documentation-only",
+    "availability_reason": "Planned. Runtime recovery and verification are pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://arxiv.org/abs/1502.04623",
+      "https://github.com/ericjang/draw"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "deepdream",
+    "name": "DeepDream",
+    "project_year": 2015,
+    "checkpoint_date": null,
+    "summary": "Image transformation through amplified neural-network activations.",
+    "availability": "documentation-only",
+    "availability_reason": "Artifact and runtime verification pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://github.com/google/deepdream"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "image",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "vqgan-clip",
+    "name": "VQGAN+CLIP",
+    "project_year": 2021,
+    "checkpoint_date": null,
+    "summary": "Iterative image optimization guided by a text-image encoder.",
+    "availability": "documentation-only",
+    "availability_reason": "Artifact and runtime verification pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://github.com/nerdyrodent/VQGAN-CLIP"
+    ],
+    "prompt_limits": {
+      "max_characters": 500,
+      "max_tokens": null,
+      "tokenizer_id": null,
+      "truncation": "reject"
+    },
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "text",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "dalle-mini",
+    "name": "DALL·E Mini",
+    "project_year": 2021,
+    "checkpoint_date": null,
+    "summary": "Early open autoregressive text-to-image generation.",
+    "availability": "documentation-only",
+    "availability_reason": "Artifact and runtime verification pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://huggingface.co/dalle-mini/dalle-mini"
+    ],
+    "prompt_limits": {
+      "max_characters": 500,
+      "max_tokens": null,
+      "tokenizer_id": null,
+      "truncation": "reject"
+    },
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "text",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "sd-1-4",
+    "name": "Stable Diffusion 1.4",
+    "project_year": 2022,
+    "checkpoint_date": null,
+    "summary": "An early open latent-diffusion text-to-image model.",
+    "availability": "documentation-only",
+    "availability_reason": "Artifact and runtime verification pending.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://huggingface.co/CompVis/stable-diffusion-v-1-4-original"
+    ],
+    "prompt_limits": {
+      "max_characters": 500,
+      "max_tokens": null,
+      "tokenizer_id": null,
+      "truncation": "reject"
+    },
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "text",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "controlnet",
+    "name": "ControlNet v1 · Canny",
+    "project_year": 2023,
+    "checkpoint_date": "2023-02-10",
+    "summary": "Original ControlNet v1 Canny conditioning with a fixed 512px DDIM profile and a text prompt.",
+    "availability": "documentation-only",
+    "availability_reason": "Generation is disabled until the pinned worker and review receipt are enabled.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://github.com/lllyasviel/ControlNet",
+      "https://huggingface.co/lllyasviel/sd-controlnet-canny"
+    ],
+    "prompt_limits": {
+      "max_characters": 500,
+      "max_tokens": 77,
+      "tokenizer_id": "clip-vit-large-patch14-32bd6428",
+      "truncation": "reject"
+    },
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "image_text",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "dcgan",
+    "name": "DCGAN · LSUN bedrooms",
+    "project_year": 2015,
+    "checkpoint_date": null,
+    "summary": "Historical DCGAN LSUN bedroom generator, served as one bounded 64px CPU sample.",
+    "availability": "documentation-only",
+    "availability_reason": "Generation is disabled until the recovered checkpoint and CPU receipt are verified.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://arxiv.org/abs/1511.06434",
+      "https://github.com/Newmu/dcgan_code",
+      "https://github.com/soumith/dcgan.torch"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "biggan",
+    "name": "BigGAN-deep · ImageNet",
+    "project_year": 2018,
+    "checkpoint_date": null,
+    "summary": "Class-conditioned BigGAN-deep generator with seed and truncation controls, using pretrained 512px ImageNet weights.",
+    "availability": "documentation-only",
+    "availability_reason": "Generation is disabled until the BigGAN worker is verified.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://arxiv.org/abs/1809.11096",
+      "https://github.com/huggingface/pytorch-pretrained-BigGAN"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "ganbreeder",
+    "name": "Ganbreeder",
+    "project_year": 2018,
+    "checkpoint_date": null,
+    "summary": "Breed and mix images with the original BigGAN-256 generator.",
+    "availability": "documentation-only",
+    "availability_reason": "The Ganbreeder worker is being verified.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://www.joelsimon.net/ganbreeder",
+      "https://github.com/joel-simon/ganbreeder"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "latent",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "sdxl",
+    "name": "Stable Diffusion XL 1.0",
+    "project_year": 2023,
+    "checkpoint_date": "2023-07-26",
+    "summary": "Original SDXL 1.0 base weights, independently preserved and reconstructed in a 1024px Diffusers runtime.",
+    "availability": "documentation-only",
+    "availability_reason": "Generation is disabled until the archived SDXL worker is enabled.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+    ],
+    "prompt_limits": {
+      "max_characters": 500,
+      "max_tokens": 77,
+      "tokenizer_id": "sdxl-dual-clip-46216598",
+      "truncation": "reject"
+    },
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "text",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "aligndraw",
+    "name": "AlignDRAW",
+    "project_year": 2015,
+    "checkpoint_date": null,
+    "summary": "Caption-conditioned image generation using Media Synthesis Museum’s newly trained AlignDRAW reconstruction. These are not the original 2015 weights.",
+    "availability": "documentation-only",
+    "availability_reason": "Worker is being connected.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://arxiv.org/abs/1511.02793",
+      "https://huggingface.co/mediasynthesismuseum/aligndraw"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "text",
+    "source_images": []
+  },
+  {
+    "contract_version": "0.1.0",
+    "model_id": "attngan-coco",
+    "name": "AttnGAN",
+    "project_year": 2017,
+    "checkpoint_date": null,
+    "summary": "A three-stage caption-conditioned generator using the pretrained COCO generator and text encoder.",
+    "availability": "documentation-only",
+    "availability_reason": "Worker is being connected.",
+    "accession_id": null,
+    "runtime_id": null,
+    "fidelity": null,
+    "sources": [
+      "https://arxiv.org/abs/1711.10485",
+      "https://github.com/taoxugit/AttnGAN"
+    ],
+    "prompt_limits": null,
+    "wait_estimate_seconds": null,
+    "presets": [],
+    "input_kind": "text",
+    "source_images": []
+  }
+]

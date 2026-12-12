@@ -1,0 +1,8 @@
+{
+  "model_id": "dalle-mega",
+  "repo_id": "dalle-mini/dalle-mega",
+  "revision": "be8f4b3c6fd45793a2d6a61caa85b5cc051f1c07",
+  "weight_sha256": "35a6c84b02cff45f7257283dbc7f2e4c403950ef146d9f0c9f5e6b9848b9602c",
+  "weight_bytes": 10350086035,
+  "preset_id": "mega-256-cfg10-v1"
+}

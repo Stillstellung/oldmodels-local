@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "model": "cogvideo",
+  "historical_release": "2022",
+  "status": "checkpoint bytes verified; serving status is recorded in docs/video/cogvideo.md",
+  "source": {
+    "repo": "zai-org/CogVideo",
+    "branch": "CogVideo",
+    "revision": "5f914b772b7e220ee6ae84deb562fb9a1f54c5f8",
+    "files": [
+      {
+        "path": ".gitignore",
+        "size": 83,
+        "sha256": "adabcb0e276d37c4bd3d79f11d6b763923e925b8444511547f552cbad1131a17"
+      },
+      {
+        "path": "Dockerfile",
+        "size": 637,
+        "sha256": "4b1e2f668505d23b7ddc613605276b89bee4b742151f4ca8f292f358b87c6632"
+      },
+      {
+        "path": "LICENSE",
+        "size": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "Model_License",
+        "size": 14292,
+        "sha256": "fc1e7ea43fb430374758ef15bcdab737776c30143e306a0bab388a767eba1633"
+      },
+      {
+        "path": "README.md",
+        "size": 4381,
+        "sha256": "74be44c9929ba6a091944b7405a30b12bd526e63c2642b92516e6a0ae0c352fb"
+      },
+      {
+        "path": "build_image.sh",
+        "size": 31,
+        "sha256": "1ea41c0dc7d2066f5e767a737927db6f6412d24250b2faaba5830fde59a7e224"
+      },
+      {
+        "path": "cluster_label2.npy",
+        "size": 160128,
+        "sha256": "b87880fdbe89670f12844377b9cf97a9733b1f54e3a9b73cbb9835084c4e02ec"
+      },
+      {
+        "path": "coglm_strategy.py",
+        "size": 4060,
+        "sha256": "b5fd50627bed21939cb1046daad5d31115cead8eb7001211def37c8e54826197"
+      },
+      {
+        "path": "cogvideo_pipeline.py",
+        "size": 43371,
+        "sha256": "b71dc018815d58b08680182b44b24952c4632a14a6ff77476a631f43f93ddf19"
+      },
+      {
+        "path": "install_image_local_attention.sh",
+        "size": 81,
+        "sha256": "4b252891cbb372663c651437545a0ddcd74383b0ef22a46e2f04fc233b1d8ed2"
+      },
+      {
+        "path": "models/cogvideo_cache_model.py",
+        "size": 37010,
+        "sha256": "ef51f69d8eefd76e39deae78f150252ad98d786d5cd97d2404e9274e3b6e31d8"
+      },
+      {
+        "path": "models/cogvideo_model.py",
+        "size": 27872,
+        "sha256": "0ced0250bf67ea3bd0b4326a0679a0c4361ad651c6fe6d28b09530bfc77bd68c"
+      },
+      {
+        "path": "pretrain_cogvideo.py",
+        "size": 7103,
+        "sha256": "93545ec52946c8cc23fd2a4f5548f421400926bab2893fe7cc108d2111d4389a"
+      },
+      {
+        "path": "requirements.txt",
+        "size": 55,
+        "sha256": "ed1926a08fed609a93ee6a2db23e0deef840ef6f5330a2f2d702b8728a183850"
+      },
+      {
+        "path": "run_image.sh",
+        "size": 79,
+        "sha256": "55676315dfbbe633efe45636b0a329b84212861dd425ffb2cf02f95d5c27b02c"
+      },
+      {
+        "path": "scripts/ds_brain_pretrain_cogvideo_stage1.sh",
+        "size": 2936,
+        "sha256": "8982db9f2582ba6674c82590fb84ea565fd606656c223c4e8dba679cf92a14dd"
+      },
+      {
+        "path": "scripts/ds_brain_pretrain_cogvideo_stage2.sh",
+        "size": 2936,
+        "sha256": "7cff2a618da41a8ae358c7246fa699631b10c0f2c015236a91c0d0068eb8fe7b"
+      },
+      {
+        "path": "scripts/ds_config_zero.json",
+        "size": 994,
+        "sha256": "d84c50e0a72430df7938ff1f0e131f250f047fca3b950186a2bbee27add620e1"
+      },
+      {
+        "path": "scripts/inference_cogvideo_pipeline.sh",
+        "size": 902,
+        "sha256": "db8dc49ffe093ab588507b24b334b092aa307caa2703f6b8b6891e5142261e55"
+      },
+      {
+        "path": "sr_pipeline/__init__.py",
+        "size": 356,
+        "sha256": "2bc0eaf0f151eaee168f4326a1b65e1343aa21ab2f3aab54f35e363d6219bf6b"
+      },
+      {
+        "path": "sr_pipeline/direct_sr.py",
+        "size": 4413,
+        "sha256": "200d3e2a6a0151e33bd8ac8c1dbc293e5e8b187c64f69fbd8d1542f607cf4225"
+      },
+      {
+        "path": "sr_pipeline/dsr_model.py",
+        "size": 10810,
+        "sha256": "7957da7f6ed93838002ec628f8c8a60489ab4aa1b1fd55d668fad7c02fd3b80f"
+      },
+      {
+        "path": "sr_pipeline/dsr_sampling.py",
+        "size": 6613,
+        "sha256": "d9f461cfae032188721cb4b9cfb6fbb02f651c509614bfd24598a334aa31e587"
+      },
+      {
+        "path": "sr_pipeline/iterative_sr.py",
+        "size": 4456,
+        "sha256": "c6c58ccf7b858e2d36f431f5bad408c4f49bd14663e52c4fe04ed3f583c96f4d"
+      },
+      {
+        "path": "sr_pipeline/itersr_model.py",
+        "size": 10456,
+        "sha256": "4611549d168c87056c08e7755b8bc54df38d8a610b581d1f346bb6b18ddd428a"
+      },
+      {
+        "path": "sr_pipeline/itersr_sampling.py",
+        "size": 7170,
+        "sha256": "3598ca8253683c9a8b091ac17f77671fbc9a4ff33700af3e08d9de807a46b219"
+      },
+      {
+        "path": "sr_pipeline/sr_group.py",
+        "size": 1891,
+        "sha256": "1b7b6e7652888a2b5c4f7d1c3910ef0214f6d25fe3d837242c8ce73373a68fdc"
+      }
+    ]
+  },
+  "archives": [
+    {
+      "name": "cogvideo-stage1",
+      "url": "https://lfs.aminer.cn/misc/cogvideo/cogvideo-stage1.zip",
+      "size": 14225059486,
+      "expanded_size": 15442619408,
+      "files": [
+        {
+          "path": "cogvideo-stage1/",
+          "size": 0,
+          "compressed_size": 0,
+          "zip_crc32": "00000000"
+        },
+        {
+          "path": "cogvideo-stage1/latest",
+          "size": 5,
+          "compressed_size": 5,
+          "zip_crc32": "adcb3f2c",
+          "sha256": "5891fb0bb73b5855d98a8982f0be62cb0337c9ec41bfd377eeaa9235af26d476"
+        },
+        {
+          "path": "cogvideo-stage1/model_config.json",
+          "size": 302,
+          "compressed_size": 196,
+          "zip_crc32": "cbe82094",
+          "sha256": "288d957ee203ae0280cb5768585de3e8d581ea36a90616d74efe79d78cee8293"
+        },
+        {
+          "path": "cogvideo-stage1/27000/",
+          "size": 0,
+          "compressed_size": 0,
+          "zip_crc32": "00000000"
+        },
+        {
+          "path": "cogvideo-stage1/27000/mp_rank_00_model_states.pt",
+          "size": 15442619101,
+          "compressed_size": 14225058225,
+          "zip_crc32": "3aee946c",
+          "sha256": "94ac24d58d4362db72094f6b9fdb3eaf390e6f4794af75363108f6f2bf7a0170"
+        }
+      ],
+      "sha256": "ee8e7620e75c3140a7bbdfc98cfc07b9a9cf2d5749a8efc8c092b8a6fe6ed0be"
+    },
+    {
+      "name": "cogvideo-stage2",
+      "url": "https://lfs.aminer.cn/misc/cogvideo/cogvideo-stage2.zip",
+      "size": 14224847525,
+      "expanded_size": 15442619152,
+      "files": [
+        {
+          "path": "cogvideo-stage2/",
+          "size": 0,
+          "compressed_size": 0,
+          "zip_crc32": "00000000"
+        },
+        {
+          "path": "cogvideo-stage2/38000/",
+          "size": 0,
+          "compressed_size": 0,
+          "zip_crc32": "00000000"
+        },
+        {
+          "path": "cogvideo-stage2/38000/mp_rank_00_model_states.pt",
+          "size": 15442618845,
+          "compressed_size": 14224846240,
+          "zip_crc32": "d5898120",
+          "sha256": "6849bb07919bf62dde9428b76625192d72430029ee6e0bb9d411a24a6794e60d"
+        },
+        {
+          "path": "cogvideo-stage2/latest",
+          "size": 5,
+          "compressed_size": 5,
+          "zip_crc32": "c8c806ca",
+          "sha256": "be86c032eae5e966e4250324b088c21a3ca234d121093ffb0e41bdda75d80342"
+        },
+        {
+          "path": "cogvideo-stage2/model_config.json",
+          "size": 302,
+          "compressed_size": 196,
+          "zip_crc32": "cbe82094",
+          "sha256": "288d957ee203ae0280cb5768585de3e8d581ea36a90616d74efe79d78cee8293"
+        }
+      ],
+      "sha256": "68de58fc452d7daf4b65325ca86e764a5431a7eb714109b7ad64e1bf0a094da4"
+    },
+    {
+      "name": "cogview2-dsr",
+      "url": "https://lfs.aminer.cn/misc/cogview/cogview2/cogview2-dsr.zip",
+      "size": 14233727665,
+      "expanded_size": 15452150916,
+      "files": [
+        {
+          "path": "cogview2-dsr/",
+          "size": 0,
+          "compressed_size": 0,
+          "zip_crc32": "00000000"
+        },
+        {
+          "path": "cogview2-dsr/20000/",
+          "size": 0,
+          "compressed_size": 0,
+          "zip_crc32": "00000000"
+        },
+        {
+          "path": "cogview2-dsr/20000/mp_rank_00_model_states.pt",
+          "size": 15452150567,
+          "compressed_size": 14233726413,
+          "zip_crc32": "2c7c11e4",
+          "sha256": "bbc0cff392b3f790b7142dca854fe2a5a5151f4aa1aa5785b2dc2b5e4645f2b3"
+        },
+        {
+          "path": "cogview2-dsr/model_config.json",
+          "size": 344,
+          "compressed_size": 193,
+          "zip_crc32": "13951b75",
+          "sha256": "cd3c9e99570ecc85c0ca599802ddbc52251d1e30a2e856001cad306671a2331e"
+        },
+        {
+          "path": "cogview2-dsr/latest",
+          "size": 5,
+          "compressed_size": 5,
+          "zip_crc32": "301c0795",
+          "sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43"
+        }
+      ],
+      "sha256": "6cb863ddd5a30fc794de416525204b835e96818bdadf078d9377c852df6914da"
+    }
+  ],
+  "tokenizer": [
+    {
+      "name": "ice_text.model",
+      "url": "https://cloud.tsinghua.edu.cn/f/2c73ea6d3e7f4aed82ec/?dl=1",
+      "size": 2699926,
+      "sha256": "99871e0c85db81ad7af1028854fd091cd5778c8414ae9d94bbbc10d02c831c21"
+    },
+    {
+      "name": "ice_image.pt",
+      "url": "https://cloud.tsinghua.edu.cn/f/ae2cd37af814429d875d/?dl=1",
+      "size": 410446379,
+      "sha256": "b0a00494c33d75a789de67a3d4f475e45581434a63f13f0c12b3020e169262af"
+    }
+  ],
+  "dependencies": {
+    "source_packages": [
+      {
+        "name": "SwissArmyTransformer",
+        "version": "0.2.9",
+        "url": "https://files.pythonhosted.org/packages/b4/dd/bc8b236025ab9c14965c01eee8898100906dff490628300ca4630cb16c88/SwissArmyTransformer-0.2.9.tar.gz",
+        "size": 2301697,
+        "sha256": "a10165b5de6a8478830665d48ef7935232a07432cdcd8dddd5f767a2ea5e409f"
+      },
+      {
+        "name": "icetk",
+        "version": "0.0.4",
+        "url": "https://files.pythonhosted.org/packages/b9/e5/ceb995ab49653e22d67bb63eebfb1f06345cbf7435b92c1465c6de999e40/icetk-0.0.4.tar.gz",
+        "size": 14727,
+        "sha256": "29d1911753577bc84c8c1a186230ad37d110b92f38ab7e83c476f0e23f7a2996"
+      }
+    ],
+    "local_attention": {
+      "repo": "Sleepychord/Image-Local-Attention",
+      "revision": "43fee310cb1c6f64fb0ed77404ba3b01fa586026",
+      "url": "https://codeload.github.com/Sleepychord/Image-Local-Attention/tar.gz/43fee310cb1c6f64fb0ed77404ba3b01fa586026",
+      "size": 9997,
+      "sha256": "e6a81d963d3a698a7c50d63745594349dc44ef7258b73f16f6682a54ebdd0a6f"
+    }
+  },
+  "profile": {
+    "prompt_language": "Simplified Chinese",
+    "batch_size": 1,
+    "frames": 33,
+    "fps": 8,
+    "width": 480,
+    "height": 480,
+    "stages": [
+      "cogvideo-stage1",
+      "cogvideo-stage2",
+      "cogview2-dsr",
+      "icetk image decoder"
+    ],
+    "stage1_max_inference_batch_size": 1,
+    "stage2_max_inference_batch_size": 8,
+    "dsr_batch_size": 4
+  },
+  "license": {
+    "code": "Apache-2.0",
+    "model": "Original branch Model_License; preserve and review independently of CogVideoX terms"
+  },
+  "fidelity": "Original 2022 CogVideo checkpoint chain and sampler, including learned temporal interpolation and CogView2 direct SR. Reconstructed CUDA11.7 / PyTorch1.13.1 runtime; PNG masters and H.264 browser derivative. Not CogVideoX.",
+  "preserved_files": [
+    {
+      "path": "cogvideo-stage1/latest",
+      "size": 5,
+      "sha256": "5891fb0bb73b5855d98a8982f0be62cb0337c9ec41bfd377eeaa9235af26d476"
+    },
+    {
+      "path": "cogvideo-stage1/model_config.json",
+      "size": 302,
+      "sha256": "288d957ee203ae0280cb5768585de3e8d581ea36a90616d74efe79d78cee8293"
+    },
+    {
+      "path": "cogvideo-stage1/27000/mp_rank_00_model_states.pt",
+      "size": 15442619101,
+      "sha256": "94ac24d58d4362db72094f6b9fdb3eaf390e6f4794af75363108f6f2bf7a0170"
+    },
+    {
+      "path": "cogvideo-stage2/38000/mp_rank_00_model_states.pt",
+      "size": 15442618845,
+      "sha256": "6849bb07919bf62dde9428b76625192d72430029ee6e0bb9d411a24a6794e60d"
+    },
+    {
+      "path": "cogvideo-stage2/latest",
+      "size": 5,
+      "sha256": "be86c032eae5e966e4250324b088c21a3ca234d121093ffb0e41bdda75d80342"
+    },
+    {
+      "path": "cogvideo-stage2/model_config.json",
+      "size": 302,
+      "sha256": "288d957ee203ae0280cb5768585de3e8d581ea36a90616d74efe79d78cee8293"
+    },
+    {
+      "path": "cogview2-dsr/20000/mp_rank_00_model_states.pt",
+      "size": 15452150567,
+      "sha256": "bbc0cff392b3f790b7142dca854fe2a5a5151f4aa1aa5785b2dc2b5e4645f2b3"
+    },
+    {
+      "path": "cogview2-dsr/model_config.json",
+      "size": 344,
+      "sha256": "cd3c9e99570ecc85c0ca599802ddbc52251d1e30a2e856001cad306671a2331e"
+    },
+    {
+      "path": "cogview2-dsr/latest",
+      "size": 5,
+      "sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43"
+    },
+    {
+      "path": "icetk/ice_text.model",
+      "size": 2699926,
+      "sha256": "99871e0c85db81ad7af1028854fd091cd5778c8414ae9d94bbbc10d02c831c21"
+    },
+    {
+      "path": "icetk/ice_image.pt",
+      "size": 410446379,
+      "sha256": "b0a00494c33d75a789de67a3d4f475e45581434a63f13f0c12b3020e169262af"
+    }
+  ],
+  "accession_sha256": "2122fa2ef99e1442f526bda7a2858a8dd7e0ef53fa25b392f9b12c2cd6a9245b",
+  "accessioned_at_utc": "2026-09-12T01:41:02Z"
+}

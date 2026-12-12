@@ -1,0 +1,39 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "vqgan-clip",
+  "name": "VQGAN+CLIP",
+  "project_year": 2021,
+  "checkpoint_date": null,
+  "summary": "Development fixture for the selected historical model; not evidence of a runnable accession.",
+  "availability": "runnable",
+  "availability_reason": null,
+  "accession_id": "fixture-vqgan-clip-accession",
+  "runtime_id": "fixture-vqgan-clip-runtime",
+  "fidelity": "reconstruction",
+  "sources": [
+    "https://github.com/nerdyrodent/VQGAN-CLIP"
+  ],
+  "prompt_limits": {
+    "max_characters": 500,
+    "max_tokens": null,
+    "tokenizer_id": null,
+    "truncation": "reject"
+  },
+  "wait_estimate_seconds": null,
+  "presets": [
+    {
+      "preset_id": "fixture-vqgan-clip-default",
+      "label": "Development fixture",
+      "parameters": {
+        "model_id": "vqgan-clip",
+        "width": 256,
+        "height": 256,
+        "image_count": 1,
+        "iterations": 200
+      },
+      "credit_cost": null
+    }
+  ],
+  "input_kind": "text",
+  "source_images": []
+}

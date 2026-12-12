@@ -1,0 +1,30 @@
+{
+  "source_repository": "https://github.com/joel-simon/ganbreeder",
+  "source_commit": "3c53c52cce0e66dfd92e11d4103635d657d9414f",
+  "source_url": "https://www.kaggle.com/api/v1/models/deepmind/biggan/tensorFlow1/256/2/download",
+  "source_sha256": "a03c599cb4432b723cec332501e48818f8c5cdb2d185c634cf9571254a2ddf19",
+  "source_bytes": 613888650,
+  "original_model_url": "https://tfhub.dev/deepmind/biggan-256/2",
+  "architecture": "biggan-256",
+  "latent_size": 140,
+  "files": {
+    "saved_model.pb": {
+      "sha256": "9429eee951a8b9d8805f356ec7983fa78685c41ec7af448943d6ebcd2d8bd68b",
+      "bytes": 7318522
+    },
+    "tfhub_module.pb": {
+      "sha256": "2d88972e9536ba54deed37db380728b3c58eab9bca1d173ae523098b0774cdf5",
+      "bytes": 2
+    },
+    "variables/variables.data-00000-of-00001": {
+      "sha256": "e8ffac8813eef26e40419054a9548771139ca0bd8d8f592f4f23b7ff6173df6f",
+      "bytes": 657501116
+    },
+    "variables/variables.index": {
+      "sha256": "88468273317e1163aafb0a0607893e122a4a3ce0deb39ecb0eeac159553c25fb",
+      "bytes": 5908
+    }
+  },
+  "artifact_lock_sha256": "fec56da167b0ad904b55ee71b8b644f299fc35bebce38fe962cf3a792d6d8884",
+  "runtime_sha256": "04fb10d633d0670e46bcf5e38ee3e29a2a134c344e8b129ad633c491f8e6d30d"
+}

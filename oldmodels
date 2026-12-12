@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Old Models Local. Launch from a clean checkout with ./oldmodels doctor."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import os
+
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'tools/local'))
+from assets import IMAGES,MEDIA,prepare
+from native import binary,native,stop_native
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('action',choices=['doctor','download','install','start','verify','stop'])
+    p.add_argument('models',nargs='*',help='Explicit worker IDs, separated by spaces')
+    p.add_argument('--all',action='store_true',help='All models for this platform (seven media models on native Mac, entire catalog on Docker)')
+    p.add_argument('--home',type=Path,default=Path.home()/'.local/share/oldmodels')
+    engine=p.add_mutually_exclusive_group()
+    engine.add_argument('--native',dest='native',action='store_true')
+    engine.add_argument('--docker',dest='native',action='store_false')
+    p.set_defaults(native=sys.platform=='darwin')
+    source=p.add_mutually_exclusive_group()
+    source.add_argument('--from',dest='source',type=Path)
+    source.add_argument('--mirror',help='Authorized HTTPS mirror rooted at the archive layout')
+    p.add_argument('--plan',action='store_true',help='Show size and manual files without fetching')
+    p.add_argument('--experimental-gpu',default='',help='Comma-separated local GPU ports to opt into at install and start')
+    p.add_argument('--port',type=int,default=4338)
+    p.add_argument('--db-port',type=int,default=55438)
+    p.add_argument('--python',type=Path,help='Override the selected native worker interpreter')
+    p.add_argument('--device',choices=('cpu','mps','cuda'))
+    args=p.parse_intermixed_args()
+    os.umask(0o077)
+    home=args.home.expanduser().resolve()
+    if home.is_relative_to(ROOT): p.error('Keep private data outside the Git checkout.')
+    if not (1024<=args.port<=65535 and 1024<=args.db_port<=65535): p.error('Invalid port')
+    if args.all and args.models: p.error('Choose individual models or --all.')
+    models=set(args.models)
+    if args.all:
+        models=MEDIA-{'cogvideo'} if args.native else IMAGES|MEDIA
+    if args.action=='install' and args.native and 'cogvideo' in models:
+        p.error('Original CogVideo requires the dedicated CUDA container.')
+    if (args.plan or args.source or args.mirror) and args.action!='download':
+        p.error('Use --plan, --from or --mirror with download.')
+    if models-IMAGES-MEDIA: p.error('Unknown models: '+', '.join(sorted(models-IMAGES-MEDIA)))
+    args.experimental_gpu=set(filter(None,args.experimental_gpu.split(',')))
+    if args.experimental_gpu and (args.native or not args.experimental_gpu<=models or
+        not args.experimental_gpu<={'disco-diffusion','laion400m','sdxl','dalle-mega'}):
+        p.error('Select explicit Docker ports only from disco-diffusion,laion400m,sdxl,dalle-mega')
+    if args.action=='doctor':
+        print('Browser models: Original VAE, DRAW, Efros–Leung, Image Quilting')
+        print('Image workers: '+', '.join(sorted(IMAGES)))
+        print('Media: '+', '.join(sorted(MEDIA)))
+        for name in ('node','npm','uv','ffmpeg','ffprobe','pg_ctl','initdb','docker','nvidia-smi'):
+            try: binary(name)
+            except ValueError: print(name+': unavailable')
+            else: print(name+': installed')
+        if sys.platform=='darwin':
+            memory=int(subprocess.check_output(['sysctl','-n','hw.memsize'],text=True))
+        elif hasattr(os,'sysconf') and 'SC_PHYS_PAGES' in os.sysconf_names:
+            memory=os.sysconf('SC_PHYS_PAGES')*os.sysconf('SC_PAGE_SIZE')
+        else: memory=None
+        if memory: print('System memory: %.1f GiB'%(memory/2**30))
+        print('Free disk: %.1f GiB'%(shutil.disk_usage(home if home.exists() else Path.home()).free/2**30))
+        return
+    if not args.plan: home.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if args.action in ('download','verify'):
+        if not models: p.error('Select one or more model IDs.')
+        failed=[]
+        for model in sorted(models):
+            try: prepare(model,home,args.source,args.mirror,verify=args.action=='verify',plan=args.plan)
+            except (ValueError,OSError) as e:
+                failed.append(model)
+                reason=str(e) if isinstance(e,ValueError) else type(e).__name__
+                print(model+': '+reason,file=sys.stderr)
+        if failed: raise ValueError('Incomplete models: '+', '.join(failed))
+        return
+    if args.native:
+        if args.action=='stop': stop_native(home)
+        else: native(args,home,models)
+    else:
+        from local_compose import docker
+        docker(args,home,models)
+
+if __name__=='__main__':
+    try: main()
+    except (KeyError,ValueError) as e: sys.exit(str(e))
+    except (OSError,subprocess.CalledProcessError) as e:
+        sys.exit('Local operation failed ('+type(e).__name__+'). Check dependencies and artifact availability.')

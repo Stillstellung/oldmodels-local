@@ -1,0 +1,7 @@
+{
+  "code": "model_unavailable",
+  "message": "Fixture: model_unavailable",
+  "retryable": false,
+  "retry_after_seconds": null,
+  "field": null
+}

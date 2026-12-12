@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/request.schema.json",
+  "title": "RunRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "model_id": {
+      "$ref": "common.schema.json#/$defs/ModelId"
+    },
+    "accession_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "runtime_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "preset_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/Seed"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parameters": {
+      "$ref": "common.schema.json#/$defs/Parameters"
+    },
+    "input": {
+      "$ref": "common.schema.json#/$defs/Input"
+    }
+  },
+  "required": [
+    "contract_version",
+    "model_id",
+    "accession_id",
+    "runtime_id",
+    "preset_id",
+    "input",
+    "seed",
+    "parameters"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "model_id": {
+            "const": "controlnet"
+          }
+        },
+        "required": [
+          "model_id"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "properties": {
+              "kind": {
+                "const": "image_text"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "type": "object"
+    },
+    {
+      "if": {
+        "properties": {
+          "model_id": {
+            "enum": [
+              "deepdream",
+              "pix2pix",
+              "controlnet",
+              "efros-leung",
+              "image-quilting"
+            ]
+          }
+        },
+        "required": [
+          "model_id"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "image",
+                  "image_text"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "else": {
+        "if": {
+          "type": "object",
+          "properties": {
+            "model_id": {
+              "enum": [
+                "stylegan",
+                "dcgan",
+                "draw",
+                "original-vae",
+                "biggan",
+                "ganbreeder"
+              ]
+            }
+          },
+          "required": [
+            "model_id"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "latent"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "type": "object",
+          "if": {
+            "type": "object",
+            "properties": {
+              "model_id": {
+                "enum": [
+                  "sdxl",
+                  "sd-1-4",
+                  "laion400m",
+                  "disco-diffusion",
+                  "vqgan-clip"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "image_mode": {
+                    "const": "init"
+                  }
+                },
+                "required": [
+                  "image_mode"
+                ]
+              }
+            },
+            "required": [
+              "model_id",
+              "parameters"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "image_text"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "input": {
+                "properties": {
+                  "kind": {
+                    "const": "text"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source_url": "https://drive.usercontent.google.com/download?id=1MEGjdvVpUsu1jB4zrXZN7Y4kBBOzizDQ&export=download&confirm=t",
+  "author_link": "https://github.com/NVlabs/stylegan/blob/1e0d5c781384ef12b50ef20a62fee5d78b38e88f/pretrained_example.py",
+  "drive_file_id": "1MEGjdvVpUsu1jB4zrXZN7Y4kBBOzizDQ",
+  "filename": "karras2019stylegan-ffhq-1024x1024.pkl",
+  "byte_size": 324733157,
+  "sha256": "f277a43711447812d809b2fdd7748b945cfd7bdcd391d66e557a68d590309aab",
+  "publisher_sha256": null,
+  "integrity_basis": "locally measured bytes retrieved from author-linked Google Drive ID; no publisher digest",
+  "content_range": "bytes 0-324733156/324733157"
+}

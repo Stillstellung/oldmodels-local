@@ -1,0 +1,7 @@
+{
+  "code": "prompt_too_long",
+  "message": "Fixture: prompt_too_long",
+  "retryable": false,
+  "retry_after_seconds": null,
+  "field": null
+}

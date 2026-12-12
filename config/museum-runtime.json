@@ -1,0 +1,38 @@
+{
+  "aligndraw": {
+    "name": "AlignDRAW",
+    "year": 2015,
+    "side": 32,
+    "accession_id": "aligndraw-museum-2a90430b",
+    "runtime_id": "museum-torch28-cpu-v1",
+    "preset_id": "aligndraw-coco-32-v1",
+    "checkpoint_revision": "2a90430bcef9b0ff29aa721518635e034813869e",
+    "checkpoint_repo": "mediasynthesismuseum/aligndraw",
+    "fidelity_note": "retrained-reconstruction",
+    "parameters": {
+      "model_id": "aligndraw",
+      "width": 32,
+      "height": 32,
+      "image_count": 1
+    },
+    "runtime_sha256": "3228917b91f62f996cdc73a9afdbda2c1cea240cdd5d543b26cb59e7fb85454e"
+  },
+  "attngan-coco": {
+    "name": "AttnGAN",
+    "year": 2017,
+    "side": 256,
+    "accession_id": "attngan-coco-museum-73270c10",
+    "runtime_id": "museum-torch28-cpu-v1",
+    "preset_id": "attngan-coco-coco-256-v1",
+    "checkpoint_revision": "73270c10303818b4674a0ba0086e4c83096235cb",
+    "checkpoint_repo": "mediasynthesismuseum/attngan-coco",
+    "fidelity_note": "museum-mirror-of-author-weights",
+    "parameters": {
+      "model_id": "attngan-coco",
+      "width": 256,
+      "height": 256,
+      "image_count": 1
+    },
+    "runtime_sha256": "3228917b91f62f996cdc73a9afdbda2c1cea240cdd5d543b26cb59e7fb85454e"
+  }
+}

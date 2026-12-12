@@ -1,0 +1,571 @@
+{
+  "efros-leung": [
+    {
+      "url": "https://graphics.cs.cmu.edu/people/efros/research/NPS/images/bread_w7.gif",
+      "alt": "Synthesized bread texture",
+      "caption": "Bread texture synthesized with a 7-pixel neighborhood.",
+      "source": "https://graphics.cs.cmu.edu/people/efros/research/EfrosLeung.html",
+      "credit": "Alexei A. Efros and Thomas K. Leung",
+      "width": 197,
+      "height": 197
+    },
+    {
+      "url": "https://graphics.cs.cmu.edu/people/efros/research/NPS/images/wood_w4.gif",
+      "alt": "Synthesized wood texture",
+      "caption": "Wood texture synthesized by the Efros–Leung algorithm.",
+      "source": "https://graphics.cs.cmu.edu/people/efros/research/EfrosLeung.html",
+      "credit": "Alexei A. Efros and Thomas K. Leung",
+      "width": 189,
+      "height": 189
+    }
+  ],
+  "image-quilting": [
+    {
+      "url": "https://graphics.cs.cmu.edu/people/efros/research/quilting/figs/synth/radishes_out_sc.gif",
+      "alt": "Quilted radish texture",
+      "caption": "Radish texture assembled from overlapping image patches.",
+      "source": "https://graphics.cs.cmu.edu/people/efros/research/quilting/results.html",
+      "credit": "Alexei A. Efros and William T. Freeman",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "url": "https://graphics.cs.cmu.edu/people/efros/research/quilting/figs/synth/apples_out.gif",
+      "alt": "Quilted apple texture",
+      "caption": "Apple texture from the authors’ synthesis results.",
+      "source": "https://graphics.cs.cmu.edu/people/efros/research/quilting/results.html",
+      "credit": "Alexei A. Efros and William T. Freeman",
+      "width": 384,
+      "height": 256
+    }
+  ],
+  "deep-belief-net": [
+    {
+      "url": "https://www.cs.toronto.edu/~hinton/digitmovie2.gif",
+      "alt": "A second set of ten animated digit sampling chains",
+      "caption": "A second run from random initial states; displayed pixels are model probabilities.",
+      "source": "https://www.cs.toronto.edu/~hinton/digits.html",
+      "credit": "Geoffrey Hinton, Simon Osindero and Yee Whye Teh",
+      "width": 1000,
+      "height": 150
+    }
+  ],
+  "original-vae": [
+    {
+      "url": "https://arxiv.org/html/1312.6114v11/freyface_10x10.png",
+      "alt": "Grid of decoded Frey faces",
+      "caption": "Faces decoded across a two-dimensional latent space.",
+      "source": "https://arxiv.org/html/1312.6114v11",
+      "credit": "Diederik P. Kingma and Max Welling",
+      "width": 1301,
+      "height": 1785
+    },
+    {
+      "url": "https://arxiv.org/html/1312.6114v11/mnist_100_sva_20-500.png",
+      "alt": "Grid of sampled MNIST digits",
+      "caption": "Random digit samples from the paper’s 20-dimensional latent model.",
+      "source": "https://arxiv.org/html/1312.6114v11",
+      "credit": "Diederik P. Kingma and Max Welling",
+      "width": 1462,
+      "height": 1453
+    }
+  ],
+  "original-gan": [
+    {
+      "url": "https://arxiv.org/html/1406.2661v1/mnist_samples.png",
+      "alt": "Generated digits beside nearest training examples",
+      "caption": "MNIST samples; the rightmost column contains nearest training images.",
+      "source": "https://arxiv.org/html/1406.2661v1",
+      "credit": "Ian Goodfellow et al.",
+      "width": 203,
+      "height": 137
+    },
+    {
+      "url": "https://arxiv.org/html/1406.2661v1/tfd_samples.png",
+      "alt": "Generated faces beside nearest training examples",
+      "caption": "Toronto Face Database samples; the rightmost column contains training references.",
+      "source": "https://arxiv.org/html/1406.2661v1",
+      "credit": "Ian Goodfellow et al.",
+      "width": 323,
+      "height": 217
+    },
+    {
+      "url": "https://arxiv.org/html/1406.2661v1/cifar_conv_samples.png",
+      "alt": "Color samples from the original convolutional GAN experiment",
+      "caption": "CIFAR-10 samples from the convolutional experiment; rightmost column shows training references.",
+      "source": "https://arxiv.org/html/1406.2661v1",
+      "credit": "Ian Goodfellow et al.",
+      "width": 227,
+      "height": 153
+    }
+  ],
+  "draw": [
+    {
+      "url": "https://arxiv.org/html/1502.04623v2/fig/TwoDigits.png",
+      "alt": "Generated pairs of handwritten digits",
+      "caption": "Two-digit MNIST samples from the original paper.",
+      "source": "https://arxiv.org/html/1502.04623v2",
+      "credit": "Karol Gregor et al.",
+      "width": 610,
+      "height": 610
+    }
+  ],
+  "deepdream": [
+    {
+      "url": "https://1.bp.blogspot.com/-XZ0i0zXOhQk/VYIXdyIL9kI/AAAAAAAAAmQ/UbA6j41w28o/s640/building-dreams.png",
+      "alt": "Grid of architectural DeepDream patterns",
+      "caption": "Architectural patterns generated through repeated network amplification.",
+      "source": "https://research.google/blog/inceptionism-going-deeper-into-neural-networks/",
+      "credit": "Alexander Mordvintsev, Christopher Olah and Mike Tyka / Google",
+      "width": 640,
+      "height": 301
+    },
+    {
+      "url": "https://2.bp.blogspot.com/-17ajatawCW4/VYITTA1NkDI/AAAAAAAAAlM/eZmy5_Uu9TQ/s640/classvis.png",
+      "alt": "Class-specific neural feature visualizations",
+      "caption": "Synthetic images optimized for selected object classes in the original post.",
+      "source": "https://research.google/blog/inceptionism-going-deeper-into-neural-networks/",
+      "credit": "Alexander Mordvintsev, Christopher Olah and Mike Tyka / Google",
+      "width": 640,
+      "height": 375
+    }
+  ],
+  "neural-style-transfer": [
+    {
+      "url": "https://arxiv.org/html/1508.06576v2/examples.png",
+      "alt": "Tübingen photograph and five stylized renderings",
+      "caption": "Original photograph in panel A; synthesized versions and style-source insets in the remaining panels.",
+      "source": "https://arxiv.org/html/1508.06576v2",
+      "credit": "Leon A. Gatys, Alexander S. Ecker and Matthias Bethge; source photograph Andreas Praefcke; artworks credited in paper",
+      "width": 1055,
+      "height": 1201
+    }
+  ],
+  "dcgan": [
+    {
+      "url": "https://raw.githubusercontent.com/Newmu/dcgan_code/master/images/lsun_bedrooms_five_epoch_samples.png",
+      "alt": "Grid of DCGAN-generated bedrooms",
+      "caption": "Bedroom samples after five training epochs.",
+      "source": "https://github.com/Newmu/dcgan_code",
+      "credit": "Alec Radford, Luke Metz and Soumith Chintala",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Newmu/dcgan_code/master/images/faces_128_filter_samples.png",
+      "alt": "Grid of DCGAN-generated faces",
+      "caption": "Face samples from the authors’ released experiment.",
+      "source": "https://github.com/Newmu/dcgan_code",
+      "credit": "Alec Radford, Luke Metz and Soumith Chintala",
+      "width": 896,
+      "height": 896
+    }
+  ],
+  "fast-neural-style": [
+    {
+      "url": "https://cs.stanford.edu/people/jcjohns/eccv16/style_results/wave_256_27_mine.jpg",
+      "alt": "Feed-forward Great Wave style-transfer output",
+      "caption": "The authors’ feed-forward result using The Great Wave as style reference.",
+      "source": "https://cs.stanford.edu/people/jcjohns/eccv16/",
+      "credit": "Justin Johnson, Alexandre Alahi and Li Fei-Fei; style sources Vincent van Gogh and Katsushika Hokusai",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://cs.stanford.edu/people/jcjohns/eccv16/style_results/composition_vii_256_23_mine.jpg",
+      "alt": "Feed-forward Composition VII style-transfer output",
+      "caption": "The authors’ feed-forward result using Composition VII as style reference.",
+      "source": "https://cs.stanford.edu/people/jcjohns/eccv16/",
+      "credit": "Justin Johnson, Alexandre Alahi and Li Fei-Fei; style source Wassily Kandinsky",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "igan": [
+    {
+      "url": "https://arxiv.org/html/1609.03552v3/app_gen.png",
+      "alt": "Brush-guided generation stages and reference images",
+      "caption": "Interactive generation with brush constraints; bottom-row images are real nearest neighbors.",
+      "source": "https://arxiv.org/html/1609.03552v3",
+      "credit": "Jun-Yan Zhu, Philipp Krähenbühl, Eli Shechtman and Alexei A. Efros",
+      "width": 2029,
+      "height": 824
+    }
+  ],
+  "pix2pix": [
+    {
+      "url": "https://phillipi.github.io/pix2pix/images/edges2cats.jpg",
+      "alt": "Cat edge inputs paired with generated cat images",
+      "caption": "Edge maps paired with pix2pix cat outputs.",
+      "source": "https://phillipi.github.io/pix2pix/",
+      "credit": "Phillip Isola, Jun-Yan Zhu, Tinghui Zhou and Alexei A. Efros",
+      "width": 1334,
+      "height": 719
+    },
+    {
+      "url": "https://phillipi.github.io/pix2pix/images/teaser_v3.jpg",
+      "alt": "Several paired pix2pix translation examples",
+      "caption": "Input/output pairs from the authors’ image-translation examples.",
+      "source": "https://phillipi.github.io/pix2pix/",
+      "credit": "Phillip Isola, Jun-Yan Zhu, Tinghui Zhou and Alexei A. Efros",
+      "width": 2044,
+      "height": 753
+    },
+    {
+      "url": "https://phillipi.github.io/pix2pix/images/cats_example.jpg",
+      "alt": "Example of drawing-to-cat translation",
+      "caption": "Drawing-to-cat examples designed by Vitaly Vidmirov with Christopher Hesse’s model.",
+      "source": "https://phillipi.github.io/pix2pix/",
+      "credit": "Vitaly Vidmirov (@vvid), using Christopher Hesse’s pix2pix cat model; credited on the authors’ project page",
+      "width": 814,
+      "height": 182
+    }
+  ],
+  "cyclegan": [
+    {
+      "url": "https://junyanz.github.io/CycleGAN/images/photo2painting.jpg",
+      "alt": "Photographs and generated painting-style translations",
+      "caption": "Photograph inputs paired with translations into several painting domains.",
+      "source": "https://junyanz.github.io/CycleGAN/",
+      "credit": "Jun-Yan Zhu, Taesung Park, Phillip Isola and Alexei A. Efros",
+      "width": 1655,
+      "height": 980
+    }
+  ],
+  "progan": [
+    {
+      "url": "https://arxiv.org/html/1710.10196v3/generated/figures/celeb1024-results.jpg",
+      "alt": "Grid of generated high-resolution faces",
+      "caption": "Generated CelebA-HQ faces from the paper’s main results.",
+      "source": "https://arxiv.org/html/1710.10196v3",
+      "credit": "Tero Karras, Timo Aila, Samuli Laine and Jaakko Lehtinen / NVIDIA",
+      "width": 4096,
+      "height": 2048
+    },
+    {
+      "url": "https://arxiv.org/html/1710.10196v3/generated/figures/LSUNcat.jpg",
+      "alt": "Generated cat samples",
+      "caption": "Cat samples from the original paper’s LSUN appendix.",
+      "source": "https://arxiv.org/html/1710.10196v3",
+      "credit": "Tero Karras, Timo Aila, Samuli Laine and Jaakko Lehtinen / NVIDIA",
+      "width": 1792,
+      "height": 512
+    }
+  ],
+  "biggan": [
+    {
+      "url": "https://raw.githubusercontent.com/ajbrock/BigGAN-PyTorch/master/imgs/header_image.jpg",
+      "alt": "Grid of generated animal images",
+      "caption": "Generated examples in the BigGAN author’s PyTorch repository.",
+      "source": "https://github.com/ajbrock/BigGAN-PyTorch",
+      "credit": "Andrew Brock / BigGAN-PyTorch",
+      "width": 1285,
+      "height": 258
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ajbrock/BigGAN-PyTorch/master/imgs/interp_sample.jpg",
+      "alt": "BigGAN interpolation grid",
+      "caption": "Interpolated samples published with the author’s BigGAN implementation.",
+      "source": "https://github.com/ajbrock/BigGAN-PyTorch",
+      "credit": "Andrew Brock / BigGAN-PyTorch",
+      "width": 4100,
+      "height": 514
+    }
+  ],
+  "ganpaint": [
+    {
+      "url": "https://gandissect.csail.mit.edu/img/edit-doors-added.png",
+      "alt": "Generated building with inserted doors",
+      "caption": "Door insertion in the 2018 GAN Dissection painting demonstration.",
+      "source": "https://gandissect.csail.mit.edu/",
+      "credit": "David Bau and GAN Dissection collaborators, MIT CSAIL / IBM",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://gandissect.csail.mit.edu/img/edit-grass-added.png",
+      "alt": "Generated scene with added grass",
+      "caption": "Grass insertion in the 2018 GAN Dissection painting demonstration.",
+      "source": "https://gandissect.csail.mit.edu/",
+      "credit": "David Bau and GAN Dissection collaborators, MIT CSAIL / IBM",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "stylegan": [
+    {
+      "url": "https://raw.githubusercontent.com/NVlabs/stylegan/master/stylegan-teaser.png",
+      "alt": "Original StyleGAN sample collage",
+      "caption": "Original StyleGAN teaser, published with the 2019 code release of the 2018 model.",
+      "source": "https://github.com/NVlabs/stylegan",
+      "credit": "Tero Karras, Samuli Laine, Timo Aila / NVIDIA",
+      "width": 1280,
+      "height": 768
+    },
+    {
+      "url": "https://arxiv.org/html/1812.04948v3/figures/Car07/seed2.jpg",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Grid of original StyleGAN-generated cars",
+      "caption": "Uncurated cars from the original StyleGAN paper’s supplementary figures.",
+      "source": "https://arxiv.org/html/1812.04948v3",
+      "credit": "Tero Karras, Samuli Laine, Timo Aila / NVIDIA"
+    }
+  ],
+  "stylegan2-ada": [
+    {
+      "url": "https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada/images/generated-metfaces/0012.png",
+      "alt": "StyleGAN2-ADA generated painted face",
+      "caption": "Publisher-provided StyleGAN2-ADA sample: metfaces.",
+      "source": "https://github.com/NVlabs/stylegan2-ada",
+      "credit": "Tero Karras and collaborators / NVIDIA",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "url": "https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada/images/generated-afhqdog/0000.png",
+      "alt": "StyleGAN2-ADA generated dog",
+      "caption": "Publisher-provided StyleGAN2-ADA sample: afhqdog.",
+      "source": "https://github.com/NVlabs/stylegan2-ada",
+      "credit": "Tero Karras and collaborators / NVIDIA",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "vqgan-clip": [
+    {
+      "url": "https://raw.githubusercontent.com/CompVis/taming-transformers/master/assets/birddrawnbyachild.png",
+      "alt": "CLIP-guided VQGAN examples of a bird drawn by a child",
+      "caption": "CLIP-guided examples for “A bird drawn by a child” in the VQGAN repository.",
+      "source": "https://github.com/CompVis/taming-transformers",
+      "credit": "CompVis / CLIP-guided VQGAN example",
+      "width": 1152,
+      "height": 768
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nerdyrodent/VQGAN-CLIP/main/samples/Fractal_Landscape3.png",
+      "alt": "VQGAN+CLIP generated fractal landscape",
+      "caption": "Fractal landscape example published with NerdyRodent’s VQGAN+CLIP implementation.",
+      "source": "https://github.com/nerdyrodent/VQGAN-CLIP",
+      "credit": "NerdyRodent / VQGAN+CLIP",
+      "width": 640,
+      "height": 416
+    }
+  ],
+  "dalle-mini": [
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mini/a%20green%20pepper%20sliced%20into%20many%20pieces%3A0.jpeg",
+      "alt": "Generated interpretation of a green pepper sliced into many pieces",
+      "caption": "“a green pepper sliced into many pieces” — July 6, 2022 comparison labeled DALL·E Mini; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mini/a%20super%20math%20wizard%20cat%2C%20richly%20textured%20oil%20painting%3A0.jpeg",
+      "alt": "Generated interpretation of a super math wizard cat, richly textured oil painting",
+      "caption": "“a super math wizard cat, richly textured oil painting” — July 6, 2022 comparison labeled DALL·E Mini; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mini/a%20painting%20of%20a%20sport%20car%20in%20the%20style%20of%20Monet%3A0.jpeg",
+      "alt": "Generated interpretation of a painting of a sport car in the style of Monet",
+      "caption": "“a painting of a sport car in the style of Monet” — July 6, 2022 comparison labeled DALL·E Mini; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mini/a%20subway%20train%20coming%20out%20of%20a%20tunnel%3A0.jpeg",
+      "alt": "Generated interpretation of a subway train coming out of a tunnel",
+      "caption": "“a subway train coming out of a tunnel” — July 6, 2022 comparison labeled DALL·E Mini; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "disco-diffusion": [
+    {
+      "url": "https://raw.githubusercontent.com/jina-ai/discoart/main/.github/all-results.png",
+      "alt": "Batch of DiscoArt generated images",
+      "caption": "Batch of Disco Diffusion outputs in the later 2022 DiscoArt implementation.",
+      "source": "https://github.com/jina-ai/discoart",
+      "credit": "Jina AI / DiscoArt contributors",
+      "width": 820,
+      "height": 512
+    }
+  ],
+  "laion400m-ldm": [
+    {
+      "url": "https://raw.githubusercontent.com/CompVis/latent-diffusion/main/assets/txt2img-preview.png",
+      "alt": "Grid of text-conditioned latent diffusion outputs",
+      "caption": "Text-to-image examples accompanying the LAION-400M model release.",
+      "source": "https://github.com/CompVis/latent-diffusion",
+      "credit": "Robin Rombach and collaborators / CompVis",
+      "width": 2170,
+      "height": 697
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CompVis/latent-diffusion/main/assets/txt2img-convsample.png",
+      "alt": "Wide illustration of a sunset behind a mountain range",
+      "caption": "“A sunset behind a mountain range, vector image” — wider convolutional sampling example.",
+      "source": "https://github.com/CompVis/latent-diffusion",
+      "credit": "Robin Rombach and collaborators / CompVis",
+      "width": 1024,
+      "height": 384
+    }
+  ],
+  "dalle-mega": [
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mega/a%20green%20pepper%20sliced%20into%20many%20pieces%3A0.jpeg",
+      "alt": "Generated interpretation of a green pepper sliced into many pieces",
+      "caption": "“a green pepper sliced into many pieces” — July 6, 2022 comparison labeled DALL·E Mega; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mega/a%20super%20math%20wizard%20cat%2C%20richly%20textured%20oil%20painting%3A0.jpeg",
+      "alt": "Generated interpretation of a super math wizard cat, richly textured oil painting",
+      "caption": "“a super math wizard cat, richly textured oil painting” — July 6, 2022 comparison labeled DALL·E Mega; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mega/a%20painting%20of%20a%20sport%20car%20in%20the%20style%20of%20Monet%3A0.jpeg",
+      "alt": "Generated interpretation of a painting of a sport car in the style of Monet",
+      "caption": "“a painting of a sport car in the style of Monet” — July 6, 2022 comparison labeled DALL·E Mega; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "https://text-to-image-compare.vercel.app/imgs/mega/a%20subway%20train%20coming%20out%20of%20a%20tunnel%3A0.jpeg",
+      "alt": "Generated interpretation of a subway train coming out of a tunnel",
+      "caption": "“a subway train coming out of a tunnel” — July 6, 2022 comparison labeled DALL·E Mega; exact checkpoint unspecified.",
+      "source": "https://text-to-image-compare.vercel.app/",
+      "credit": "Text-to-Image Comparison experiment / DALL·E Mini project",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "sd-1-4": [
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/blog/main/assets/98_stable_diffusion/stable_diffusion_12_1.png",
+      "alt": "Astronaut riding a horse, generated with Stable Diffusion 1.4.",
+      "caption": "Stable Diffusion 1.4 · astronaut and horse.",
+      "source": "https://huggingface.co/blog/stable_diffusion",
+      "credit": "Hugging Face · Stable Diffusion with Diffusers tutorial",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/blog/main/assets/98_stable_diffusion/stable_diffusion_14_1.png",
+      "alt": "Seeded Stable Diffusion 1.4 image of an astronaut riding a horse.",
+      "caption": "Stable Diffusion 1.4 · seed 1024.",
+      "source": "https://huggingface.co/blog/stable_diffusion",
+      "credit": "Hugging Face · Stable Diffusion with Diffusers tutorial",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "controlnet": [
+    {
+      "url": "https://raw.githubusercontent.com/lllyasviel/ControlNet/main/github_page/p1.png",
+      "alt": "Original ControlNet demonstration with Canny edges guidance and the prompt “bird”.",
+      "caption": "ControlNet + SD 1.5 · Canny edges · “bird”.",
+      "source": "https://github.com/lllyasviel/ControlNet#controlnet-with-canny-edge",
+      "credit": "Lvmin Zhang, Anyi Rao and Maneesh Agrawala · ControlNet project",
+      "width": 1522,
+      "height": 1177
+    },
+    {
+      "url": "/essay/spiral-town.png",
+      "alt": "A painted village with red roofs and curved cloud bands forming a spiral across the sky and buildings.",
+      "caption": "Spiral Town (2023), made with Stable Diffusion and ControlNet QR Code Monster.",
+      "source": "https://www.reddit.com/r/StableDiffusion/comments/16ew9fz/spiral_town_different_approach_to_qr_monster/",
+      "credit": "Ugleh",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "url": "/essay/checkerboard-village.png",
+      "alt": "A village scene arranged in alternating square blocks of buildings, trees, sky and clouds.",
+      "caption": "Checkered Village (2023), made with ControlNet QR Code Monster and Realistic Vision.",
+      "source": "https://www.reddit.com/r/StableDiffusion/comments/16hz40p/checkered_village_qr_code_workflow/",
+      "credit": "Ugleh",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "ganbreeder": [
+    {
+      "url": "/archive/ganbreeder/original-grid.jpg",
+      "alt": "A grid of Ganbreeder images mixing animals, objects and landscapes",
+      "caption": "Images from the original Ganbreeder project.",
+      "source": "https://www.joelsimon.net/ganbreeder",
+      "credit": "Joel Simon"
+    },
+    {
+      "url": "/archive/ganbreeder/example-1.png",
+      "alt": "A metallic, pendulum-like object formed from chime and soup-bowl classes",
+      "caption": "Chime and soup bowl. Generated from the recovered checkpoint, 2026.",
+      "source": "https://github.com/joel-simon/ganbreeder",
+      "credit": "Old Models / Ganbreeder",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "url": "/archive/ganbreeder/example-2.png",
+      "alt": "A car and wheel generated from car-wheel and whiptail-lizard classes",
+      "caption": "Car wheel and whiptail. Generated from the recovered checkpoint, 2026.",
+      "source": "https://github.com/joel-simon/ganbreeder",
+      "credit": "Old Models / Ganbreeder",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "sdxl": [
+    {
+      "url": "/sources/sdxl-smoke.png",
+      "alt": "A red chair in an empty sunlit room generated by the original SDXL 1.0 base model.",
+      "caption": "Generated September 2026 from the preserved July 2023 SDXL 1.0 base checkpoint. Seed 42 · Euler · 25 steps.",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "credit": "Old Models · original Stability AI SDXL 1.0 weights",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "aligndraw": [
+    {
+      "url": "/archive/museum/aligndraw.png",
+      "alt": "A bus on a city street generated from a caption.",
+      "caption": "AlignDRAW reconstruction, generated locally in 2026 at its native 32 × 32 resolution. Media Synthesis Museum retrained this checkpoint; these are not the original 2015 weights. Caption: “a red double decker bus on a city street”; seed 42.",
+      "source": "https://huggingface.co/mediasynthesismuseum/aligndraw",
+      "credit": "Old Models generation · Media Synthesis Museum checkpoint",
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "attngan-coco": [
+    {
+      "url": "/archive/museum/attngan-coco.png",
+      "alt": "A bus on a city street generated from a caption.",
+      "caption": "AttnGAN COCO, generated locally in 2026 from the pretrained COCO generator. Native 256 × 256 output. Caption: “a red double decker bus on a city street”; seed 42.",
+      "source": "https://github.com/taoxugit/AttnGAN",
+      "credit": "Old Models generation · AttnGAN by Tao Xu et al.",
+      "width": 256,
+      "height": 256
+    }
+  ]
+}

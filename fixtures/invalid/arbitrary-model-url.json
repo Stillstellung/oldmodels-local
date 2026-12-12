@@ -1,0 +1,22 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "sd-1-4",
+  "accession_id": "fixture-sd-1-4-accession",
+  "runtime_id": "fixture-sd-1-4-runtime",
+  "preset_id": "fixture-sd-1-4-default",
+  "seed": 42,
+  "parameters": {
+    "model_id": "sd-1-4",
+    "width": 512,
+    "height": 512,
+    "image_count": 1,
+    "steps": 50,
+    "guidance_scale": 7.5,
+    "sampler": "plms"
+  },
+  "model_url": "https://attacker.invalid/model",
+  "input": {
+    "kind": "text",
+    "prompt": "A red chair in an empty room"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "contract_version": "0.1.0",
+  "model_id": "deepdream",
+  "accession_id": "fixture-deepdream-accession",
+  "runtime_id": "fixture-deepdream-runtime",
+  "preset_id": "fixture-deepdream-default",
+  "seed": 42,
+  "parameters": {
+    "model_id": "deepdream",
+    "width": 512,
+    "height": 512,
+    "image_count": 1,
+    "iterations_per_octave": 10,
+    "octaves": 4
+  },
+  "input": {
+    "kind": "image",
+    "source_image_id": "fixture-source-sky"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "package": "G41-vqgan-clip",
+  "model_id": "vqgan-clip",
+  "locked_at_utc": "2026-09-05T23:36:00Z",
+  "base_head_observed": "88784f0",
+  "base_head_note": "C028 observed base checkpoint 88784f0; contract digest cdd8e969 unchanged.",
+  "g35_reference": {
+    "stage_dir": "/workspace/g35/submissions/G35/.stage",
+    "reuse": "explicit local reference via G35_STAGE_DIR / G41_STAGE_DIR / .stage symlink; no re-download"
+  },
+  "orchestration": {
+    "repo": "https://github.com/nerdyrodent/VQGAN-CLIP",
+    "revision": "592d555a68f882a75f96453d94ccba1e070577b3",
+    "revision_date": "2022-10-02",
+    "note": "Pinned tip of main as of 2022-10-02. Exhibit origin ~2021; labeled reconstruction, not 2021 bit-identical.",
+    "generate_py_sha256": "7ae664b54456f7dcc6cd789336ec9c68aadaac829a4e12e58b824058e08993ec"
+  },
+  "clip_code": {
+    "repo": "https://github.com/openai/CLIP",
+    "revision": "cfcffb90e69f37bf2ff1e988237a0fbe41f33c04",
+    "revision_date": "2021-04-11",
+    "clip_py_sha256": "a036211d5450d90a587b4cfa691d7f8b602df2c2b1869f140963fc2f05411c6a",
+    "note": "Early CLIP API: clip.load(name, device, jit=True) \u2014 no download_root."
+  },
+  "taming_transformers": {
+    "repo": "https://github.com/CompVis/taming-transformers",
+    "revision": "3ba01b241669f5ade541ce990f7650a3b8f65318",
+    "vqgan_py_sha256": "e91327d37d752246b532b8c0150128649f5c1aa9fe2f46f54ddc29adacc8a2c5"
+  },
+  "weights": {
+    "vqgan_imagenet_f16_16384": {
+      "yaml_url": "https://heibox.uni-heidelberg.de/d/a7530b09fed84f80a887/files/?p=%2Fconfigs%2Fmodel.yaml&dl=1",
+      "ckpt_url": "https://heibox.uni-heidelberg.de/d/a7530b09fed84f80a887/files/?p=%2Fckpts%2Flast.ckpt&dl=1",
+      "staged_yaml_name": "vqgan_imagenet_f16_16384.yaml",
+      "staged_ckpt_name": "vqgan_imagenet_f16_16384.ckpt",
+      "sha256_yaml": null,
+      "sha256_ckpt": null,
+      "sha256_yaml_local": "00e2c6189926f1d89ecfef73e9598db77981c1982f0555fbade963ffd16143c7",
+      "sha256_ckpt_local": "845a68805098cb666420d5db93df53f3a3b6dd443e6dd85c05759c5b998cd663",
+      "sha256_yaml_publisher": null,
+      "sha256_ckpt_publisher": null,
+      "sha256_yaml_publisher_status": "unknown",
+      "sha256_ckpt_publisher_status": "unknown",
+      "weight_license_status": "unresolved",
+      "weight_license_note": "CompVis/taming-transformers issue #209; formal beta approval deferred.",
+      "ckpt_mirror_url": "https://huggingface.co/Somnai/pytti-vqgan-checkpoints/resolve/debc22c8f285c7734980c464ff992d335dde6e9a/imagenet/imagenet.ckpt",
+      "mirror_revision": "debc22c8f285c7734980c464ff992d335dde6e9a",
+      "mirror_provenance": "Historical pytti author preservation mirror; README records Heidelberg acquisition 2026-08-06. Exact LFS SHA and size independently match accepted original bytes."
+    },
+    "clip_vit_b_32": {
+      "url": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+      "staged_name": "ViT-B-32.pt",
+      "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "sha256_provenance": "publisher-published (OpenAI CLIP model URL path hash)",
+      "clip_model_name": "ViT-B/32",
+      "sha256_local": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "sha256_local_matches_publisher": true
+    }
+  },
+  "preset": {
+    "name": "old-models-g41-cheap-256",
+    "serving_proposal": "exactly-one-cheap-256x256-100iter",
+    "width": 256,
+    "height": 256,
+    "iterations": 100,
+    "device_default": "cpu",
+    "device_cuda_env": "G41_ALLOW_CUDA=1",
+    "clip_model": "ViT-B/32",
+    "optimiser": "Adam",
+    "learning_rate": 0.1,
+    "cutn": 32,
+    "cut_method": "latest",
+    "augments": [
+      "Af",
+      "Pe",
+      "Ji",
+      "Er"
+    ],
+    "image_count": 1
+  },
+  "source_defaults_at_pin": {
+    "iterations": 500,
+    "size_gpu": 512,
+    "size_no_cuda": 256,
+    "clip_model": "ViT-B/32",
+    "optimiser": "Adam",
+    "learning_rate": 0.1,
+    "cutn": 32,
+    "cut_method": "latest",
+    "augments_when_empty": [
+      "Af",
+      "Pe",
+      "Ji",
+      "Er"
+    ],
+    "vqgan_config": "checkpoints/vqgan_imagenet_f16_16384.yaml",
+    "vqgan_checkpoint": "checkpoints/vqgan_imagenet_f16_16384.ckpt"
+  },
+  "labeled_deviations": [
+    "size forced 256x256 even if CUDA present (source default 512 on GPU)",
+    "iterations 100 (source default 500)",
+    "device forced cpu unless env G41_ALLOW_CUDA=1",
+    "lossconfig target replaced with torch.nn.Identity before VQModel construct (avoids unused LPIPS/VGG fetch); del model.loss retained; generator decode/CLIP guidance math unchanged",
+    "torch._six string_classes shim for Torch>=1.13 before taming import (compat only)",
+    "hard supervisor: native inference in credential-free subprocess with absolute-deadline SIGKILL (C028; G35 cooperative checks alone do not hard-stop)",
+    "pinned orchestration tip 592d555a is 2022-10-02 vs ~2021 exhibit origin \u2014 reconstruction fidelity",
+    "torch.load weights_only=False shim after hash verify (Torch>=2.6); Lightning ModelCheckpoint in ckpt"
+  ],
+  "c028_fixes": [
+    "hard supervisor subprocess with absolute deadline kill + credential-free env + network block + no partial publish",
+    "verifier expected-job binding (run_id/attempt_id/prompt/seed) + pinned inventory field allowlist",
+    "full checkpoint/source/config hash verify before load; uint32 seed; finite prompt weights; CLIP token length gate"
+  ],
+  "env_pins": {
+    "python": "3.10 (reuse G35 .venv via symlink)",
+    "torch": "1.9.0 .. 2.x CPU wheels acceptable for import/smoke",
+    "packages": [
+      "ftfy",
+      "regex",
+      "tqdm",
+      "omegaconf",
+      "pytorch-lightning",
+      "kornia",
+      "imageio",
+      "einops",
+      "torch_optimizer",
+      "setuptools",
+      "pillow"
+    ]
+  },
+  "fidelity_note": "Pinned VQGAN-CLIP tip 592d555a is 2022-10-02; exhibit origin ~2021. Reconstruction fidelity labeled; not claiming 2021 bit-identical tooling.",
+  "gpu_image_proposal": {
+    "base": "nvidia/cuda:11.8.0-cudnn8-runtime-ubuntu22.04",
+    "python": "3.10",
+    "torch": "2.1.0+cu118 (proposal only \u2014 not installed/executed here)",
+    "note": "Compatible pinned Linux GPU image proposal for Codex; not built or run in G41 box package."
+  },
+  "t4_smoke_command_untested": "See README.md / SMOKE_T4.md \u2014 labeled UNTESTED; do not treat as measured."
+}

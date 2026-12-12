@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/accession.schema.json",
+  "title": "AccessionManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "accession_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "model_id": {
+      "$ref": "common.schema.json#/$defs/ModelId"
+    },
+    "acquired_at": {
+      "$ref": "common.schema.json#/$defs/DateTime"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "component_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "generator",
+              "decoder",
+              "text-encoder",
+              "tokenizer",
+              "configuration",
+              "runtime",
+              "license"
+            ]
+          },
+          "relative_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[a-zA-Z0-9._/-]+$"
+          },
+          "source_url": {
+            "$ref": "common.schema.json#/$defs/HttpsUrl"
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/Sha256"
+          },
+          "byte_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "license_evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/HttpsUrl"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "component_id",
+          "role",
+          "relative_path",
+          "source_url",
+          "source_revision",
+          "sha256",
+          "byte_size",
+          "license_evidence"
+        ]
+      },
+      "minItems": 1
+    },
+    "rights_status": {
+      "type": "string",
+      "enum": [
+        "unreviewed",
+        "unresolved",
+        "cleared-for-service"
+      ]
+    },
+    "rights_memo": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "contract_version",
+    "accession_id",
+    "model_id",
+    "acquired_at",
+    "artifacts",
+    "rights_status",
+    "rights_memo",
+    "notes"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "aligndraw": {
+    "repo": "mediasynthesismuseum/aligndraw",
+    "revision": "2a90430bcef9b0ff29aa721518635e034813869e",
+    "license": "mit",
+    "files": [
+      {
+        "path": "model.py",
+        "size": 10141,
+        "sha256": "3a806ba50dce8e01362496e486e9ddc0e8b12e07dfccdd00d30c15c58b2761d7"
+      },
+      {
+        "path": "dictionary.pkl",
+        "size": 639874,
+        "sha256": "7e79df5ec8f5106516c37d7c844c893e694bfb89b79b4ec770378ddbc597e82c"
+      },
+      {
+        "path": "aligndraw_coco.pt",
+        "size": 132403743,
+        "sha256": "68bcbcc042dc5b74b252df81982f1873262a0ecedc44da709d7f0a27e7c39421"
+      },
+      {
+        "path": "README.md",
+        "size": 1913,
+        "sha256": "3bdbd8a7d94fdb4fd7bfd17a0ba2de0d21d7b5b9236dc20cee09e0766cdd4111"
+      }
+    ]
+  },
+  "attngan-coco": {
+    "repo": "mediasynthesismuseum/attngan-coco",
+    "revision": "73270c10303818b4674a0ba0086e4c83096235cb",
+    "license": "mit",
+    "files": [
+      {
+        "path": "model.py",
+        "size": 21709,
+        "sha256": "687f221e189ec249f39c83d01d8fd4edcc825b6ac8397ccb789c93ac6fb4bb4b"
+      },
+      {
+        "path": "GlobalAttention.py",
+        "size": 4091,
+        "sha256": "083cfcfa9b393024c25dae5fff93860485aff529007353f8ff2ff29668473c7a"
+      },
+      {
+        "path": "captions.pickle",
+        "size": 25016959,
+        "sha256": "2f32aa550147910b7e43c72b60864d894a3a379cbde370560ae49c79f148fbf7"
+      },
+      {
+        "path": "coco_AttnGAN2.pth",
+        "size": 55482326,
+        "sha256": "de9d2d6cc08ec48a1c88fc277a39776544bde3be58b3beede9a3bcc9d2edd832"
+      },
+      {
+        "path": "text_encoder100.pth",
+        "size": 34518861,
+        "sha256": "24cf394756359d5cf019845396006639813404a9f9c8dd03b0874c694a0842d6"
+      },
+      {
+        "path": "README.md",
+        "size": 1852,
+        "sha256": "083ddcb4416e9677eb09351ab83c8fad570415cd181ac23f183b8a75167f3122"
+      }
+    ],
+    "config_source": {
+      "repo": "mediasynthesismuseum/attngan-coco-demo",
+      "revision": "8066c21301d651ba78b2d98e7f64c63ec008bf37",
+      "path": "miscc/config.py",
+      "sha256": "92b02ca7b0bd302b8ee44f56c43b6ec40531cd7c83420f878d84e884e3daa60b"
+    }
+  }
+}

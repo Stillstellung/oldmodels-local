@@ -1,0 +1,51 @@
+{
+  "contract_version": "0.1.0",
+  "run_id": "fixture-run-1",
+  "model_id": "deepdream",
+  "accession_id": "fixture-deepdream-accession",
+  "runtime_id": "fixture-deepdream-runtime",
+  "preset_id": "fixture-deepdream-default",
+  "seeds": [
+    42
+  ],
+  "parameters": {
+    "model_id": "deepdream",
+    "width": 512,
+    "height": 512,
+    "image_count": 1,
+    "iterations_per_octave": 10,
+    "octaves": 4
+  },
+  "fidelity": "reconstruction",
+  "created_at": "2026-09-05T18:00:00Z",
+  "policy_version": "fixture-policy",
+  "environment": {
+    "container_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "gpu_type": "fixture-no-gpu",
+    "framework_versions": {
+      "fixture": "0.0.0"
+    },
+    "precision": "fixture"
+  },
+  "components": [
+    {
+      "component_id": "fixture-generator",
+      "role": "generator",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "outputs": [
+    {
+      "artifact_id": "fixture-image-1",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed": 42,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "input": {
+    "kind": "image",
+    "source_image_id": "fixture-source-sky"
+  },
+  "source_image_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

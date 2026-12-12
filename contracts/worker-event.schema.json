@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oldmodels.org/contracts/0.1.0/worker-event.schema.json",
+  "title": "WorkerEvent",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "heartbeat",
+          "type": "string"
+        },
+        "run_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "attempt_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "lease_token": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/DateTime"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Progress"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "attempt_id",
+        "lease_token",
+        "at",
+        "progress"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "completed",
+          "type": "string"
+        },
+        "run_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "attempt_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "lease_token": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/DateTime"
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "object_key": {
+                "type": "string",
+                "pattern": "^runs/[a-z0-9._-]+/attempts/[a-z0-9._-]+/[a-z0-9._-]+\\.png$"
+              },
+              "sha256": {
+                "$ref": "common.schema.json#/$defs/Sha256"
+              },
+              "byte_size": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "object_key",
+              "sha256",
+              "byte_size",
+              "width",
+              "height"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "gpu_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "attempt_id",
+        "lease_token",
+        "at",
+        "outputs",
+        "gpu_seconds"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "failed",
+          "type": "string"
+        },
+        "run_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "attempt_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "lease_token": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/DateTime"
+        },
+        "error": {
+          "$ref": "common.schema.json#/$defs/Error"
+        },
+        "gpu_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "attempt_id",
+        "lease_token",
+        "at",
+        "error",
+        "gpu_seconds"
+      ]
+    }
+  ]
+}

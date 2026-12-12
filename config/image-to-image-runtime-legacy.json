@@ -1,0 +1,11 @@
+{
+  "image_runtime_sha256": {
+    "sdxl": "92332e6e93668110c9b1031bab33d99485db5574034eef44fade03e6d4896478",
+    "sd-1-4": "2002b7bf790d99f5178fdf98a0295c29b6f7297413e1dede0be49b95bb62dbd6",
+    "laion400m": "e3059d227e0e1c1f10a37031702dadbf6fb99b05c38bf4aa410eae40bdbcdf54",
+    "disco-diffusion": "2b71b32e7ab2d6574bee88542d2053bfbc019b887cfd81d202a871a28b51a9db",
+    "vqgan-clip": "7fc77a8eea68d87a9b11ce8cb5a614646bfb1d1da2f956bbc1bd547580a2c965"
+  },
+  "sdxl_runtime_source_sha256": "a78772bf43dad2d0d7d0020dcca35b88a068a5af39f6f7ca84ab09c4d88dff09",
+  "disco_code_manifest_sha256": "506b767afd9a1c9a42e4aca5b4274edbbc56d9830dd6bacb3af04a695938f818"
+}

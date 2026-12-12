@@ -1,0 +1,29 @@
+{
+  "contract_version": "0.1.0",
+  "sample_id": "fixture-sample-1",
+  "run_id": "fixture-run-1",
+  "attempt_id": "fixture-attempt-1",
+  "model_id": "sd-1-4",
+  "runtime_id": "fixture-sd-1-4-runtime",
+  "preset_id": "fixture-sd-1-4-default",
+  "gpu_type": "fixture-no-gpu",
+  "container_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "start_kind": "cold",
+  "outcome": "succeeded",
+  "image_count": 1,
+  "created_at": "2026-09-05T18:00:00Z",
+  "timing_seconds": {
+    "queue": 1,
+    "container_start": 2,
+    "model_load": 3,
+    "compile": 4,
+    "inference": 10,
+    "review": 1,
+    "total_wall": 21,
+    "billed_gpu": null
+  },
+  "peak_vram_bytes": null,
+  "billed_cost_usd": null,
+  "error_code": null,
+  "measurement_kind": "fixture"
+}

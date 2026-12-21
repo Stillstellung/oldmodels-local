@@ -2,7 +2,8 @@
 # worker. The original adapters verify mounted weights before loading.
 FROM python:3.10-slim
 RUN pip install --no-cache-dir numpy==2.0.2 Pillow==11.3.0 torchfile==0.1.0 \
- && pip install --no-cache-dir torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+ && pip install --no-cache-dir torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu \
+      --extra-index-url https://pypi.org/simple
 COPY services/workers/dcgan/artifact-lock.json services/workers/dcgan/convert.py \
      services/workers/dcgan/model.py services/workers/dcgan/runtime.py /opt/dcgan/
 COPY services/workers/pix2pix/sources /opt/pix2pix-sources

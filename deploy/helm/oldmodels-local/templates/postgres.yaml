@@ -1,0 +1,72 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{/* Compose service `db`. The name is load-bearing: single-user mode only
+     accepts a database host called db (services/providers/self-hosted.mjs). */}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "oldmodels.selector" (dict "root" . "component" "db") | nindent 4 }}
+  ports: [{name: postgres, port: 5432, targetPort: postgres}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  serviceName: db
+  replicas: 1
+  selector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "db") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "oldmodels.labels" . | nindent 8 }}
+        app.kubernetes.io/component: db
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- include "oldmodels.placement" . | trim | nindent 6 }}
+      {{- include "oldmodels.podSecurity" (dict "uid" 999) | nindent 6 }}
+      initContainers:
+        {{- include "oldmodels.prepareContainer" (dict "root" . "image" .Values.postgres.image
+              "script" "chown 999:999 /var/lib/postgresql/data"
+              "mounts" (list (dict "name" "data" "mountPath" "/var/lib/postgresql/data"))) | nindent 8 }}
+      containers:
+        - name: postgres
+          image: {{ .Values.postgres.image }}
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: POSTGRES_USER, value: oldmodels}
+            - {name: POSTGRES_DB, value: oldmodels}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ $f }}-secrets, key: POSTGRES_PASSWORD}}
+            # The image's default data directory is the mount point itself,
+            # which fails on volumes that arrive with a lost+found.
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          ports: [{name: postgres, containerPort: 5432}]
+          # Compose's healthcheck, verbatim.
+          readinessProbe:
+            exec: {command: ["pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "oldmodels", "-d", "oldmodels"]}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec: {command: ["pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "oldmodels", "-d", "oldmodels"]}
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            failureThreshold: 4
+          resources: {{- toYaml .Values.postgres.resources | nindent 12 }}
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with .Values.postgres.storageClass }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources: {requests: {storage: {{ .Values.postgres.storage }}}}

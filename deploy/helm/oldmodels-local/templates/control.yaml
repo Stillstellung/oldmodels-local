@@ -1,0 +1,105 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{/* Compose service `control`, with the Kubernetes job driver instead of the
+     Docker one. Plain http on 8443, exactly as in Compose: the app trusts
+     http://control:8443/ and nothing else over http, so there is no TLS and no
+     CA to distribute. */}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: control
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "oldmodels.selector" (dict "root" . "component" "control") | nindent 4 }}
+  ports: [{name: http, port: 8443, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: control
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  # Never two at once, not even during an upgrade: each would create its own
+  # warm sd-1-4 Job, and the card fits one.
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "control") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "oldmodels.labels" . | nindent 8 }}
+        app.kubernetes.io/component: control
+      annotations:
+        checksum/workers: {{ include (print $.Template.BasePath "/worker-templates.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ $f }}-control
+      enableServiceLinks: false
+      {{- with .Values.image.pullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- include "oldmodels.placement" . | trim | nindent 6 }}
+      {{- include "oldmodels.podSecurity" (dict "uid" 65534) | nindent 6 }}
+      initContainers:
+        # Compose's prepare: `chown 65534:65534 /results`. Plus the handoff
+        # directory, which must exist before it can be mounted as a subPath and
+        # be writable by control (the only writer) and readable by workers.
+        {{- include "oldmodels.prepareContainer" (dict "root" . "image" (include "oldmodels.image" (dict "root" . "name" "control"))
+              "script" "mkdir -p /results/.handoff && chown 65534:65534 /results /results/.handoff"
+              "mounts" (list (dict "name" "results" "mountPath" "/results"))) | nindent 8 }}
+      containers:
+        - name: control
+          image: {{ include "oldmodels.image" (dict "root" . "name" "control") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "oldmodels.containerSecurity" . | nindent 10 }}
+          ports: [{name: http, containerPort: 8443}]
+          env:
+            - {name: PORT, value: "8443"}
+            - {name: OLD_MODELS_JOB_DRIVER, value: kubernetes}
+            - name: OLD_MODELS_NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+            - {name: OLD_MODELS_RUNTIME_PROFILE, value: kubernetes-ampere}
+            - {name: OLD_MODELS_ENABLED_MODELS, value: {{ include "oldmodels.enabledModels" . | quote }}}
+            {{- with .Values.experimentalGpu }}
+            - {name: OLD_MODELS_EXPERIMENTAL_GPU_MODELS, value: {{ . | sortAlpha | join "," | quote }}}
+            {{- end }}
+            - {name: OLD_MODELS_TOKENIZER_DIR, value: /opt/models/sd14/clip-vit-large-patch14}
+            - {name: OLD_MODELS_WORKER_TEMPLATES, value: /etc/oldmodels/workers.json}
+            - {name: OLD_MODELS_PROMPT_VALIDATORS, value: {{ include "oldmodels.promptValidators" . | quote }}}
+            - {name: OLD_MODELS_RESULTS_ROOT, value: /results}
+            - {name: OLD_MODELS_JOB_TTL_SECONDS, value: {{ .Values.dispatch.workerJobTtlSeconds | int | quote }}}
+            - {name: OLD_MODELS_IMAGE_ID, value: {{ include "oldmodels.imageIdentity" . | quote }}}
+            {{- if .Values.warm.enabled }}
+            - {name: OLD_MODELS_HANDOFF_ROOT, value: /handoff}
+            - {name: OLD_MODELS_WARM_PORT, value: {{ .Values.warm.port | int | quote }}}
+            - {name: OLD_MODELS_WARM_IDLE_SECONDS, value: {{ .Values.warm.idleSeconds | int | quote }}}
+            - {name: OLD_MODELS_WARM_MAX_SECONDS, value: {{ .Values.warm.maxSeconds | int | quote }}}
+            {{- end }}
+            # The warm worker and the prompt validators both check it.
+            {{- include "oldmodels.secretEnv" (dict "root" . "key" "OLD_MODELS_WORKER_TOKEN") | nindent 12 }}
+            {{- include "oldmodels.secretEnv" (dict "root" . "key" "OLD_MODELS_MODAL_SERVICE_TOKEN") | nindent 12 }}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources: {{- toYaml .Values.control.resources | nindent 12 }}
+          volumeMounts:
+            - {name: workers, mountPath: /etc/oldmodels/workers.json, subPath: workers.json, readOnly: true}
+            # Read-only, as in Compose: only workers write results.
+            - {name: results, mountPath: /results, readOnly: true}
+            {{- if .Values.warm.enabled }}
+            # The one place control writes: the request for a warm attempt.
+            - {name: results, mountPath: /handoff, subPath: .handoff}
+            {{- end }}
+            # The CLIP tokenizer that gates Stable Diffusion admission lives
+            # with the weights (OLD_MODELS_TOKENIZER_DIR).
+            - {name: models, mountPath: /opt/models, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: workers, configMap: {name: {{ $f }}-workers}}
+        - {name: results, persistentVolumeClaim: {claimName: {{ $f }}-results}}
+        - {name: models, persistentVolumeClaim: {claimName: {{ $f }}-models, readOnly: true}}
+        - {name: tmp, emptyDir: {sizeLimit: 256Mi}}

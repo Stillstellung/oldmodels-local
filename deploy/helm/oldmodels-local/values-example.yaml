@@ -1,0 +1,95 @@
+# An example for one node with a single 8 GiB NVIDIA card. Copy it, change the
+# four values marked CHANGE, and keep your copy in version control rather than
+# in a shell history of --set flags: a forgotten flag on one upgrade silently
+# turns a model off.
+#
+#   helm upgrade --install oldmodels deploy/helm/oldmodels-local -n oldmodels \
+#     --create-namespace -f my-values.yaml --set image.tag=<tag>
+#   kubectl -n oldmodels port-forward svc/web 4338:3000
+#
+# No secrets here. The session secret, dispatch secret, service token, worker
+# token and database password are generated once into a Secret and reused.
+
+image:
+  # CHANGE: where tools/k8s/build-push.sh pushed the images (its REGISTRY).
+  registry: registry.example.com/oldmodels-local
+
+# The port-forward above serves http://127.0.0.1:4338, the same origin as
+# `./oldmodels start --docker`, so cookies and the Host check both line up.
+origin: http://127.0.0.1:4338
+
+# CHANGE: what `nvidia-smi --query-gpu=name --format=csv,noheader` prints on
+# the GPU node, which is what Compose would pass. The catalog lists GPU models
+# as unavailable without it.
+expectedGpu: NVIDIA GeForce RTX 3060 Ti
+
+# CHANGE: the GPU node. Every pod the chart creates, and every worker Job the
+# control service creates, must land on it when the cluster also has CPU-only
+# or arm64 nodes: the images are amd64, the GPU is here, and ReadWriteOnce
+# volumes are shared by pods that must therefore run on one node. Remove this
+# on a single-node cluster.
+nodeSelector:
+  kubernetes.io/hostname: gpu-node-1
+
+# CHANGE if needed: the RuntimeClass that exposes the card to a pod, often
+# `nvidia`. Leave it empty when the node's default container runtime already
+# does that.
+runtimeClassName: ""
+
+# The model set tools/k8s/build-push.sh builds by default.
+enabledModels:
+  sd-1-4: true
+  stylegan: true
+  vqgan-clip: true
+  dalle-mini: true
+  dcgan: true
+  pix2pix: true
+  biggan: true
+  aligndraw: true
+  attngan-coco: true
+  controlnet: true
+  sdxl: true
+
+# SDXL's pinned GPU is an L4; on any other card it runs as an experimental port.
+experimentalGpu: [sdxl]
+
+media:
+  musicvae: true
+
+# Stable Diffusion spends most of a run loading weights, so it stays resident
+# between attempts. The card is not shared: any other GPU model evicts it.
+warm:
+  enabled: true
+  models:
+    sd-1-4: true
+
+dispatch:
+  # Finished worker pods go fast, which matters where a ResourceQuota counts
+  # pods, but not before the longest attempt deadline (450 s) plus a minute.
+  workerJobTtlSeconds: 600
+
+persistence:
+  # About 30 GiB for this model set. Some provisioners (hostpath ones, for
+  # example) neither enforce the size nor expand a claim, so choose it up front.
+  models:
+    size: 30Gi
+  results:
+    size: 10Gi
+  private:
+    size: 5Gi
+
+postgres:
+  storage: 5Gi
+
+# The default NetworkPolicies allow DNS and Kubernetes API egress on the usual
+# ports to any address, which works on every CNI. To pin them to your cluster,
+# list the ports those Services really target and the CIDRs their endpoints
+# live in (see values.yaml):
+#
+# security:
+#   apiServer:
+#     ports: [{protocol: TCP, port: 6443}]
+#     cidrs: [192.0.2.10/32]
+#   dns:
+#     ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+#     cidrs: [10.42.0.0/16]

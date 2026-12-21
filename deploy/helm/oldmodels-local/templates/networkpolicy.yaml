@@ -1,0 +1,208 @@
+{{- if .Values.security.networkPolicy }}
+{{- $f := include "oldmodels.fullname" . }}
+{{- $private := list "10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "169.254.0.0/16" "127.0.0.0/8" "100.64.0.0/10" }}
+{{/* One policy per component, each declaring both directions, so every pod
+     the chart or the control service creates is isolated and the allowed flows
+     are exactly Compose's:
+
+       queue -> web:3000          web, queue (and their migrate) -> db:5432
+       web -> control:8443        control -> Kubernetes API, warm worker :8080,
+                                  validators :8081
+       fetch -> internet :443     web, queue, control, fetch -> DNS
+       results sweep -> nothing
+
+     Notes that decide whether this works:
+     - Policies match the port AFTER Service DNAT. A cluster's DNS Service
+       may map 53 to 1053 and its kubernetes Service 443 to 6443 or 8443, which
+       is why security.dns and security.apiServer list target ports. Their cidrs
+       are optional; an empty list means any destination on those ports.
+     - A pod isolated for ingress still accepts connections from its own node
+       (NetworkPolicy semantics), so kubelet probes keep working.
+     - `kubectl port-forward svc/web` enters the pod's network namespace from
+       the kubelet and connects on loopback, so it never meets these rules.
+     - Permitted egress is the union of every policy selecting a pod. A
+       policy the cluster's operator applies to the namespace can grant more;
+       these rules cannot subtract that. */}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-db
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "db") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "web") | nindent 14 }}
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "queue") | nindent 14 }}
+      ports: [{protocol: TCP, port: 5432}]
+  # Postgres starts nothing outbound.
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-web
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "web") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  # The queue's maintenance call. The browser arrives through port-forward,
+  # which these rules do not see.
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "queue") | nindent 14 }}
+      ports: [{protocol: TCP, port: 3000}]
+  egress:
+    {{- include "oldmodels.egressRule" .Values.security.dns | nindent 4 }}
+    - to:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "db") | nindent 14 }}
+      ports: [{protocol: TCP, port: 5432}]
+    - to:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "control") | nindent 14 }}
+      ports: [{protocol: TCP, port: 8443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-queue
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "queue") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    {{- include "oldmodels.egressRule" .Values.security.dns | nindent 4 }}
+    - to:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "db") | nindent 14 }}
+      ports: [{protocol: TCP, port: 5432}]
+    - to:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "web") | nindent 14 }}
+      ports: [{protocol: TCP, port: 3000}]
+---
+{{/* Only web may reach control, so a compromised worker cannot ask it to
+     spawn anything. */}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-control
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "control") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "web") | nindent 14 }}
+      ports: [{protocol: TCP, port: 8443}]
+  egress:
+    {{- include "oldmodels.egressRule" .Values.security.dns | nindent 4 }}
+    # The API server, to create and read Jobs (security.apiServer).
+    {{- include "oldmodels.egressRule" .Values.security.apiServer | nindent 4 }}
+    {{- if .Values.warm.enabled }}
+    # Offering an attempt to the warm worker: a call id and a token, never the
+    # prompt, which stays on the handoff volume.
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: oldmodels
+              app.kubernetes.io/component: worker
+      ports: [{protocol: TCP, port: {{ .Values.warm.port | int }}}]
+    {{- end }}
+    {{- if include "oldmodels.validatorModels" . }}
+    # Tokenizing one prompt on the model's own image.
+    - to:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "validate") | nindent 14 }}
+      ports: [{protocol: TCP, port: {{ .Values.validate.port | int }}}]
+    {{- end }}
+---
+{{/* Worker pods are created by the control service, not by this chart, and
+     carry its labels (backend.py _labels), not the release's. No egress at all,
+     matching the Docker driver's NetworkMode none; ingress only from control,
+     and only on the warm port. */}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-workers
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: oldmodels
+      app.kubernetes.io/component: worker
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "control") | nindent 14 }}
+      ports: [{protocol: TCP, port: {{ .Values.warm.port | int }}}]
+  egress: []
+---
+{{- if include "oldmodels.validatorModels" . }}
+{{/* An offline tokenizer: its vocabulary is in its image or on the models
+     volume, and it never needs the network. */}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-validate
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "validate") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "control") | nindent 14 }}
+      ports: [{protocol: TCP, port: {{ .Values.validate.port | int }}}]
+  egress: []
+---
+{{- end }}
+{{/* The results sweep only deletes files on its volume. */}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-sweep
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "sweep") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
+---
+{{- if .Values.fetch.enabled }}
+{{/* The one workload that needs the internet, and only outbound HTTPS: every
+     pinned artifact URL is https (tools/local/assets.py refuses anything
+     else). Private ranges stay closed, so it cannot reach the host network. */}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $f }}-fetch
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "fetch") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    {{- include "oldmodels.egressRule" .Values.security.dns | nindent 4 }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: {{- toYaml $private | nindent 14 }}
+      ports: [{protocol: TCP, port: 443}]
+{{- end }}
+{{- end }}

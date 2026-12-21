@@ -1,0 +1,55 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{- $minutes := mul (.Values.results.ttlHours | int) 60 }}
+{{/* Deletes results older than results.ttlHours. The Kubernetes backend only
+     stops serving them after 24 h (backend.py RESULT_TTL_SECONDS); the Docker
+     driver's reaper deletes them (docker_backend.py sweep), and this is that
+     reaper for this driver. Also ages out warm handoff records that control's
+     own sweep missed, for example after control was down. Only touches
+     entries at the top of each directory, by modification time, which is what
+     the backend's own TTL reads. */}}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $f }}-sweep-results
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.results.sweepSchedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            {{- include "oldmodels.labels" . | nindent 12 }}
+            app.kubernetes.io/component: sweep
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          {{- with .Values.image.pullSecrets }}
+          imagePullSecrets: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- include "oldmodels.placement" . | trim | nindent 10 }}
+          {{- include "oldmodels.podSecurity" (dict "uid" 65534) | nindent 10 }}
+          containers:
+            - name: sweep
+              # python:3.11-slim, which has findutils; the sweep needs nothing else.
+              image: {{ include "oldmodels.image" (dict "root" . "name" "fetch") }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              command:
+                - sh
+                - -ec
+                - |
+                  find /results -mindepth 1 -maxdepth 1 ! -name .handoff -mmin +{{ $minutes }} -exec rm -rf {} +
+                  if [ -d /results/.handoff ]; then
+                    find /results/.handoff -mindepth 1 -maxdepth 1 -type f -mmin +{{ $minutes }} -exec rm -f {} +
+                  fi
+              {{- include "oldmodels.containerSecurity" . | nindent 14 }}
+              resources: {{- toYaml .Values.results.resources | nindent 16 }}
+              volumeMounts:
+                - {name: results, mountPath: /results}
+          volumes:
+            - {name: results, persistentVolumeClaim: {claimName: {{ $f }}-results}}

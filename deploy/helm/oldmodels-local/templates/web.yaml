@@ -1,0 +1,119 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{- $musicvae := index .Values.media "musicvae" }}
+{{/* Compose service `web`. The queue posts to http://web:3000 every 15 s
+     (services/media/worker.mjs), so both the name and the port are fixed. */}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "oldmodels.selector" (dict "root" . "component" "web") | nindent 4 }}
+  ports: [{name: http, port: 3000, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "web") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "oldmodels.labels" . | nindent 8 }}
+        app.kubernetes.io/component: web
+    spec:
+      automountServiceAccountToken: false
+      # Compose injects no service variables, and neither does this.
+      enableServiceLinks: false
+      {{- with .Values.image.pullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- include "oldmodels.placement" . | trim | nindent 6 }}
+      {{- include "oldmodels.podSecurity" (dict "uid" 1000) | nindent 6 }}
+      initContainers:
+        {{- include "oldmodels.prepareContainer" (dict "root" . "image" (include "oldmodels.image" (dict "root" . "name" "app"))
+              "script" "chown 1000:1000 /private"
+              "mounts" (list (dict "name" "private" "mountPath" "/private"))) | nindent 8 }}
+        {{- include "oldmodels.migrateContainer" . | nindent 8 }}
+        {{- if and $musicvae .Values.fetch.enabled }}
+        {{- $marker := include "oldmodels.musicvaeMarker" . }}
+        {{- $tries := div (.Values.web.musicvaeWaitSeconds | int) 10 }}
+        # `next start` scans public/ once, at startup, so a shard that arrives
+        # later is a 404 until the next restart. Wait for the fetch Job's
+        # marker, which it writes only after MusicVAE is hash-verified. Bounded:
+        # on timeout this fails and the kubelet retries it with backoff.
+        - name: wait-musicvae
+          image: {{ include "oldmodels.image" (dict "root" . "name" "app") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - sh
+            - -ec
+            - |
+              i=0
+              until [ -f /models/{{ $marker }} ]; do
+                if [ "$i" -ge {{ $tries }} ]; then
+                  echo "MusicVAE is not verified after $((i * 10)) s. Check: kubectl logs job/{{ $f }}-fetch-{{ .Release.Revision }} -c musicvae" >&2
+                  exit 1
+                fi
+                if [ $((i % 6)) -eq 0 ]; then echo "Waiting for the fetch Job to verify MusicVAE ($((i * 10)) s)"; fi
+                i=$((i + 1))
+                sleep 10
+              done
+              echo "MusicVAE is verified."
+          {{- include "oldmodels.containerSecurity" . | nindent 10 }}
+          resources: {{- toYaml .Values.prepare.resources | nindent 12 }}
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+        {{- end }}
+      containers:
+        - name: web
+          image: {{ include "oldmodels.image" (dict "root" . "name" "app") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "oldmodels.containerSecurity" . | nindent 10 }}
+          ports: [{name: http, containerPort: 3000}]
+          env:
+            {{- include "oldmodels.localEnv" . | nindent 12 }}
+            - {name: OLD_MODELS_ENABLED_MODELS, value: {{ include "oldmodels.enabledModels" . | quote }}}
+            {{- with .Values.experimentalGpu }}
+            - {name: OLD_MODELS_EXPERIMENTAL_GPU_MODELS, value: {{ . | sortAlpha | join "," | quote }}}
+            {{- end }}
+            - {name: OLD_MODELS_EXPECTED_GPU, value: {{ .Values.expectedGpu | quote }}}
+            - {name: OLD_MODELS_GENERATION_ENABLED, value: "1"}
+            # Plain http to the fixed name: the one non-https provider URL the
+            # app trusts (services/providers/self-hosted.mjs trustedProvider).
+            - {name: OLD_MODELS_MODAL_SERVICE_URL, value: "http://control:8443/"}
+            {{- include "oldmodels.secretEnv" (dict "root" . "key" "OLD_MODELS_MODAL_SERVICE_TOKEN") | nindent 12 }}
+            {{- include "oldmodels.secretEnv" (dict "root" . "key" "OLD_MODELS_SESSION_SECRET") | nindent 12 }}
+          # Public, sessionless and DB-free (app/api/models/route.ts serves the
+          # catalog from the environment), so it says the server is up and
+          # nothing about anyone's data.
+          readinessProbe:
+            httpGet: {path: /api/models, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /api/models, port: http}
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources: {{- toYaml .Values.web.resources | nindent 12 }}
+          volumeMounts:
+            - {name: private, mountPath: /private}
+            {{- if $musicvae }}
+            # MusicVAE runs in the browser; web serves its checkpoint shards.
+            # Compose binds the checkout's copy read-only at the same path.
+            - {name: models, mountPath: /app/public/audio/checkpoints/mel_2bar_small, subPath: musicvae, readOnly: true}
+            {{- end }}
+            # Next writes its image-optimizer cache under .next/cache.
+            - {name: cache, mountPath: /app/.next/cache}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: private, persistentVolumeClaim: {claimName: {{ $f }}-private}}
+        {{- if $musicvae }}
+        - {name: models, persistentVolumeClaim: {claimName: {{ $f }}-models, readOnly: true}}
+        {{- end }}
+        - {name: cache, emptyDir: {sizeLimit: 1Gi}}
+        - {name: tmp, emptyDir: {sizeLimit: 256Mi}}

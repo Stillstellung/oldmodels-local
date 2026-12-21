@@ -1,0 +1,44 @@
+{{- $f := include "oldmodels.fullname" . }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $f }}-control
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+automountServiceAccountToken: true
+---
+{{/* The narrowest set that lets the control service run attempts as Jobs
+     (services/k8s/control/kube.py). No cluster scope, no pod exec, no secret
+     reads: it creates each request Secret and deletes it, but never reads one
+     back. Pods are readable because a warm worker is addressed by its pod IP. */}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $f }}-control
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["create", "delete", "get", "list"]
+  - apiGroups: ["batch"]
+    resources: ["jobs/status"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $f }}-control
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $f }}-control
+subjects:
+  - kind: ServiceAccount
+    name: {{ $f }}-control
+    namespace: {{ .Release.Namespace }}

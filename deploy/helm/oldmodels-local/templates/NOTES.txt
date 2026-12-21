@@ -1,0 +1,21 @@
+Old Models Local is installing into namespace {{ .Release.Namespace }}.
+
+  Models   {{ include "oldmodels.enabledModels" . }}{{ with include "oldmodels.mediaModels" . }} + {{ . }} (browser){{ end }}
+  GPU      {{ .Values.expectedGpu | default "none declared" }}
+{{- if .Values.fetch.enabled }}
+
+Weights are downloading and being verified against the repository's pins.
+Nothing GPU-backed works until this finishes:
+
+  kubectl -n {{ .Release.Namespace }} logs -f job/{{ include "oldmodels.fullname" . }}-fetch-{{ .Release.Revision }}
+{{- end }}
+
+Then open it from this machine:
+
+  for d in web control queue; do kubectl -n {{ .Release.Namespace }} rollout status deploy/$d; done
+  kubectl -n {{ .Release.Namespace }} port-forward svc/web {{ regexReplaceAll "^.*:" .Values.origin "" }}:3000
+
+and browse to {{ .Values.origin }}.
+
+The local port must be the one in `origin`: single-user mode checks that the
+browser's Host header equals it.

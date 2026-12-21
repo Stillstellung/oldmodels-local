@@ -1,0 +1,86 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{- $catalog := include "oldmodels.catalog" . | fromYaml }}
+{{- range (splitList "," (include "oldmodels.validatorModels" .)) }}
+{{- if . }}
+{{- $model := . }}
+{{- $validator := index $catalog.validators $model }}
+{{- $name := include "oldmodels.validatorName" (dict "root" $ "model" $model) }}
+{{/* A prompt is tokenized inside the visitor's POST, so this cannot be a Job:
+     the Node client allows 50 s and starting a pod would spend most of it.
+     CPU only and always on, which also keeps it off the card. Contract:
+     services/k8s/worker/validate.py (GET /healthz, POST /validate). Under the
+     Docker driver the same tokenizer runs as a throwaway container instead. */}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "oldmodels.labels" $ | nindent 4 }}
+spec:
+  selector:
+    {{- include "oldmodels.selector" (dict "root" $ "component" "validate") | nindent 4 }}
+    oldmodels.dev/model: {{ $model }}
+  ports: [{name: http, port: {{ $.Values.validate.port | int }}, targetPort: validate}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "oldmodels.labels" $ | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "oldmodels.selector" (dict "root" $ "component" "validate") | nindent 6 }}
+      oldmodels.dev/model: {{ $model }}
+  template:
+    metadata:
+      labels:
+        {{- include "oldmodels.labels" $ | nindent 8 }}
+        app.kubernetes.io/component: validate
+        oldmodels.dev/model: {{ $model }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with $.Values.image.pullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- include "oldmodels.placement" $ | trim | nindent 6 }}
+      {{- include "oldmodels.podSecurity" (dict "uid" 65534) | nindent 6 }}
+      containers:
+        - name: validate
+          image: {{ include "oldmodels.image" (dict "root" $ "name" $validator.image) }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          command: ["python", "/app/services/k8s/worker/validate.py"]
+          {{- include "oldmodels.containerSecurity" $ | nindent 10 }}
+          ports: [{name: validate, containerPort: {{ $.Values.validate.port | int }}}]
+          env:
+            - {name: OLD_MODELS_MODEL_ID, value: {{ $model | quote }}}
+            - {name: OLD_MODELS_VALIDATE_PORT, value: {{ $.Values.validate.port | int | quote }}}
+            {{- include "oldmodels.secretEnv" (dict "root" $ "key" "OLD_MODELS_WORKER_TOKEN") | nindent 12 }}
+          # The port opens only after the tokenizer is loaded, so a ready pod
+          # can answer inside a visitor's request.
+          readinessProbe:
+            httpGet: {path: /healthz, port: validate}
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: validate}
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            failureThreshold: 3
+          resources: {{- toYaml (index $.Values.validate.resources $model) | nindent 12 }}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            {{- if $validator.needsModels }}
+            # DALL-E Mini's tokenizer and word-frequency asset live with the
+            # weights at /opt/models/dalle-mini.
+            - {name: models, mountPath: /opt/models, readOnly: true}
+            {{- end }}
+      volumes:
+        - {name: tmp, emptyDir: {sizeLimit: 256Mi}}
+        {{- if $validator.needsModels }}
+        - {name: models, persistentVolumeClaim: {claimName: {{ $f }}-models, readOnly: true}}
+        {{- end }}
+---
+{{- end }}
+{{- end }}

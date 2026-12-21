@@ -1,0 +1,63 @@
+{{/* Validated here too: Helm renders templates in reverse path order, so this
+     file runs before secrets.yaml and would otherwise fail with a less useful
+     message on an unsupported model. */}}
+{{- include "oldmodels.validate" . }}
+{{- $f := include "oldmodels.fullname" . }}
+{{- $catalog := include "oldmodels.catalog" . | fromYaml }}
+{{/* The Kubernetes form of services/k8s/control/docker-workers.json, read by
+     KubernetesBackend (services/k8s/control/backend.py _job and _warm_job).
+     Only templates for enabled models are emitted; control refuses to start if
+     one is missing for a model it serves.
+
+     Built as a dict and rendered with toPrettyJson rather than hand-written
+     JSON, so an optional key can never leave a dangling comma. */}}
+{{- $templates := dict }}
+{{- range $model, $on := .Values.enabledModels }}
+{{- if $on }}
+  {{- $name := index $catalog.models $model }}
+  {{- if not (hasKey $templates $name) }}
+    {{- $spec := index $catalog.templates $name }}
+    {{- $env := list }}
+    {{- range $key, $value := (default dict $spec.env) }}
+      {{- $env = append $env (dict "name" $key "value" $value) }}
+    {{- end }}
+    {{- $mounts := list }}
+    {{- range $path, $subPath := (default dict $spec.mounts) }}
+      {{- $mounts = append $mounts (dict "name" "models" "mountPath" $path "subPath" $subPath "readOnly" true) }}
+    {{- end }}
+    {{- $t := dict
+        "image" (include "oldmodels.image" (dict "root" $ "name" (printf "worker-%s" $name)))
+        "pullPolicy" $.Values.image.pullPolicy
+        "command" $spec.command
+        "gpu" $spec.gpu
+        "limits" (dict "cpu" "2" "memory" (printf "%dGi" (int $spec.memoryGiB)))
+        "requests" $spec.requests
+        "scratchSize" $spec.scratchSize
+        "env" $env
+        "resultsClaim" (printf "%s-results" $f)
+        "modelsClaim" (printf "%s-models" $f)
+        "nodeSelector" (default dict $.Values.nodeSelector)
+        "tolerations" (default list $.Values.tolerations) }}
+    {{- with $spec.modelsRoot }}{{ $_ := set $t "modelsRoot" . }}{{ end }}
+    {{/* The backend applies a RuntimeClass to GPU workers only. */}}
+    {{- if and $spec.gpu $.Values.runtimeClassName }}{{ $_ := set $t "runtimeClassName" $.Values.runtimeClassName }}{{ end }}
+    {{- if $mounts }}{{ $_ := set $t "extraMounts" $mounts }}{{ end }}
+    {{- $_ := set $templates $name $t }}
+  {{- end }}
+  {{/* A warm template differs only by a flag and a second command: control
+       turns it into one Job per model instead of one per attempt. */}}
+  {{- if and $.Values.warm.enabled (index $.Values.warm.models $model) }}
+    {{- $t := index $templates $name }}
+    {{- $_ := set $t "warm" true }}
+    {{- $_ := set $t "warmCommand" (list (index $t.command 0) "/app/services/k8s/worker/warm.py") }}
+  {{- end }}
+{{- end }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $f }}-workers
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+data:
+  workers.json: |
+{{ toPrettyJson $templates | indent 4 }}

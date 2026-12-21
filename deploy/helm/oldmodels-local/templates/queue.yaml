@@ -1,0 +1,53 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{/* Compose service `queue`: the media runner, which also drives image
+     maintenance by posting to http://web:3000/api/internal/dispatch every 15 s.
+     That is why there is no ticker CronJob. No Service: nothing connects to it. */}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  # One runner at a time, as in Compose.
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {{- include "oldmodels.selector" (dict "root" . "component" "queue") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "oldmodels.labels" . | nindent 8 }}
+        app.kubernetes.io/component: queue
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with .Values.image.pullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- include "oldmodels.placement" . | trim | nindent 6 }}
+      {{- include "oldmodels.podSecurity" (dict "uid" 1000) | nindent 6 }}
+      initContainers:
+        {{- include "oldmodels.prepareContainer" (dict "root" . "image" (include "oldmodels.image" (dict "root" . "name" "app"))
+              "script" "chown 1000:1000 /private"
+              "mounts" (list (dict "name" "private" "mountPath" "/private"))) | nindent 8 }}
+        # Compose starts the queue only after `migrate` has completed.
+        {{- include "oldmodels.migrateContainer" . | nindent 8 }}
+      containers:
+        - name: queue
+          image: {{ include "oldmodels.image" (dict "root" . "name" "app") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["node", "--experimental-strip-types", "services/media/worker.mjs"]
+          {{- include "oldmodels.containerSecurity" . | nindent 10 }}
+          env:
+            {{- include "oldmodels.localEnv" . | nindent 12 }}
+          resources: {{- toYaml .Values.queue.resources | nindent 12 }}
+          volumeMounts:
+            - {name: private, mountPath: /private}
+            # OLD_MODELS_MEDIA_EXCHANGE. Empty: media sidecars are out of scope,
+            # but the queue keeps the same environment Compose gives it.
+            - {name: exchange, mountPath: /exchange}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: private, persistentVolumeClaim: {claimName: {{ $f }}-private}}
+        - {name: exchange, emptyDir: {sizeLimit: 64Mi}}
+        - {name: tmp, emptyDir: {sizeLimit: 256Mi}}

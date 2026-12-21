@@ -1,0 +1,14 @@
+apiVersion: v2
+name: oldmodels-local
+description: Old Models Local on Kubernetes. The same single-user stack as
+  `./oldmodels start --docker` (db, web, control, queue), with the control
+  service running each attempt as a Kubernetes Job instead of a Docker container.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.28.0-0"
+keywords: [inference, gpu, stable-diffusion, local]
+annotations:
+  # Weights are never baked into images. A Job fetches them onto a volume with
+  # the repository's own launcher and verifies every byte against its pins.
+  oldmodels.dev/artifact-policy: hash-verified-volume

@@ -1,0 +1,232 @@
+# Old Models Local on Kubernetes. One release per namespace: the Services are
+# named db, web and control exactly as in Docker Compose, because the app only
+# trusts `http://control:8443/` over plain http and only accepts a database host
+# called `db` in single-user mode (services/providers/self-hosted.mjs).
+#
+# Reach it with:
+#   kubectl -n <namespace> port-forward svc/web 4338:3000
+# and open http://127.0.0.1:4338. There is no ingress on purpose: single-user
+# mode refuses any origin that is not loopback.
+
+image:
+  # Required, no default: the registry and path tools/k8s/build-push.sh pushed
+  # to (its REGISTRY), for example registry.example.com/oldmodels-local. The
+  # nodes must be able to pull from it.
+  registry: ""
+  # Required, no default. Pass it at install time with --set image.tag=...
+  # (tools/k8s/build-push.sh pushes every image under one tag).
+  tag: ""
+  # Tags are immutable, so the kubelet's cached copy is always the right one.
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+  # Provider image identity stamped into every receipt. Leave empty to derive
+  # one from the image reference; set it to a digest for an exact claim.
+  identity: ""
+
+# Applied to every pod this chart creates AND copied into every worker template,
+# so worker Jobs land on the same node. Set it on clusters that mix CPU-only,
+# GPU or arm64 nodes.
+nodeSelector: {}
+tolerations: []
+
+# RuntimeClass for GPU worker pods, for example `nvidia`. Leave it empty when a
+# pod requesting nvidia.com/gpu already sees the card, either because the
+# node's default container runtime is NVIDIA's or because the device plugin
+# injects the devices.
+runtimeClassName: ""
+
+# The exact origin the browser uses. Single-user mode requires a loopback http
+# origin, and session.mjs requires the Host header to equal it, which is what a
+# port-forward on the same port produces.
+origin: http://127.0.0.1:4338
+
+# What nvidia-smi calls the card. Compose reads it from nvidia-smi at start; a
+# chart cannot, so it is declared. Required when any GPU model is enabled: the
+# catalog lists GPU models as unavailable without it.
+expectedGpu: ""
+
+# Server-side image models. Each one adds its artifacts to the fetch Job and its
+# worker template to the control service. Only the models listed here have
+# Kubernetes worker templates in this chart; anything else fails the render.
+enabledModels:
+  sd-1-4: true
+  stylegan: true
+  vqgan-clip: true
+  dalle-mini: true
+  dcgan: true
+  pix2pix: true
+  biggan: true
+  aligndraw: false
+  attngan-coco: false
+  controlnet: false
+  sdxl: false
+
+# Models pinned to another GPU (sdxl to an L4) that may run on this one anyway:
+# OLD_MODELS_EXPERIMENTAL_GPU_MODELS on web and control, as
+# `./oldmodels start --experimental-gpu` sets it. Receipts record the deviation.
+# Each must also be enabled above.
+experimentalGpu: []
+
+# Browser-side media models. MusicVAE runs in the browser but its checkpoint
+# shards are served by web from the models volume. Media sidecars (vits,
+# riffusion, ...) are not supported by this chart.
+media:
+  musicvae: true
+
+# One GPU model held in memory between attempts instead of a fresh pod per
+# attempt. Only sd-1-4 has a resident mode (services/k8s/worker/entry.py
+# RESIDENT). A warm worker holds the whole card while idle; the two timers give
+# it back.
+warm:
+  enabled: true
+  models:
+    sd-1-4: true
+  idleSeconds: 300
+  maxSeconds: 900
+  port: 8080
+
+# Prompt tokenizers that cannot live in the control image (VQGAN+CLIP, DALL-E
+# Mini) run as one small always-on CPU pod each, on the model's own image.
+validate:
+  port: 8081
+  # Per model, because the two load very different stacks.
+  resources:
+    vqgan-clip:
+      requests: {cpu: 100m, memory: 512Mi}
+      limits: {cpu: "1", memory: 2Gi}
+    # JAX, flax and transformers are imported to tokenize.
+    dalle-mini:
+      requests: {cpu: 100m, memory: 1Gi}
+      limits: {cpu: "1", memory: 4Gi}
+    # Two CLIP tokenizers through transformers.
+    sdxl:
+      requests: {cpu: 100m, memory: 512Mi}
+      limits: {cpu: "1", memory: 2Gi}
+
+dispatch:
+  # How long a finished worker Job, and so its pod, is kept
+  # (OLD_MODELS_JOB_TTL_SECONDS). Results live on the volume and outlive it.
+  # Short because a ResourceQuota may count pods, but never shorter than the
+  # longest attempt deadline (registry.py MAX_DEADLINE_SECONDS, 450 s) plus a
+  # minute: the same value also ages out the warm worker's handoff records, and
+  # a record swept mid-attempt loses that attempt.
+  workerJobTtlSeconds: 600
+
+# Results older than this are deleted by an hourly CronJob. The control service
+# already ignores results older than 24 h (backend.py RESULT_TTL_SECONDS), and
+# the Docker driver deletes them; without this they would accumulate forever.
+results:
+  ttlHours: 24
+  sweepSchedule: "17 * * * *"
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 200m, memory: 128Mi}
+
+fetch:
+  # Download and verify artifacts on every install and upgrade. Idempotent: a
+  # file whose hash already matches is only re-read.
+  enabled: true
+  backoffLimit: 6
+  # Long enough to read the logs of a failed fetch; one Job per revision.
+  ttlSecondsAfterFinished: 3600
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "2", memory: 1Gi}
+  # The do-nothing init containers that pull each worker image.
+  pullResources:
+    requests: {cpu: 10m, memory: 16Mi}
+    limits: {cpu: 100m, memory: 32Mi}
+
+# Sizes are effectively fixed after the first install: many storage classes
+# (hostpath provisioners, for example) do not allow volume expansion, no class
+# allows shrinking, and `helm upgrade` cannot change postgres.storage at all because a
+# StatefulSet's volumeClaimTemplates are immutable. Choose them up front.
+persistence:
+  # Hash-verified weights, written by the fetch Job, read-only everywhere else.
+  # Kept on `helm uninstall`.
+  models:
+    size: 30Gi
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    # Bind to an existing PersistentVolume instead of provisioning a new one.
+    volumeName: ""
+  # The transport between a worker and the control service.
+  results:
+    size: 10Gi
+    storageClass: ""
+    accessMode: ReadWriteOnce
+  # The media library (OLD_MODELS_MEDIA_STORAGE). Kept on `helm uninstall`,
+  # like the database it is indexed by.
+  private:
+    size: 5Gi
+    storageClass: ""
+    accessMode: ReadWriteOnce
+
+postgres:
+  image: postgres:17-bookworm
+  # A volumeClaimTemplate: changing this after install makes `helm upgrade`
+  # fail on the StatefulSet. See the note above persistence.
+  storage: 5Gi
+  storageClass: ""
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 1Gi}
+
+web:
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {cpu: "2", memory: 2Gi}
+  migrateResources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: "1", memory: 512Mi}
+  # How long one attempt of web's init container waits for the fetch Job to
+  # verify MusicVAE before failing (and being retried by the kubelet). Only
+  # the first install waits; later ones find the marker already there.
+  musicvaeWaitSeconds: 1800
+
+queue:
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: "1", memory: 1Gi}
+
+control:
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 2Gi}
+
+# Root init containers that chown a volume before the non-root workload uses
+# it, as Compose's `prepare` service does. Hostpath-backed volumes ignore
+# fsGroup, so fsGroup alone is not enough.
+prepare:
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 100m, memory: 64Mi}
+
+security:
+  # Per-component NetworkPolicies: worker pods get no egress at all and accept
+  # only the control service. See templates/networkpolicy.yaml.
+  networkPolicy: true
+  # Egress from control to the Kubernetes API, matched AFTER Service DNAT, so
+  # list the port the API server really listens on: 6443 on most clusters,
+  # 16443 on MicroK8s, 8443 where the API server itself runs as a pod. An empty
+  # cidrs list allows these ports to any destination, which works on every CNI;
+  # listing CIDRs is tighter, but where the API endpoint is a pod it needs a CNI
+  # whose ipBlock also matches pod IPs (Calico does).
+  apiServer:
+    ports:
+      - {protocol: TCP, port: 443}
+      - {protocol: TCP, port: 6443}
+      - {protocol: TCP, port: 8443}
+      - {protocol: TCP, port: 16443}
+    cidrs: []
+  # DNS egress for every pod that resolves names. Same rules: target ports
+  # after DNAT (some DNS Services map 53 to 1053), empty cidrs means any.
+  dns:
+    ports:
+      - {protocol: UDP, port: 53}
+      - {protocol: TCP, port: 53}
+      - {protocol: UDP, port: 1053}
+      - {protocol: TCP, port: 1053}
+    cidrs: []
+
+fullnameOverride: ""

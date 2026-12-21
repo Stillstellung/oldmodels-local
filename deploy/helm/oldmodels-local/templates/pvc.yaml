@@ -1,0 +1,58 @@
+{{- $f := include "oldmodels.fullname" . }}
+{{- $p := .Values.persistence }}
+{{/* Weights: written by the fetch Job, read-only to everything else. The
+     Compose equivalent is the bind of <home>/models. */}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $f }}-models
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+  annotations:
+    # Deliberately outlives the release: gigabytes of hash-verified downloads
+    # should not go because someone ran `helm uninstall`.
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [{{ $p.models.accessMode }}]
+  {{- with $p.models.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  {{- with $p.models.volumeName }}
+  volumeName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $p.models.size }}
+---
+{{/* Results: the transport between a worker and the control service, and the
+     warm worker's handoff records under .handoff. */}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $f }}-results
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+spec:
+  accessModes: [{{ $p.results.accessMode }}]
+  {{- with $p.results.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $p.results.size }}
+---
+{{/* The media library, Compose's `private` volume. Kept like the database
+     volume, whose rows point into it. */}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $f }}-private
+  labels: {{- include "oldmodels.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [{{ $p.private.accessMode }}]
+  {{- with $p.private.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $p.private.size }}

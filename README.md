@@ -48,7 +48,7 @@ You can also select individual audio and video models. The [installation and mod
 
 ## Other hardware
 
-Linux with Docker and NVIDIA GPUs has experimental support for additional models. The [Docker guide](docs/old-models-local.md#linux-and-nvidia) explains the GPU profiles and the privileges the image controller requires. Full Docker execution and the original CogVideo A100 worker still need hardware testing. See [manual imports](docs/old-models-local.md#manual-imports) for server DRAW, Ganbreeder, DeepDream and CogVideo. Preview the exact paths offline with `./oldmodels download --docker --all --manual-only --plan`.
+Linux with Docker and NVIDIA GPUs has experimental support for additional models. The [Docker guide](docs/old-models-local.md#linux-and-nvidia) explains the GPU profiles and the privileges the image controller requires. A [Helm chart](docs/old-models-local.md#kubernetes) runs eleven of the image models on Kubernetes, also experimentally. Full Docker execution and the original CogVideo A100 worker still need hardware testing. See [manual imports](docs/old-models-local.md#manual-imports) for server DRAW, Ganbreeder, DeepDream and CogVideo. Preview the exact paths offline with `./oldmodels download --docker --all --manual-only --plan`.
 
 ## Privacy and files
 

@@ -61,12 +61,12 @@ def infer(request_path, work):
         str(base_runtime.ROOT / 'model' / lock['checkpoint']), config=str(base_runtime.ROOT / 'model'),
         local_files_only=True, torch_dtype=torch.float16, add_watermarker=False)
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
-    pipe.to('cuda')
+    base_runtime.place(pipe, torch)
     refiner = StableDiffusionXLImg2ImgPipeline.from_single_file(
         str(ROOT / 'model' / refiner_lock['checkpoint']), config=str(ROOT / 'model'),
         local_files_only=True, torch_dtype=torch.float16, add_watermarker=False)
     refiner.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
-    refiner.to('cuda')
+    base_runtime.place(refiner, torch)
     load_seconds = time.monotonic() - started
     inference_started = time.monotonic()
     with torch.inference_mode():

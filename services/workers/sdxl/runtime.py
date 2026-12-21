@@ -66,6 +66,18 @@ def verify_bundle(root=ROOT):
     return lock
 
 
+def place(pipe, torch):
+    """Put a pipeline on the GPU, or on a card under 16 GiB, only the module
+    that is running. The fp16 UNet and text encoders take about 7 GiB, and the
+    original VAE decodes 1024px in fp32 on top of that, which an 8 GiB card
+    cannot hold at once. Offloading moves modules, not arithmetic: every
+    module still runs on the GPU in the same precision."""
+    if torch.cuda.get_device_properties(0).total_memory < 16 * 2**30:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to('cuda')
+
+
 def infer(request_path, work):
     import importlib.metadata
     import torch
@@ -82,7 +94,7 @@ def infer(request_path, work):
         str(ROOT / 'model' / lock['checkpoint']), config=str(ROOT / 'model'),
         local_files_only=True, torch_dtype=torch.float16, add_watermarker=False)
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
-    pipe.to('cuda')
+    place(pipe, torch)
     load_seconds = time.monotonic() - started
     inference_started = time.monotonic()
     with torch.inference_mode():

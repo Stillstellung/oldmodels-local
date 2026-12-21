@@ -1,6 +1,6 @@
 {
   "image_runtime_sha256": {
-    "sdxl": "57ab1a34777eda2edb7792204c829dcaf8f928a21b0374bc235720233292c07a",
+    "sdxl": "85b9b9433bdef945cafaaeca3ad5d2cacac26efde5808ae84e74d7462c86ffaf",
     "sd-1-4": "a82680b0b26f18b86076ff75c33175c39ce6b981697201da0258fef68a986fee",
     "laion400m": "c632466e8b8a55d06fc44377774be6f717b06a3a3008024d5a89e3c136559b00",
     "disco-diffusion": "ff869501b539f4df346a03a5da344c9bb5dce409365f72ac1cbee2a8dc9b3cce",

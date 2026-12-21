@@ -80,10 +80,10 @@ The [Helm chart](../deploy/helm/oldmodels-local) runs the same services as the D
 | Supported here | IDs |
 | --- | --- |
 | GPU workers | `sd-1-4`, `stylegan`, `vqgan-clip`, `dalle-mini`, `controlnet`, `sdxl` |
-| CPU workers | `dcgan`, `pix2pix`, `biggan`, `aligndraw`, `attngan-coco` |
+| CPU workers | `dcgan`, `pix2pix`, `biggan`, `aligndraw`, `attngan-coco`, `efros-leung`, `image-quilting`, `original-vae` |
 | Browser | `original-vae`, `draw`, `efros-leung`, `image-quilting`, `musicvae` |
 
-The chart refuses the other five server-side image models (`deepdream`, `ganbreeder`, `laion400m`, `dalle-mega` and `disco-diffusion`) and every server-side media worker.
+The four browser image models always run in the browser. Enabling `efros-leung`, `image-quilting` or `original-vae` adds their server-side worker as well, and a page then offers both. The chart refuses the other six server-side image models (`deepdream`, `ganbreeder`, `laion400m`, `dalle-mega`, `disco-diffusion` and server-side `draw`) and every server-side media worker.
 
 ### Requirements
 

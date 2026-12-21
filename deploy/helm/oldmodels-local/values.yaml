@@ -60,6 +60,12 @@ enabledModels:
   attngan-coco: false
   controlnet: false
   sdxl: false
+  # These three also run in the browser. Enabling them adds the server-side
+  # worker, as `./oldmodels start --docker --all` does. Server-side DRAW needs
+  # a manually imported weights file and has no template here.
+  efros-leung: false
+  image-quilting: false
+  original-vae: false
 
 # Models pinned to another GPU (sdxl to an L4) that may run on this one anyway:
 # OLD_MODELS_EXPERIMENTAL_GPU_MODELS on web and control, as

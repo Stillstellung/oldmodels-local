@@ -29,7 +29,8 @@ cd "$ROOT"
 
 models=("$@")
 if (( ${#models[@]} == 0 )); then
-  models=(sd-1-4 stylegan vqgan-clip dalle-mini dcgan pix2pix biggan aligndraw attngan-coco controlnet sdxl)
+  models=(sd-1-4 stylegan vqgan-clip dalle-mini dcgan pix2pix biggan aligndraw attngan-coco controlnet sdxl
+          efros-leung image-quilting original-vae)
 fi
 
 templates=$(python3 -c '

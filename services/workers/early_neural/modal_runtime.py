@@ -30,7 +30,11 @@ def run_to_volume(model_id,seed,deadline_at,run_id,attempt_id,volume):
     root=Path('/opt/early')/name
     spec=importlib.util.spec_from_file_location('early_'+name,root/'runtime.py')
     runtime=importlib.util.module_from_spec(spec);spec.loader.exec_module(runtime)
-    png,receipt=runtime.synthesize(seed,deadline_at-2,root/('weights.npz' if name=='draw' else 'weights.tar.gz'))
+    # The container image links the weights to the read-only model volume, and
+    # the VAE runtime refuses a symlink. Resolve the link here; the runtime
+    # still checks the size and hash of the file it reads.
+    weights=(root/('weights.npz' if name=='draw' else 'weights.tar.gz')).resolve()
+    png,receipt=runtime.synthesize(seed,deadline_at-2,weights)
     receipt.update({'model_id':model_id,'run_id':run_id,'attempt_id':attempt_id,'preset_id':model_id+'-mnist-28-v1',
         'parameters':{'model_id':model_id,'width':28,'height':28,'image_count':1},'fidelity':'reconstruction',
         'measurement_kind':'measured','policy_version':'digit-generation-v1','policy_allowed':True,

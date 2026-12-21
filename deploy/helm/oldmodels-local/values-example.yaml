@@ -49,6 +49,9 @@ enabledModels:
   attngan-coco: true
   controlnet: true
   sdxl: true
+  efros-leung: true
+  image-quilting: true
+  original-vae: true
 
 # SDXL's pinned GPU is an L4; on any other card it runs as an experimental port.
 experimentalGpu: [sdxl]

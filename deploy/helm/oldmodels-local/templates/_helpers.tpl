@@ -54,6 +54,9 @@ models:
   attngan-coco: museum
   controlnet: controlnet
   sdxl: sdxl
+  efros-leung: numpy-cpu
+  image-quilting: numpy-cpu
+  original-vae: numpy-cpu
 # Models whose prompt the control image cannot tokenize, with the image that can.
 validators:
   vqgan-clip: {image: worker-vqgan, needsModels: false}
@@ -112,6 +115,14 @@ templates:
     memoryGiB: 8
     requests: {cpu: 500m, memory: 1Gi}
     scratchSize: 2Gi
+    command: [python, /app/services/k8s/worker/entry.py]
+  # Both texture algorithms and the original VAE: numpy and Pillow only. The
+  # same three also run in the browser; this is their server-side form.
+  numpy-cpu:
+    gpu: false
+    memoryGiB: 2
+    requests: {cpu: 500m, memory: 256Mi}
+    scratchSize: 1Gi
     command: [python, /app/services/k8s/worker/entry.py]
   # SD 1.5 plus a ControlNet, fp16: about 3 GiB of VRAM.
   controlnet:

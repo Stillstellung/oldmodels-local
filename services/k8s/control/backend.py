@@ -316,6 +316,11 @@ class KubernetesBackend(PublishedResults):
                         # A worker must not be able to talk to the API server.
                         "automountServiceAccountToken": False,
                         "runtimeClassName": spec.get("runtimeClassName") if spec.get("gpu") else None,
+                        # Placement belongs to the chart. A cluster that mixes
+                        # architectures or GPU and CPU nodes would otherwise
+                        # schedule a worker where its image cannot run.
+                        "nodeSelector": spec.get("nodeSelector") or None,
+                        "tolerations": spec.get("tolerations") or None,
                         "securityContext": {
                             "runAsNonRoot": True, "runAsUser": 65534, "runAsGroup": 65534,
                             "fsGroup": 65534, "seccompProfile": {"type": "RuntimeDefault"},
@@ -499,6 +504,11 @@ class KubernetesBackend(PublishedResults):
                         "restartPolicy": "Never",
                         "automountServiceAccountToken": False,
                         "runtimeClassName": spec.get("runtimeClassName") if spec.get("gpu") else None,
+                        # Placement belongs to the chart. A cluster that mixes
+                        # architectures or GPU and CPU nodes would otherwise
+                        # schedule a worker where its image cannot run.
+                        "nodeSelector": spec.get("nodeSelector") or None,
+                        "tolerations": spec.get("tolerations") or None,
                         "securityContext": {
                             "runAsNonRoot": True, "runAsUser": 65534, "runAsGroup": 65534,
                             "fsGroup": 65534, "seccompProfile": {"type": "RuntimeDefault"},

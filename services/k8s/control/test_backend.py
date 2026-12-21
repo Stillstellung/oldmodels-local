@@ -217,6 +217,26 @@ class Spawn(Base):
         container = self.client.jobs[job_name_for(call_id)]["spec"]["template"]["spec"]["containers"][0]
         self.assertIn(mounts[0], container["volumeMounts"])
 
+    def test_a_template_places_its_workers(self):
+        # A mixed cluster can schedule a CPU worker on a node whose architecture
+        # its image does not support, so placement comes from the template.
+        placement = {"nodeSelector": {"kubernetes.io/hostname": "gpu-node"},
+                     "tolerations": [{"key": "gpu", "operator": "Exists", "effect": "NoSchedule"}]}
+        templates = dict(TEMPLATES, placed=dict(TEMPLATES["cpu-torch310"], **placement))
+        backend = KubernetesBackend(self.client, "oldmodels", templates,
+                                    results_root=str(self.results), handoff_root=str(self.handoff),
+                                    image_id="im-test", clock=lambda: self.now)
+        call_id = backend.spawn("dcgan", "placed", accepted())
+        pod = self.client.jobs[job_name_for(call_id)]["spec"]["template"]["spec"]
+        self.assertEqual(pod["nodeSelector"], placement["nodeSelector"])
+        self.assertEqual(pod["tolerations"], placement["tolerations"])
+
+    def test_a_template_without_placement_leaves_scheduling_alone(self):
+        call_id = self.backend.spawn("dcgan", "cpu-torch310", accepted())
+        pod = self.client.jobs[job_name_for(call_id)]["spec"]["template"]["spec"]
+        self.assertIsNone(pod["nodeSelector"])
+        self.assertIsNone(pod["tolerations"])
+
     def test_a_template_without_a_command_is_refused(self):
         # Deferring to the image ENTRYPOINT once produced a container that
         # exited 0 in zero seconds, which the dispatcher could only report as a
@@ -373,6 +393,16 @@ class Warm(Base):
         self.backend.spawn("sd-1-4", "sd14", sd14_accepted("att-cold"))
         self.assertIn(resident, self.client.deleted_jobs)
         self.assertNotIn(resident, self.client.jobs)
+
+    def test_a_warm_worker_is_placed_like_a_cold_one(self):
+        selector = {"kubernetes.io/hostname": "gpu-node"}
+        templates = dict(TEMPLATES, **{"sd14-warm": dict(TEMPLATES["sd14-warm"], nodeSelector=selector)})
+        backend = KubernetesBackend(self.client, "oldmodels", templates,
+                                    results_root=str(self.results), handoff_root=str(self.handoff),
+                                    image_id="im-test", clock=lambda: self.now,
+                                    worker_token="t" * 48, post=self.post)
+        backend.spawn("sd-1-4", "sd14-warm", sd14_accepted())
+        self.assertEqual(self.warm_job()["spec"]["template"]["spec"]["nodeSelector"], selector)
 
     def test_the_absolute_cap_is_enforced_by_kubernetes_and_never_restarts(self):
         self.backend.spawn("sd-1-4", "sd14-warm", sd14_accepted())
